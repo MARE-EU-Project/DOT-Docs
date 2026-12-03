@@ -90,19 +90,6 @@ assert_versioned_content_sources() {
     echo "Antora must publish the current worktree as the development version" >&2
     exit 1
   }
-  grep -Fq -- "- '0.*'" "$playbook" || {
-    echo "Antora must include stable 0.x release tags" >&2
-    exit 1
-  }
-  grep -Fq -- "- '!0.1.*'" "$playbook" || {
-    echo "Antora must exclude pre-documentation 0.1.x tags" >&2
-    exit 1
-  }
-  grep -Fq -- "- '!0.*-*'" "$playbook" || {
-    echo "Antora must exclude prerelease tags from the stable version history" >&2
-    exit 1
-  }
-
   local descriptor="$root_dir/DOT-Docs/antora.yml"
   grep -Fxq '  - modules/dot-cli/nav.adoc' "$descriptor" || {
     echo "Antora must register the DOT-CLI sidebar section" >&2
@@ -136,60 +123,54 @@ assert_versioned_content_sources() {
 
 assert_release_tag_deduplication() {
   local fixture="$tmp_dir/release-tag-fixture"
+  local source="$tmp_dir/docs-source"
   local prepared="$fixture/prepared.yaml"
-  mkdir -p "$fixture/DOT-Docs"
-  cp "$root_dir/DOT-Docs/antora-playbook.yaml" "$fixture/DOT-Docs/antora-playbook.yaml"
+  local release_commit
+  mkdir -p "$fixture/DOT-Docs" "$source/scripts"
   printf 'version: 0.2.3\n' > "$fixture/DOT-Docs/antora.yml"
   git -C "$fixture" init -q
   git -C "$fixture" config user.name test
   git -C "$fixture" config user.email test@example.invalid
   git -C "$fixture" add DOT-Docs
-  git -C "$fixture" commit -qm release
-
-  (
-    cd "$fixture"
-    bash "$root_dir/DOT-Docs/scripts/prepare-antora-playbook.sh" "$prepared"
-  )
-  grep -Fq 'branches: HEAD' "$prepared" || {
-    echo "An untagged release must include its HEAD worktree" >&2
-    exit 1
-  }
-  grep -Fxq '  start_page: 0.2.3@DOT-Design:dot-design:index.adoc' "$prepared" || {
-    echo "An untagged release must open its own version, not unavailable Next" >&2
-    exit 1
-  }
-
+  git -C "$fixture" commit -qm 'In-tree release'
   git -C "$fixture" tag 0.2.3
-  (
-    cd "$fixture"
-    bash "$root_dir/DOT-Docs/scripts/prepare-antora-playbook.sh" "$prepared"
-  )
+  git -C "$fixture" tag 0.1.0
+  git -C "$fixture" tag 0.2.4-rc.1
+  git -C "$fixture" rm -qr DOT-Docs
+
+  cp "$root_dir/DOT-Docs/antora-playbook.yaml" "$source/"
+  cp "$root_dir/DOT-Docs/scripts/prepare-antora-playbook.sh" "$source/scripts/"
+  printf 'version: 0.3.0\n' > "$source/antora.yml"
+  git -C "$source" init -q
+  git -C "$source" config user.name test
+  git -C "$source" config user.email test@example.invalid
+  git -C "$source" add .
+  git -C "$source" commit -qm 'Stable docs source'
+  release_commit="$(git -C "$source" rev-parse HEAD)"
+
+  git -C "$fixture" -c protocol.file.allow=always submodule add -q "$source" DOT-Docs
+  git -C "$fixture" commit -qm 'Pin stable docs source'
+  bash "$fixture/DOT-Docs/scripts/prepare-antora-playbook.sh" "$prepared"
+  grep -Fxq '      branches: HEAD' "$prepared"
+  grep -Fxq '  start_page: 0.3.0@DOT-Design:dot-design:index.adoc' "$prepared"
+
+  git -C "$fixture" tag 0.3.0
+  bash "$fixture/DOT-Docs/scripts/prepare-antora-playbook.sh" "$prepared"
   if grep -Fq 'branches: HEAD' "$prepared"; then
     echo "A tagged release must not aggregate its identical HEAD worktree twice" >&2
     exit 1
   fi
-  grep -Fq 'branches: []' "$prepared" || {
-    echo "A tagged release must explicitly override Antora's default HEAD branch" >&2
+  grep -Fxq "        - \"$release_commit\"" "$prepared"
+  grep -Fxq '        - "0.2.3"' "$prepared"
+  if grep -Eq '0\.1\.0|0\.2\.4-rc\.1' "$prepared"; then
+    echo "Antora must exclude pre-documentation and prerelease tags" >&2
     exit 1
-  }
-  grep -Fxq '  start_page: 0.2.3@DOT-Design:dot-design:index.adoc' "$prepared" || {
-    echo "A tagged release must open its immutable release version" >&2
-    exit 1
-  }
+  fi
 
   printf 'version: next\n' > "$fixture/DOT-Docs/antora.yml"
-  (
-    cd "$fixture"
-    bash "$root_dir/DOT-Docs/scripts/prepare-antora-playbook.sh" "$prepared"
-  )
-  grep -Fq 'branches: HEAD' "$prepared" || {
-    echo "A development checkout must include its HEAD worktree" >&2
-    exit 1
-  }
-  grep -Fxq '  start_page: next@DOT-Design:dot-design:index.adoc' "$prepared" || {
-    echo "A development checkout must open Next even when stable tags exist" >&2
-    exit 1
-  }
+  bash "$fixture/DOT-Docs/scripts/prepare-antora-playbook.sh" "$prepared"
+  grep -Fxq '      branches: HEAD' "$prepared"
+  grep -Fxq '  start_page: next@DOT-Design:dot-design:index.adoc' "$prepared"
 }
 
 add_stable_release_pages() {
@@ -329,8 +310,15 @@ if [[ "${DOT_DOCS_PUBLICATION_SHALLOW_CHILD:-0}" != 1 ]]; then
   # exercised too; no real source refs or publication remotes are mutated.
   shallow="$tmp_dir/shallow-checkout"
   git clone --quiet --depth 1 --no-tags "file://$root_dir" "$shallow"
+  if git -C "$shallow" ls-tree HEAD -- DOT-Docs | grep -q '^160000 '; then
+    git -C "$shallow" -c protocol.file.allow=always \
+      -c "submodule.DOT-Docs.url=$root_dir/DOT-Docs" \
+      submodule update --init --single-branch -- DOT-Docs >/dev/null
+  fi
   cp "${BASH_SOURCE[0]}" "$shallow/DOT-Docs/scripts/test-publication.sh"
-  cp "$root_dir/DOT-Docs/scripts/"{check,test}-rendered-links.py "$shallow/DOT-Docs/scripts/"
+  cp "$root_dir/DOT-Docs/antora-playbook.yaml" "$shallow/DOT-Docs/"
+  cp "$root_dir/DOT-Docs/scripts/"{prepare-antora-playbook.sh,check-rendered-links.py,test-rendered-links.py} \
+    "$shallow/DOT-Docs/scripts/"
   test "$(git -C "$shallow" rev-parse --is-shallow-repository)" = true
   test -z "$(git -C "$shallow" tag --list)"
   mkdir -p "$tmp_dir/runner temporary files"
