@@ -1,0 +1,16 @@
+= Connecting the DOTs: Wiring, Materialization and Security
+:page-nav_order: 5
+:page-toclevels: 3
+:description: Connect request-response and messaging Connectors, derive deployment-specific values, bind contract security requirements, and expose composed capabilities.
+:idprefix:
+:idseparator: -
+
+Edges express composition topology outside every participating DOT. They refer
+to stable Connector IDs, resolve deployable endpoints through service bindings,
+and materialize only values that the target service has declared as
+configurable.
+
+include::partial$anchors-and-composition-content.adoc[tag=wiring]
+
+Before runtime mutation, follow the
+xref:composition-lifecycle.adoc[validation and lifecycle workflow].

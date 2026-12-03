@@ -1,0 +1,145 @@
+version: "3"
+
+tasks:
+  default:
+    desc: "Documentation Taskfile"
+    cmds:
+      - echo "Docs Taskfile"
+  setup:
+    desc: "Install the documentation toolchain"
+    cmds:
+      - npm install --global antora@3.2.3 @antora/pdf-extension@1.0.1 @mermaid-js/mermaid-cli@12.0.0
+      - gem install --user-install asciidoctor-pdf --version 2.3.27
+      - antora --version
+      - mmdc --version
+      - PATH="$(ruby -r rubygems -e 'print Gem.user_dir')/bin:$PATH" asciidoctor-pdf --version
+  check:
+    desc: "Check that the documentation toolchain is available"
+    preconditions:
+      - sh: command -v antora >/dev/null 2>&1
+        msg: "Missing 'antora'. Run: task docs:setup"
+      - sh: command -v pdftotext >/dev/null 2>&1
+        msg: "Missing 'pdftotext' for PDF book checks. Install Poppler (poppler-utils on Debian/Ubuntu)."
+      - sh: npm root --global >/dev/null 2>&1 && test -d "$(npm root --global)/@antora/pdf-extension"
+        msg: "Missing '@antora/pdf-extension'. Run: task docs:setup"
+      - sh: command -v mmdc >/dev/null 2>&1
+        msg: "Missing 'mmdc' from Mermaid CLI. Run: task docs:setup"
+      - sh: command -v perl >/dev/null 2>&1
+        msg: "Missing 'perl', required to normalize Mermaid SVG output."
+      - sh: PATH="$(ruby -r rubygems -e 'print Gem.user_dir')/bin:$PATH" command -v asciidoctor-pdf >/dev/null 2>&1
+        msg: "Missing 'asciidoctor-pdf'. Run: task docs:setup"
+    cmds:
+      - antora --version
+      - mmdc --version
+      - PATH="$(ruby -r rubygems -e 'print Gem.user_dir')/bin:$PATH" asciidoctor-pdf --version
+  publication:test:
+    desc: "Verify independent publication queues and conflict-safe gh-pages pushes"
+    cmds:
+      - bash DOT-Docs/scripts/test-publication.sh
+  theme:check:
+    desc: "Check color preferences and the built site's accessible light/dark controls in a real browser"
+    cmds:
+      - node --test DOT-Docs/scripts/test-color-theme.mjs
+      - node DOT-Docs/scripts/test-color-theme-browser.mjs
+  contracts:generate:
+    desc: Refresh every catalogue README's declared interface inventory and aggregate documentation
+    cmds:
+      - node DOT-Docs/scripts/contract-inventory.mjs
+  contracts:check:
+    desc: Reject stale or missing interface documentation without claiming runtime acceptance
+    cmds:
+      - node --test DOT-Docs/scripts/test-contract-inventory.mjs
+      - node DOT-Docs/scripts/contract-inventory.mjs --check
+  domain:generate:
+    desc: Generate the complete Mermaid README, canonical DOT example and one-page A4 reference exports
+    cmds:
+      - mvn --batch-mode --no-transfer-progress -pl DOT-Domain verify -Ppublish-domain-diagram
+      - node DOT-Docs/scripts/domain-reference.mjs
+      - node DOT-Docs/scripts/model-reference.mjs
+      - node DOT-Docs/scripts/render-domain-reference.mjs
+      - node --test DOT-Docs/scripts/test-domain-reference.mjs
+      - node --test DOT-Docs/scripts/test-model-reference.mjs
+  domain:check:
+    desc: Check model/catalogue-driven documentation and validate its exact JSON example without deployment
+    cmds:
+      - node DOT-Docs/scripts/domain-reference.mjs --check
+      - node DOT-Docs/scripts/model-reference.mjs --check
+      - node --test DOT-Docs/scripts/test-domain-reference.mjs
+      - node --test DOT-Docs/scripts/test-model-reference.mjs
+      - node DOT-Docs/scripts/render-domain-reference.mjs --check
+  diagrams:
+    desc: "Render Mermaid sources to SVG for HTML and PNG for PDF"
+    deps:
+      - check
+    cmds:
+      - mkdir -p DOT-Docs/modules/dot-design/images/diagrams
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/tutorial-model-map.mmd -o DOT-Docs/modules/dot-design/images/diagrams/tutorial-model-map.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/tutorial-model-map.mmd -o DOT-Docs/modules/dot-design/images/diagrams/tutorial-model-map.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/tutorial-monitoring.mmd -o DOT-Docs/modules/dot-design/images/diagrams/tutorial-monitoring.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/tutorial-monitoring.mmd -o DOT-Docs/modules/dot-design/images/diagrams/tutorial-monitoring.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/tutorial-wiring.mmd -o DOT-Docs/modules/dot-design/images/diagrams/tutorial-wiring.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/tutorial-wiring.mmd -o DOT-Docs/modules/dot-design/images/diagrams/tutorial-wiring.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/domain-a4.mmd -o DOT-Docs/modules/dot-design/images/diagrams/domain-a4.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/domain-interfaces.mmd -o DOT-Docs/modules/dot-design/images/diagrams/domain-interfaces.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/dot-domain-overview.mmd -o DOT-Docs/modules/dot-design/images/diagrams/dot-domain-overview.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/dot-domain-overview.mmd -o DOT-Docs/modules/dot-design/images/diagrams/dot-domain-overview.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/overview-concepts.mmd -o DOT-Docs/modules/dot-design/images/diagrams/overview-concepts.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/overview-concepts.mmd -o DOT-Docs/modules/dot-design/images/diagrams/overview-concepts.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/dot-system-context.mmd -o DOT-Docs/modules/dot-design/images/diagrams/dot-system-context.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/contract-anchor-wire-chain.mmd -o DOT-Docs/modules/dot-design/images/diagrams/contract-anchor-wire-chain.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/composition-resolution-pipeline.mmd -o DOT-Docs/modules/dot-design/images/diagrams/composition-resolution-pipeline.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/composition-lifecycle.mmd -o DOT-Docs/modules/dot-design/images/diagrams/composition-lifecycle.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/dot-ownership-chain.mmd -o DOT-Docs/modules/dot-design/images/diagrams/dot-ownership-chain.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/composition-resolution-stages.mmd -o DOT-Docs/modules/dot-design/images/diagrams/composition-resolution-stages.svg -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b transparent
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/dot-system-context.mmd -o DOT-Docs/modules/dot-design/images/diagrams/dot-system-context.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/contract-anchor-wire-chain.mmd -o DOT-Docs/modules/dot-design/images/diagrams/contract-anchor-wire-chain.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/composition-resolution-pipeline.mmd -o DOT-Docs/modules/dot-design/images/diagrams/composition-resolution-pipeline.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/composition-lifecycle.mmd -o DOT-Docs/modules/dot-design/images/diagrams/composition-lifecycle.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/dot-ownership-chain.mmd -o DOT-Docs/modules/dot-design/images/diagrams/dot-ownership-chain.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - mmdc -i DOT-Docs/modules/dot-design/attachments/diagrams/composition-resolution-stages.mmd -o DOT-Docs/modules/dot-design/images/diagrams/composition-resolution-stages.png -c DOT-Docs/mermaid-config.json -p DOT-Docs/mermaid-puppeteer-config.json -b white -s 2
+      - >-
+        perl -0pi -e 's{<rect\b(?!(?=[^>]*\bwidth=)(?=[^>]*\bheight=))[^>]*/>}{}g'
+        DOT-Docs/modules/dot-design/images/diagrams/*.svg
+  build:
+    desc: "Build the Antora documentation site (HTML + PDF exports)"
+    deps:
+      - diagrams
+    env:
+      CI: "true"
+    cmds:
+      - node --test DOT-Docs/scripts/test-book-pdfs.mjs
+      - echo "Running Antora to generate documentation site..."
+      - >-
+        REPO_ROOT="$(git rev-parse --show-toplevel)" && cd "$REPO_ROOT" &&
+        effective_playbook="$(mktemp "$REPO_ROOT/DOT-Docs/.antora-playbook.XXXXXX.yaml")" &&
+        trap 'rm -f "$effective_playbook"' EXIT &&
+        bash DOT-Docs/scripts/prepare-antora-playbook.sh "$effective_playbook" &&
+        PATH="$(ruby -r rubygems -e 'print Gem.user_dir')/bin:$PATH"
+        antora generate --clean --log-failure-level warn "$effective_playbook"
+      - echo "Documentation site generated in 'DOT-Docs/build/site'."
+      - >-
+        node DOT-Docs/scripts/model-reference.mjs --check-site DOT-Docs/build/site
+        "$(sed -n 's/^version: //p' DOT-Docs/antora.yml)"
+      - node DOT-Docs/scripts/test-book-pdfs.mjs --check-site DOT-Docs/build/site
+      - REPO_ROOT="$(git rev-parse --show-toplevel)" && find "$REPO_ROOT/DOT-Docs/build/site" -type f -name '*.pdf'
+      - task: theme:check
+  markitdown:
+    desc: "Convert every PDF under DOT-Docs to Markdown beside the source file"
+    preconditions:
+      - sh: command -v markitdown >/dev/null 2>&1
+        msg: "Missing 'markitdown'. Install it before running this task."
+    cmds:
+      - |-
+        REPO_ROOT="$(git rev-parse --show-toplevel)"
+        find "$REPO_ROOT/DOT-Docs" -type f -iname '*.pdf' -exec sh -c '
+          for pdf do
+            markitdown "$pdf" -o "${pdf%.*}.md"
+          done
+        ' sh {} +
+  run:
+    desc: "Serve the generated Antora documentation site"
+    deps:
+      - build
+    cmds:
+      - echo "Serving the documentation site at http://localhost:8000"
+      - REPO_ROOT="$(git rev-parse --show-toplevel)" && npx http-server "$REPO_ROOT/DOT-Docs/build/site" -p 8000 -c-1

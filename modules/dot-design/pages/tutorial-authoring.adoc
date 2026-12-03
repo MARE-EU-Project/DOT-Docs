@@ -1,0 +1,212 @@
+= 2. Create an interface-aware DOT
+:page-pagination!:
+:page-book-pdf: dots-in-action
+:page-book-title: DOTs in Action
+:description: Author a pinned Prometheus definition, explain its model, and add a required interface, service configuration and a second deployment.
+
+Now build the definition yourself. You will keep the real product identity
+`Prometheus@3.15.1`, use its official OpenAPI document and bind two named
+Integration Points to a real service port. This is a *private learning copy*,
+not a second catalogue entry or a renamed fork of Prometheus.
+
+Continue in the same Bash shell from Lesson 1, with `LAB` and `DOT_REPOSITORY`
+set. No runtime is started in this lesson.
+
+*Goal:* create `$LAB/prometheus/dot.json` with verified interfaces and two
+deployment choices. *You will learn:* Contract ownership, provided/required
+Connectors and service-scoped configuration. Keep the generated scaffold so you
+can review exactly what the enrichment changes.
+
+== Author the provided interfaces
+
+Reuse the catalogue's reviewed image digest and official Contract URL/hash.
+The CLI creates identifiers and the complete generated-model document:
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=author]
+----
+
+Expected: an owned interface is verified, the output is saved, and reusable
+validation succeeds. `Draft verified: two provided Connectors` is your checkpoint.
+You supplied the release and selected operations; the CLI constructed their
+readable IDs and service bindings.
+
+[#tutorial-editor]
+=== Open a learning file
+
+Use an editor you know. The following terminal example uses nano; install it
+with your distribution's package manager if it is missing. First print the
+actual path, then open the file:
+
+[source,bash]
+----
+printf '%s\n' "$LAB/base/dot.json"
+nano "$LAB/base/dot.json"
+----
+
+This first inspection needs no edit; Ctrl-X exits. For later changes, Ctrl-O
+then Enter saves the displayed filename; Ctrl-X returns to the terminal. See
+https://www.nano-editor.org/dist/latest/cheatsheet.html[the nano shortcuts].
+A graphical editor must open the printed full path, not the literal `$LAB/...`.
+
+=== Read the generated fields
+
+The generated fields below explain what you have opened:
+
+[cols="2,4",options="header"]
+|===
+|What you see |What it means here
+|`id`, `name`, `version`
+|One real tool release: `Prometheus@3.15.1`. This is not the CLI version.
+|`skills`
+|`Metrics-Scraping` is a capability reference, not an API operation.
+|`contracts`
+|A complete owned declaration. `payload.url` points to raw official bytes;
+`sha256` pins them. Contract version `3.1.0` is the OpenAPI standard version.
+|`connectors`
+|`build-information` and `promql-query-api` provide selected operations from
+that Contract. Their selectors are JSON Pointers, separate from Contract IDs.
+|`runtimes[].platform`
+|The `DOCKER` engine: where this deployment runs.
+|`deployments[].id` and `manifest`
+|`docker-image` selects a `DOCKER_IMAGE` mechanism and exact image bytes.
+|`services`, `ports`, `connectorBindings`
+|Service `prometheus` materializes both Connectors on the named `http` port, 9090.
+The flag `http:9090` supplies a port name and number. The generated port's
+`protocol` is initially `TCP`; naming it `http` does not change that field.
+|`metadata`
+|Definition audit timestamps. Live endpoints and lifecycle state are elsewhere.
+|===
+
+.Java integrations
+[%collapsible]
+====
+For Java integrations, see
+xref:dot-domain:model-deployment.adoc#model-DockerImageTag[the current digest-reference decoding limit].
+Keep the image pin; this exercise uses the CLI.
+====
+
+For example, one generated Connector looks like this:
+
+// tag::tutorial-connector-example[]
+[source,json]
+----
+{
+  "id": "build-information",
+  "name": "build-information",
+  "role": "PROVIDES",
+  "contractId": "Prometheus@3.15.1::OpenAPI::HTTP",
+  "selector": "#/paths/~1status~1buildinfo/get"
+}
+----
+// end::tutorial-connector-example[]
+
+`~1` encodes `/` inside a JSON Pointer segment. It selects the operation from
+verified Contract bytes; a documentation hyperlink would not establish an API
+match. The image pin and document pin establish identity and integrity, not
+publisher authenticity by themselves: the catalogue's provenance still matters.
+
+== Describe what Prometheus needs
+
+An API provider can also be a consumer. Prometheus needs an exporter endpoint
+and a scrape configuration file. Its catalogue definition already documents
+that requirement and the real configuration path. Reuse those release-matched
+parts instead of inventing another interface. Also add its existing Compose
+deployment to see how one DOT supports more than one mechanism:
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=complete]
+----
+
+Read the diff. There are four intentional changes:
+
+. `scrape-target` is a *REQUIRES* Connector referencing Node Exporter's exact
+  Contract and originating DOT. Prometheus does not copy or own that Contract.
+. The named service port is labelled `HTTP`, the actual application protocol.
+  This matters when deriving an HTTP URL for another tool; the network
+  transport still uses TCP. The initial native scaffold uses a TCP label.
+. The image deployment declares `/etc/prometheus/prometheus.yml` as a required
+  service configuration file. The composition will supply its contents.
+. The same Docker Runtime gains the catalogue's `docker-compose` deployment,
+  including its verified URL payload and declared defaults.
+
+The final `$LAB/prometheus/dot.json` has three Connectors and two deployments. It
+is complete for the interfaces taught here; it is not a copy of every capability
+Prometheus could have. `DOCKER_IMAGE` and `DOCKER_COMPOSE` are mechanisms on the
+same engine. A Kubernetes deployment would belong in another Runtime.
+
+The Prometheus service now declares the required file
+`/etc/prometheus/prometheus.yml`; Lesson 3 supplies its contents for your
+monitoring use case. The general rules for defaults and service-scoped
+configuration are in
+xref:dots-for-dummies.adoc#_describe_configuration_where_it_belongs[DOTs for Dummies].
+
+== Try the guided editor
+
+This optional exercise changes declarations only. From the same shell:
+
+[source,bash]
+----
+dotx edit "$LAB/prometheus/dot.json" --interactive \
+  --output "$LAB/prometheus.candidate.json" \
+  --repository "$DOT_REPOSITORY"
+----
+
+Choose *Skills*, then *Add catalogue capability*. Filter for `Observability`,
+select it, then choose *Review and save*. Review the summary and explicitly
+choose *Write draft*. Arrows browse, typing filters, Enter
+selects, Ctrl-U clears a text field and Ctrl-C cancels. `ACCESSIBLE=1` selects
+line menus. The default publication choice is Cancel.
+In that fallback, `/text` filters, the displayed number selects, and `q` cancels.
+
+Compare the candidate to the original. Unchanged Connector IDs, manifests and
+configuration stay intact. The candidate is not automatically promoted; the
+remaining lessons deliberately use `$LAB/prometheus/dot.json`. Try another edit
+with an unused output path and cancel: no second candidate should appear.
+
+The released editor handles interfaces and Skills. On Next,
+xref:dot-cli:authoring.adoc#add-deployment[Add deployment] can append a Docker-image or Helm
+alternative without changing existing manifests. It does not edit existing
+deployment configuration or generate the Docker Compose enrichment above.
+For a genuinely new tool, use its own release, image and interfaces rather than
+relabelling these ones.
+
+.Inspect more detail when you need it
+[%collapsible]
+====
+The included commands use concise inspection to keep the next action visible.
+For the full declared configuration and bindings, run:
+
+[source,bash]
+----
+dotx inspect "$LAB/prometheus/dot.json" --verbose
+----
+
+This is still declaration inspection; no runtime is started.
+====
+
+If a creation block says the destination exists, your earlier work is protected.
+Inspect that existing file and follow the
+xref:tutorial-first-dot.adoc#resume-tutorial[resume/retry guidance]; do not remove
+an edited definition just to make the block run again.
+
+== Checkpoint
+
+Continue when reusable validation passes for `$LAB/prometheus/dot.json` and
+inspection shows three Connectors and both `docker-image` and `docker-compose`.
+The optional editor candidate is separate; the next lesson uses the enriched
+`prometheus/dot.json` you just validated.
+
+.Explain it back: where does the future scrape target belong?
+[%collapsible]
+====
+The DOT declares the required interface and the supported configuration path.
+The composition selects a concrete exporter and supplies the scrape file. Its
+Edge materializes that exporter's address into the execution copy of the file.
+Changing the monitoring use case does not require another product identity.
+====
+
+*xref:tutorial-first-dot.adoc[Previous lesson]* · *xref:dots-in-action.adoc[All lessons]* ·
+*Next: xref:tutorial-composition.adoc[make this authored DOT consume real metrics].*

@@ -1,0 +1,2218 @@
+// tag::overview[]
+This guide explains how independently authored Dynamic Open Trust (DOT)
+components participate in composition by referring to authoritative Contracts
+rather than duplicating contract-defined facts. It explains the DOT Connector model and the versioned `dotx compose` format, and
+follows the complete path from a logical capability to a deployed connection.
+
+For a technology-neutral consumer boundary, see
+xref:integration-handoff.adoc[integration handoff].
+
+== Read this first
+
+[IMPORTANT]
+====
+Keep these three boundaries intact:
+
+. A *Contract* describes what can be exchanged.
+. A *Connector* is a named integration point that provides or requires an interface.
+  It can select a Contract operation, express a supported provider-neutral
+  requirement, or declare a contractless boundary.
+. An *Edge* joins two Vertices in a Composition. Its *Channels* connect
+  selected Connector IDs on the two Vertices. A DOT owns the full definitions;
+  a Vertex selects them without copying their metadata.
+
+A structurally valid, deployable DOT is not automatically interoperability-ready.
+`dotx validate <bundle> --offline --profile interoperable` additionally requires
+a Contract for every Connector and a Contract-backed provided Connector for each
+exposed service port. The older `reusable` profile preserves mixed evidence
+during migration. Neither profile discovers undeclared implementation endpoints
+or replaces live producer acceptance. The
+https://github.com/MARE-EU-Project/DOT-Repository/blob/main/CONTRACT-AUDIT.md[catalogue Contract audit]
+records official sources, source-derived internal descriptions, licensing
+boundaries, and remaining gaps. From DOT-Design,
+`task testing:contracts:readiness` produces a per-bundle strict-profile report;
+known gaps remain failures, not an interoperability certification.
+
+If a value changes between installations--for example a host, URL, port,
+credential, realm, broker, namespace, or device--it does not belong in a
+Connector.
+====
+
+[#continue-through-the-workflow]
+[cols="2,3",options="header"]
+|===
+| If you want to... | Start with
+
+| Publish a composable DOT
+| xref:authoring-anchors.adoc#authoring-two-composable-dots[Authoring two
+  composable DOTs], then xref:authoring-anchors.adoc#contract-backed-connectors[Contract-backed
+  Connectors] and xref:authoring-anchors.adoc#binding-a-connector-to-a-deployment[deployment binding].
+
+| Connect existing DOTs
+| xref:composition-documents.adoc#composition-documents-and-dot-instances[Composition
+  documents and DOT instances], xref:wiring-and-security.adoc#direct-requestresponse-edge[direct
+  request/response edges], and xref:wiring-and-security.adoc#materializers[materializers].
+
+| Model messaging through a broker
+| xref:wiring-and-security.adoc#brokered-edge[Brokered edges] and
+  xref:wiring-and-security.adoc#path-and-channel-parameters[path and channel parameters].
+
+| Handle authentication or secrets
+| xref:wiring-and-security.adoc#security-and-secrets[Security and secrets].
+
+| Operate a composition
+| xref:composition-lifecycle.adoc#validation-resolution-and-lifecycle[Validation,
+  resolution, and lifecycle] and xref:composition-lifecycle.adoc#troubleshooting[troubleshooting].
+
+| Design a new 6G integration type
+| xref:composition-lifecycle.adoc#what-does-not-belong-in-a-connector[Connector
+  boundaries], xref:composition-lifecycle.adoc#choosing-an-extension-point[extension
+  points], and xref:composition-lifecycle.adoc#6g-security-composition-patterns[6G
+  security composition patterns].
+|===
+
+== Release status and supported profile
+
+The Connector terminology and ID-list selections described here are a *Next/source
+format change*. Use the matching DOT-CLI and DOT-Repository source revisions.
+Each published CLI release uses the format documented for its version. Release
+0.5.0 predates the simplified graph described here. No compatibility aliases or automatic lock/state
+migration are provided. Destroy running compositions with their original CLI
+before switching formats, update authored definitions, and regenerate and review
+locks with the matching source CLI.
+
+A Connector is defined once in `Dot.connectors`. For example, a provider declares
+`node-metrics`, and a consumer declares `scrape-target`. All Connectors of the
+selected DOT are available through its Vertex.
+An Edge names the two Vertices. Its Channel uses `fromConnector: node-metrics`
+and `toConnector: scrape-target`. Concrete addresses and container IDs remain
+runtime data.
+
+=== Updating an earlier source definition
+
+[cols="1,1",options="header"]
+|===
+| Earlier field | Next/source field
+| `Dot.anchors` | `Dot.connectors` (same interface metadata and IDs)
+| `Service.anchorBindings` | `Service.connectorBindings`
+| Binding `anchorId` | Binding `connectorId`
+| Vertex `connectors` | Removed; Channels select IDs from the endpoint DOTs directly
+| `Composition.exposedAnchors` | Removed; select `vertex/connector` directly for forwarding
+| Connector `contract.id` and `contract.selector` | Connector `contractId` and `selector`
+| Connector `contract.source` | Removed; the exact owner is derived from qualified `contractId`
+|===
+
+Edge `from`/`to` still name Vertices. Channel `fromConnector`/`toConnector`
+still select DOT-local IDs. Do not put full Connector definitions in a Vertex.
+After updating, run `dotx compose lock <composition.yaml>` and review the lock,
+then run `dotx compose validate <composition.yaml> --locked` before deployment.
+
+
+The current executable profile supports:
+
+* local DOT definitions or exact catalogue releases selected by ID/version,
+  with explicitly owned, digest-verified Contract documents;
+* OpenAPI, AsyncAPI, Protobuf, GraphQL and supported SPARQL Contract selectors;
+* contractless protocol/media declarations when no supported contract exists;
+* named deployment selection and service-port bindings;
+* explicit environment-variable and config-file materializers;
+* explicit externally owned gateway bindings for cross-platform edges, with
+  ownership and no-cleanup semantics recorded in resolved composition, lock, and state;
+* Docker Image composition networking and per-instance identity;
+* Kubernetes and Helm deployment/readiness through the existing single-DOT lifecycle;
+* reference-only process-environment and Kubernetes Secret inputs;
+* rollback, private local state, resumable partial apply, status, and reverse-order destroy;
+* contract-authorized active probes for safe OpenAPI operations, GraphQL
+  query/mutation/SSE lifecycles, finite side-effect-free unary/client/server/
+  bidirectional gRPC calls, and correlated AsyncAPI MQTT/NATS/Kafka/AMQP delivery within
+  one Docker network or Kubernetes namespace; and
+* fail-closed handling of ambiguity, unknown compatibility, unsupported privilege grants, and unreachable cross-platform materialization.
+
+The authoritative machine-readable boundary is
+`DOT-Testing/acceptance/composition/v1/profile.json`. Run
+`task testing:compose:acceptance` to compare the installed CLI help and emitted
+schema with that profile, verify every committed lock, exercise all twenty-one
+cross-standard edges and six runtime dry-run adapters, and emit revision-pinned,
+secret-free JSON evidence.
+
+It is not a general multi-host production orchestrator. Shared state,
+composition-owned cross-platform gateways or tunnels, external secret-store
+plugins, multi-scheme authentication, unsafe or unbounded gRPC, AsyncAPI event
+protocols other than MQTT, NATS, Kafka, and AMQP 0-9-1, AMQPS/AMQP 1.0, and cross-platform probe pairs outside the explicit-gateway profile remain
+outside this profile.
+
+Single-DOT live lifecycle evidence for a runtime adapter is not automatically
+multi-DOT composition acceptance. The profile records validation, resolution,
+dry-run, single-DOT live lifecycle, and composition live lifecycle separately
+for each adapter.
+
+== The five distinct objects
+
+[cols="1,2,3",options="header"]
+|===
+| Object | Owner | Responsibility
+
+| Contract
+| DOT author
+| Authoritative operation, message, payload, protocol, and security description
+  in OpenAPI, AsyncAPI, Protobuf, GraphQL, or current-source SPARQL.
+
+| Connector
+| DOT author
+| Stable DOT-local ID and composition role selecting one contract element, or declaring
+  explicit communication facts when no contract exists.
+
+| Connector binding
+| DOT author
+| Maps one Connector ID to a named port of a deployment service. It does not
+  contain a live address.
+
+| Edge
+| Composer/operator
+| Joins two named Vertices and contains one or more Channels.
+
+| Channel
+| Composer/operator
+| Connects the two Vertices' Connectors and may select a provider, consumer, or
+  broker service-port endpoint.
+
+| Materializer
+| Composer/operator
+| Explicitly writes a resolved connection value into configuration declared by
+  a participating service.
+|===
+
+=== Where each fact lives
+
+[cols="2,2,3",options="header"]
+|===
+| Fact | Source of truth | Referenced by
+
+| API operation, message, schemas, protocol, media type, security requirement
+| Contract payload
+| `Connector.selector`
+
+| Logical composition point and provider/consumer role
+| `Dot.connectors[]`
+| `Channel.fromConnector` or `Channel.toConnector`, resolved against each endpoint DOT
+
+| Service and named port implementing a Connector
+| `Service.connectorBindings[]`
+| Resolved service endpoint
+
+| Configuration the service permits a deployer to supply
+| `Service.config`
+| Deployment input or materializer target
+
+| Selected DOT version, topology, readiness, parameter values, and secret references
+| Composition document
+| `dotx compose` inspection and lifecycle
+
+| Concrete runtime address and port
+| Explicit composition network binding or resolved service endpoint
+| Materializer or explicit Connector forwarding
+
+| Live reachability, authentication result, and policy decision
+| Runtime probe or external policy system
+| Operational evidence; never persisted as a Connector fact
+|===
+
+The ownership chain is:
+
+.Provider-to-consumer ownership chain
+ifndef::loader-assembler[]
+image::diagrams/dot-ownership-chain.svg["Ownership chain across provider DOT, composition, runtime endpoint, and consumer DOT",align=center,scaledwidth=95%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/dot-ownership-chain.png["Ownership chain across provider DOT, composition, runtime endpoint, and consumer DOT",align=center,scaledwidth=95%]
+endif::[]
+
+ifndef::loader-assembler[]
+xref:attachment$diagrams/dot-ownership-chain.mmd[View the Mermaid source].
+endif::[]
+
+These objects must not collapse into one schema. In particular, a edge is not
+part of either DOT, and a live URL is not part of a Connector.
+
+=== Resolution pipeline
+
+.Authoring, resolution, and runtime resolution
+ifndef::loader-assembler[]
+image::diagrams/composition-resolution-stages.svg["Authoring declarations resolved into a deterministic resolved composition and runtime deployment facts",align=center,scaledwidth=95%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/composition-resolution-stages.png["Authoring declarations resolved into a deterministic resolved composition and runtime deployment facts",align=center,scaledwidth=95%]
+endif::[]
+
+ifndef::loader-assembler[]
+xref:attachment$diagrams/composition-resolution-stages.mmd[View the Mermaid source].
+endif::[]
+
+This resembles compilation: validate the independently authored inputs, link
+stable references, resolve deployment details deterministically, and only then
+mutate runtime state. A failure at one phase is not evidence that a later phase
+was attempted.
+// end::overview[]
+
+// tag::authoring[]
+== Authoring two composable DOTs
+
+Use this sequence when introducing a new connection:
+
+. Put the operation or message boundary in an OpenAPI, AsyncAPI, Protobuf,
+  GraphQL, or current-source SPARQL Contract within its supported profile. Use
+  the contractless form only when no supported Contract describes the boundary.
+. Add a stable `PROVIDES` Connector to the provider DOT and a stable `REQUIRES`
+  Connector to the consumer DOT. Select the authoritative Contract element from
+  each Connector; do not copy its protocol or payload fields.
+. On every deployable implementation, bind each locally provided,
+  non-brokered Contract-backed Connector to the named `ServicePort` implementing
+  its listener. Required interfaces consume configuration, not an invented
+  local listener. Brokered AsyncAPI participants use the composition's broker
+  endpoint; a sender's local service port is not that broker endpoint.
+. Declare every consumer configuration input on its `Service`,
+  including sensitivity. This declaration is the allow-list for composition.
+. Validate each DOT with `dotx validate` before writing a composition. Supply
+  the matching catalogue with `--repository` for external Contract references;
+  their exact originating DOTs must remain available.
+. Add named, ID/version-pinned Vertices to a separate composition document.
+  Their DOTs supply the authoritative Connector and Contract declarations.
+. Connect the Connector IDs through Channels on an Edge. Add an explicit broker endpoint,
+  parameter values, security binding, or materializer only when the connection
+  requires it.
+. Run `dotx compose lock` and commit the generated lock beside the composition.
+  Review digest changes as changes to the resolved DOT-to-DOT graph.
+. Run `dotx compose validate` to check the document and `dotx compose inspect` to
+  inspect the resolved topology. Treat `UNKNOWN` compatibility as missing
+  evidence, not as success.
+. Use `apply --dry-run` before execution. After apply, use `compose probe` for
+  safe Contract-derived traffic and `status` for native runtime status,
+  configuration evidence, and the latest redacted probe evidence. Dedicated
+  acceptance tests remain necessary for authentication, authorization, mutable
+  operations, and application-specific outcomes.
+
+The reusable three-DOT worked example is under
+`DOT-Repository/Compositions/keycloak-apisix-oauth/`: `composition.yaml`
+owns the wiring and references canonical DOT definitions and their local
+Contracts; `runtime/` holds non-secret instance inputs. The executable acceptance
+harness remains in `DOT-Testing/e2e/api-gateway-oidc/`.
+
+[NOTE]
+====
+New Connector IDs use explicit DOT-local kebab-case keys such as `build-information`.
+Composition ownership identifiers still use the canonical lowercase UUIDv4 text
+form defined by https://www.rfc-editor.org/rfc/rfc9562.html[RFC 9562]. Generate a
+fresh Composition UUID for a new independently owned graph; do not reuse demo
+ownership identities. Existing Connector UUID strings remain readable only when
+explicitly declared; they are not aliases for the migrated catalogue keys.
+Catalogue DOT IDs use `<name>@<tool-release>` and Contract IDs use
+`<origin-DOT.id>::<standard>::<name>`, for example
+`Keycloak@26.8.1::OpenAPI::Admin`. The ID identifies the interface, not an
+operation: the Connector's separate selector chooses the operation/path.
+Consumers keep the originating Contract ID. Each DOT references at least one meaningful Skill.
+====
+
+== Contract-backed Connectors
+
+A contract-backed Connector carries stable identity and selects one authoritative
+contract element. It deliberately omits protocol, direction, media type,
+payload schema, and security fields that the Contract already defines.
+This excerpt selects Prometheus's real build-information operation; the Connector
+key is DOT-local; this excerpt is not a second catalogue definition.
+
+[source,json]
+----
+{
+  "id": "build-information",
+  "name": "build-information-http",
+  "role": "PROVIDES",
+  "contractId": "Prometheus@3.15.1::OpenAPI::HTTP",
+  "selector": "#/paths/~1status~1buildinfo/get"
+}
+----
+
+The opposite DOT declares its own `REQUIRES` Connector. An exact consumer selects
+the same Contract ID and operation; independently authored Contracts are not
+automatically interchangeable. AsyncAPI additionally requires complementary
+operations. Unsupported matches fail rather than being inferred from names.
+
+The selector identifies an operation, not just a data type. Its request and
+response schemas belong to the verified Contract. OpenAPI parameters, request bodies, responses,
+media types and their schema references remain in that one authoritative
+document. A documentation-page URL does not add machine-readable semantics.
+
+=== Ownership is not consumption
+
+`Dot.contracts` contains this product's authoritative declarations. A consumer
+references an external interface on its Connector without copying its Contract or
+payload. For example, a Prometheus API consumer uses:
+
+[source,json]
+----
+{
+  "id": "read-build-information",
+  "name": "read-build-information",
+  "role": "REQUIRES",
+  "contractId": "Prometheus@3.15.1::OpenAPI::HTTP",
+  "selector": "#/paths/~1status~1buildinfo/get"
+}
+----
+
+`contractId` and `selector` are required together. There is no nested Contract
+reference or explicit Connector source field. For this example, the ID prefix
+derives exactly `repository://Prometheus@3.15.1`; that owner must declare the
+complete Contract in the selected catalogue. Opaque IDs are supported only for
+locally declared Contracts, not external dependencies. Validation resolves its verified asset
+and selector; another bundle's copy cannot rescue a missing origin. Run from
+the matching catalogue context. A detached consumer with unavailable origins
+fails; `--offline` never skips these checks. A DOT implementing an externally
+defined interface may similarly reference its origin on a `PROVIDES` Connector
+without claiming authorship. Service Contract bindings describe provided APIs,
+not every API the service calls.
+
+Qualified root Contract IDs must start with the *exact* owning `Dot.id` plus
+`::`, including the tool release. For example, `Prometheus@3.15.1` owns
+`Prometheus@3.15.1::OpenAPI::HTTP`, not the older `Prometheus@3.15.0::OpenAPI::HTTP`.
+The catalogue uses the official specification from the selected release where
+available, retaining upstream bytes and SHA-256 pins. A Contract document's API
+version remains separate from the tool release; upstream `info.version` must
+not be edited merely to match an ID. Derived projections stay labelled as
+derived, and a minor-line specification is not exact patch-version acceptance.
+
+Exact consumers must select the originating release actually used by the edge.
+A reusable consumer can declare distinct optional required Connectors for supported
+releases; the composition selects one explicitly. This does not create version
+aliases, infer cross-release compatibility, or upgrade deployed software.
+After a declaration changes, regenerate and review the affected locks and rerun
+live acceptance; previous receipts do not qualify the changed graph.
+
+Contracts are resolved automatically from each selected DOT and the exact
+owners named by qualified external `contractId` values. No separate Contract
+input list is needed. The exact owner supplies the declaration, raw URL and
+digest. Locks fingerprint that `dot.json`, never a machine-specific cache path.
+`compose validate`, `inspect` and `lock` accept `--offline` after online
+validation has warmed the verified cache. Missing owners fail closed.
+
+=== Provider-neutral OIDC discovery
+
+APISIX accepts an OIDC provider; its reusable root must not select Keycloak or
+embed a Keycloak discovery Contract. Its discovery Connector instead declares:
+
+[source,json]
+----
+{
+  "id": "oidc-discovery",
+  "name": "oidc-discovery",
+  "role": "REQUIRES",
+  "requirement": "OIDC_DISCOVERY_1_0"
+}
+----
+
+Contract, requirement and explicit protocol/media modes are mutually exclusive.
+The existing composition Channel selects Keycloak's provider Connector, Contract and
+operation. The narrow profile verifies a GET configuration endpoint and a JSON
+HTTP-200 object schema requiring `issuer`, `authorization_endpoint`,
+`token_endpoint`, `jwks_uri`, `response_types_supported`,
+`subject_types_supported` and `id_token_signing_alg_values_supported`, with URI
+strings and string-array types as appropriate. It conservatively requires token
+endpoint metadata; unsupported schema shapes fail closed. This is not generic
+OpenAPI substitutability, full OIDC certification, or live issuer/TLS validation.
+
+`dotx compose inspect --json` reports `requirementProfile` alongside the actual
+provider Contract. Locks pin external origin definitions and selected payloads.
+Optional interfaces without an edge are not reported as connected. The unused APISIX
+forwarded-discovery example Connector was removed. Protected-metadata routes are
+still explicitly derived, composition-configured examples, not a native APISIX
+Admin API or unconditional route. Use the matching pinned CLI/catalogue and
+follow xref:compatibility.adoc[the compatibility policy] when changing artifacts.
+
+=== Reading compatibility results
+
+The resolver compares the provider and consumer across independently explainable
+dimensions:
+
+[cols="1,3",options="header"]
+|===
+| Dimension | Meaning
+
+| Role and direction
+| The connection is from `PROVIDES` to `REQUIRES`, and the selected interaction
+  directions can communicate.
+
+| Protocol and media
+| Resolved protocol and media-type sets have a usable intersection.
+
+| Interaction
+| Request/response, publish/subscribe, streaming, query, mutation, or
+  subscription behavior agrees.
+
+| Schema
+| Ordinary Contract-backed edges require the same authoritative Contract and
+  operation (complementary operations for AsyncAPI). This is interface identity,
+  not a general provider-output/consumer-input schema compatibility algorithm.
+  Different Contract IDs are rejected; matching shapes do not override that rule.
+
+| Security
+| Contract requirements are understood and, for execution, a complete
+  supported binding has all required declared inputs.
+|===
+
+`INCOMPATIBLE` means comparable evidence conflicts. `UNKNOWN` means evidence is
+missing or the current resolver cannot prove the dimension. `validate` and `inspect`
+may explain `UNKNOWN`; apply rejects it. An explicit mediator DOT is preferable
+to weakening compatibility when protocols or payloads genuinely differ.
+
+=== Selector syntax
+
+[cols="1,2,2",options="header"]
+|===
+| Standard | Selector | Example
+
+| OpenAPI
+| RFC 6901 URI-fragment JSON Pointer to an Operation Object
+| `#/paths/~1alerts/post`
+
+| AsyncAPI
+| RFC 6901 URI-fragment JSON Pointer to an Operation Object
+| `#/operations/publishAlert`
+
+| Protobuf
+| Fully qualified service method
+| `mare.security.AlertService.PublishAlert`
+
+| GraphQL
+| Root-field schema coordinate
+| `Mutation.publishAlert`
+
+| SPARQL (0.4.0)
+| Exact absolute `sd:endpoint` IRI in the W3C Service Description
+| `http://localhost:7878/query`
+|===
+
+For OpenAPI and AsyncAPI, `/` in a JSON Pointer token becomes `~1` and `~`
+becomes `~0`. Concrete path or channel template values belong to a composition
+edge's `parameters`, not to the Connector.
+
+=== Supported Contract representation matrix
+
+[cols="1,1,2,2",options="header"]
+|===
+| Standard | Contract `format` | Authoritative interaction | Composition evidence
+
+| OpenAPI
+| `YAML` or `JSON`
+| Request/response operation, including path and security requirements
+| One shared selector; `REQUEST_RESPONSE` for both participants
+
+| AsyncAPI
+| `YAML` or `JSON`
+| Message operation and Channel Object
+| Distinct complementary selectors; `SEND` and `RECEIVE`, plus the resolved channel address
+
+| Protocol Buffers (Proto3; including gRPC service declarations)
+| `PROTOBUF`
+| Fully qualified RPC and unary or streaming shape
+| One shared method selector; `REQUEST_RESPONSE`, `CLIENT_STREAM`,
+  `SERVER_STREAM`, or `BIDIRECTIONAL_STREAM`
+
+| GraphQL
+| `GRAPHQL`
+| SDL root field
+| One shared schema coordinate; `QUERY`, `MUTATION`, or `SUBSCRIPTION`
+
+| SPARQL 1.1 (0.4.0)
+| `N_TRIPLES`
+| W3C Service Description query endpoint advertising SPARQL 1.1 Query and SPARQL Results JSON
+| One exact endpoint IRI selector; `QUERY` for both participants
+|===
+
+`dotx compose inspect --json` exposes the resolved `contractStandard`,
+`contractFormat`, `providerInteraction`, and `consumerInteraction` on each
+contract-backed edge. These fields are derived from the supplied Contract and
+therefore do not duplicate authoring metadata in either Connector or composition.
+The deterministic `DOT-Testing/composition/contract-standards/` matrix connects
+provider and consumer DOTs through the established standard profiles; native
+query/metrics regressions qualify their own bounded source additions.
+
+[#native-query-and-metrics-profiles]
+=== Native query and metrics profiles in 0.4.0
+
+These additions are supported in *0.4.0*. Use matching Java-derived schemas, CLI and catalogue definitions and
+record exact revisions, modified state and binary digest. They do not change
+the published v0.3.0 binary or establish live production acceptance.
+
+`SPARQL` is a canonical Contract standard, with `format: N_TRIPLES` and
+`version: "1.1"`. The pinned payload is a W3C Service Description; the selected
+service must advertise `sd:SPARQL11Query` and
+`http://www.w3.org/ns/formats/SPARQL_Results_JSON`. A selector is its exact
+absolute `sd:endpoint` IRI, not the HTTPS payload URL, a blank-node label or a
+query string. Duplicate identical triples have RDF set semantics; conflicting
+or ambiguous endpoints fail. The parser accepts at most 1 MiB and 4096 unique
+triples, rejects named graphs and relative identifiers, and performs no remote
+RDF loading or inference.
+
+The descriptor's escaped endpoint path is combined with the runtime service
+binding; its authority never selects a host to contact. Compatibility requires
+the same originating Contract ID and endpoint selector. This establishes only
+the declared query/result capability: dataset contents, arbitrary query
+obligations, updates, entailment, extensions and authentication remain outside
+the profile. A query-and-update service can expose its query capability;
+an update-only endpoint cannot satisfy it.
+
+OpenMetrics is an HTTP response format under an ordinary `OpenAPI` Contract,
+not another interface-description language or enum value. Describe the actual
+successful operation response as either
+`application/openmetrics-text; version=1.0.0; charset=utf-8` or
+`text/plain; version=0.0.4; charset=utf-8` for Prometheus text. Contract.version
+continues to identify the OpenAPI document version. Error/default-only media
+declarations do not activate native metrics validation. Neither representation
+proves metric names, labels, units, application queries or physical host access.
+
+The current Node Exporter 1.12.1 and cAdvisor 0.60.6 handlers serve Prometheus
+text 0.0.4. Their OpenAPI envelopes are source-derived projections of those
+handlers, not vendor-published specifications or evidence of OpenMetrics
+negotiation. Oxigraph 0.5.13 uses the unchanged Service Description generated
+by its official image; that runtime capture is not a static vendor URL.
+Preserve these provenance distinctions when reviewing payload pins or reusing
+the catalogue. GraphDB's configured repository/query boundary remains an
+explicit gap until qualified independently.
+
+=== Operation identity and compatibility
+
+Contract-backed Connectors select operations from a digest-verified document.
+Request and response schemas remain in that document; a schema pointer or an
+HTML documentation link cannot replace an operation selector. There is no
+separate ontology-URI matching field.
+
+The current resolver checks selected interface identity, not arbitrary schema
+substitutability or automatic composition between independently authored APIs.
+Even identical JSON shapes can carry different meanings, such as Celsius and
+Fahrenheit. Structural matching and semantic-policy reasoning remain future
+work; runtime probes provide separate, bounded live evidence.
+
+== Contractless Connectors
+
+Use a contractless Connector only when no supported authoritative contract exists,
+for example a raw packet stream or a legacy metrics boundary. It must state the
+facts that cannot otherwise be derived:
+
+[source,json]
+----
+{
+  "id": "packet-stream",
+  "name": "packet-stream",
+  "role": "PROVIDES",
+  "direction": "EGRESS",
+  "protocols": ["TCP"],
+  "mediaTypes": ["application/octet-stream"]
+}
+----
+
+Explicit contractless facts describe only the declared communication boundary;
+they provide no verified operation or payload schema. Keep these gaps visible
+in the catalogue readiness report.
+
+Contract-backed and contractless forms are mutually exclusive. A
+contract-backed Connector must not repeat `direction`, `protocols`, or
+`mediaTypes`. A contractless Connector must declare all three.
+
+=== Role is not traffic direction
+
+`role` answers who offers the selected capability:
+
+* `PROVIDES` means this DOT makes the capability available;
+* `REQUIRES` means this DOT depends on that capability.
+
+It does not mean that bytes move in only one direction. An OpenAPI
+request/response operation has a providing server and requiring client while
+both send data. An AsyncAPI provider may select a `send` operation and its
+consumer a complementary `receive` operation. For a contract-backed Connector,
+the resolver derives that interaction from the selected operation. Only a
+contractless Connector states `INGRESS`, `EGRESS`, or `BIDIRECTIONAL` explicitly.
+
+When two DOTs implement the same published Contract, referencing the same
+Contract ID is required by ordinary Contract-backed Channel matching. Different
+Contract IDs are rejected even if names or document shapes look identical.
+Arbitrary structural substitutability across Contract identities is not an
+implemented matching mode. Supported provider-neutral requirements have their
+own explicit rules; they are not a fallback for a rejected identity.
+
+== Stable identity and version evolution
+
+* All Connectors declared by a selected DOT are available to its Vertex. Channels select their DOT-local IDs, such as `search-api`; no duplicate Vertex list is needed.
+* IDs are unique within their owning DOT. The Edge's Vertices scope its Channel's Connector references, so different DOTs may use the same local key.
+* A display-name rename or documentation correction preserves the ID. Do not derive an existing ID again from its current name.
+* A compatible DOT version preserves the key for the same logical Connector.
+* An incompatible semantic replacement receives a new ID.
+* Legacy UUID strings remain valid explicit keys, not aliases for migrated catalogue IDs. Regenerate and review affected locks when migrating references.
+* Removal and any future `deprecated`/`replacedBy` metadata are publishing governance decisions; they are not inferred from contract changes.
+* Names remain useful in logs and displays but are never foreign keys.
+
+New keys follow `^[a-z][a-z0-9]*(-[a-z0-9]+)*$`: no spaces, uppercase,
+underscores, repeated hyphens or path/fragment separators. The generated model
+also admits legacy UUID strings. Neither mode permits whitespace normalization.
+Contract identity, selector, protocol, role, tool release and deployment address
+remain separate; none is concatenated into the local Connector key.
+
+== Binding a Connector to a deployment
+
+A Connector is logical until a selected deployment maps it to a named service
+port:
+
+[source,json]
+----
+{
+  "id": "security-function",
+  "name": "Security Function",
+  "host": "security-function",
+  "ports": [
+    {"name": "http", "protocol": "HTTP", "port": 8080}
+  ],
+  "connectorBindings": [
+    {
+      "connectorId": "build-information",
+      "port": "http"
+    }
+  ],
+  "config": {
+    "environment": [],
+    "configFiles": [],
+    "volumes": []
+  }
+}
+----
+
+This says which logical service and named port implement the Connector. The
+deployer still decides the concrete container DNS name, cluster Service,
+allocated address, forwarded port, certificate, or network path.
+
+`@ValidConnector` and `ConnectorValidator` reject duplicate Connector IDs, undeclared
+Contract references, invalid selector syntax, undeclared ports, undeclared
+Connector bindings, and duplicate service-local bindings.
+
+=== Runtime configuration portability
+
+Every `Service` declares its supported configuration surface through
+`environment`, `configFiles`, and logical `volumes`. A composition may supply
+only values whose names or target paths the selected service declares. Required
+environment variables and files without defaults fail before runtime mutation;
+sensitive environment values require a `secretRef` instead of a literal.
+When an input is omitted, `dotx` reuses the non-sensitive `defaultValue` or
+`payload` declared by that service. Explicit composition values and edge
+materializers override defaults; conflicting explicit inputs fail closed.
+Declarations marked `sensitive` are forbidden from embedding either kind of
+default and must use a deployment-time secret reference or runtime-native
+secret facility. Dry runs print resolved environment values in stable name
+order for every adapter, but replace every value declared sensitive with
+`<redacted>`.
+
+Each composition input carries the stable `service` id it targets. Authors may
+omit `service` only when exactly one service in the selected deployment declares
+that environment name, file path, or volume name; `dotx` resolves and records
+the service explicitly. If two services declare the same item, omission is an
+error. Duplicate detection is service-local, so two services can intentionally
+receive different values for the same environment-variable name.
+
+For direct single-service deployment in the matching Next source build,
+explicit `--env` flags win over later `--env-file` files, which win over declared
+defaults. This includes Compose, Kubernetes, Helm and WASM. Multi-service deployments use
+explicit per-service environment inputs; an unscoped dotenv file is rejected
+rather than silently ignored or broadcast. Local operator files remain instance
+inputs, separate from the verified URL/hash defaults in a DOT definition.
+
+Environment variables and configuration files are rendered by every currently
+executable `dotx` deployment adapter:
+
+[cols="2,2,3",options="header"]
+|===
+| Manifest | Environment | Configuration files
+
+| `DOCKER_IMAGE`
+| Container environment
+| Read-only bind mounts
+
+| `DOCKER_COMPOSE`
+| Per-service override using process-environment staging
+| Generated per-service Compose override mounts
+
+| `KUBERNETES_MANIFEST`
+| Exact workload/container patch; existing Secret keys remain `secretKeyRef`
+| Service-qualified ConfigMap or Secret plus exact workload/mount patch
+
+| `HELM_CHART`
+| Exact post-install workload/container patch; existing Secret keys remain native
+| Service-qualified ConfigMap or Secret plus exact workload/mount patch
+
+| `VAGRANTFILE`
+| Vagrant process/provisioner environment
+| Files provisioned into the managed VM and exposed to the Vagrantfile
+
+| `WASM_MODULE`
+| Allow-listed WASI guest environment; sensitive values inherited by name
+| Staged configuration root plus explicit Wasmtime directory preopens
+|===
+
+Configuration remains service-scoped. A Docker image or Vagrant deployment is
+one workload or VM, so several logical services may safely share its declared
+configuration surface. Docker Compose, Kubernetes, and Helm may materialize
+several independent workloads. Their composition therefore supplies
+`deploymentInputs.workloads`: a Compose binding names one native service; a
+Kubernetes/Helm binding supplies exact native labels and optionally a container.
+Dotx intersects those labels with its composition-owned instance label and
+requires exactly one workload. Missing, duplicate, cross-runtime, ambiguous
+workload, and ambiguous container bindings fail closed. This prevents
+environment values, secrets, or mounted files from reaching the wrong security
+function without adding platform-specific selectors to the reusable DOT model.
+
+[source,yaml]
+----
+deploymentInputs:
+  workloads:
+    - service: api
+      kubernetes:
+        matchLabels:
+          app.kubernetes.io/component: api
+        container: api
+----
+
+Storage and privilege configuration is deliberately runtime-native. Docker
+image deployments support composition-scoped named volumes, explicit OCI bind
+sources, exact capability/host-namespace grants, and CNCF CDI devices. Compose
+payloads own their volume graph; Kubernetes and Helm own claims, storage
+classes, and volume topology; Vagrantfiles own disks and synced folders. A
+composer must not translate a host bind path into a cluster volume or silently
+grant privileged mode.
+
+For runtime instance targeting, client environment and ownership recovery, see
+xref:composition-lifecycle.adoc#runtime-targets-and-context[runtime targets and context].
+
+`WASM_MODULE` uses a reviewed Wasmtime/WASI profile. Each module is SHA-256
+pinned and loaded from a relative/file or HTTPS URI. `WASI_CLI` executes command
+modules/components; `WASI_HTTP` serves a component on one declared TCP/HTTP
+service port bound to loopback. Dotx exposes only declared environment values,
+staged configuration files, and explicitly bound host directories. It does not
+translate OCI capabilities, host namespaces, or CDI devices into broader WASI
+permissions. Sensitive environment values are omitted from command output and
+saved state. An omitted optional secret remains absent on restart; supplied
+secrets must be restored explicitly from the caller's environment.
+Operator-supplied sensitive configuration files are staged privately
+for execution; they are not DOT defaults or embedded state values. Because the
+Wasmtime CLI cannot enforce read-only permissions on a directory preopen,
+a binding with `readOnly: true` fails closed, even on a read-only host filesystem.
+This profile does not implement that declaration.
+For managed-process identity, interrupted launch and failed readiness recovery,
+see xref:composition-lifecycle.adoc#wasm-launch-recovery[WASM launch recovery].
+Keep the original CLI and execution context; an unknown identity never authorizes cleanup.
+
+The deterministic `DOT-Testing/composition/runtime-configuration/`
+matrix exercises every executable adapter twice: once using only declared
+non-sensitive defaults and once using explicit composition overrides. It checks
+the materialized default configuration document, the resolved service-scoped
+resolved composition, and the runtime-specific dry-run renderer. The
+five native cases reuse the external Prometheus DOT; WASI retains a separate
+conformance fixture. The real Prometheus acceptance runner verifies loaded
+configuration and environment through its official status APIs, PromQL results
+and invalid-query responses, stop/start, Git acquisition, and failure cleanup:
+
+[source,bash]
+----
+task testing:compose:runtime-configuration
+task testing:compose:runtime-configuration:live RUNTIME=docker-image
+----
+
+Select `docker-compose`, `kubernetes-manifest`, `helm-chart`, or `vagrantfile`
+for the other native mechanisms. These are ephemeral single-server examples,
+not production monitoring configurations. The
+`DOT-Testing/composition/service-workloads/` matrix verifies isolation between
+two services across Compose, Kubernetes, and Helm dry-run adapters.
+
+== Discovering and resolving Connectors
+
+The authoritative test and reference definitions are stored in
+`DOT-Repository` and addressed as `repository://<name>@<version>` for qualified
+IDs (legacy unqualified IDs use `repository://<id>@<version>`). Consumers
+can inspect one immutable definition or validate the complete repository:
+
+[source,bash]
+----
+dotx repository inspect Prometheus@3.15.1 --repository DOT-Repository --json
+dotx validate DOT-Repository
+----
+
+`dotx compose validate` and `dotx compose inspect --json` resolve Connector IDs,
+service-port bindings, and selected Contract elements conservatively. The resolved composition
+reports `COMPATIBLE`, `INCOMPATIBLE`, or `UNKNOWN`; missing evidence is never
+treated as a match. Contract payloads remain authoritative and are not copied
+into Connectors or composition edges.
+
+This command boundary is the reference behavior, not a requirement to embed
+dotx. Another catalogue or composer may use any language, framework, storage,
+or API shape if it preserves the same identities, fail-closed resolution, and
+ownership boundaries. See xref:integration-handoff.adoc[integration handoff].
+// end::authoring[]
+
+// tag::composition-document[]
+[#composition-documents-and-dot-instances]
+== Composition documents and Vertices
+
+A composition is a separate versioned document. Its Vertices select exact DOT definitions and pin their identities through the authoritative
+`DOT-Repository` catalogue. The `repository://<dot-id>@<version>` form is stable
+across checkout locations and prevents a scenario-local copy from drifting away
+from the reviewed definition:
+
+This structural excerpt omits the required instance inputs and edges. Use
+`DOT-Repository/Compositions/keycloak-apisix-oauth/composition.yaml` for the
+complete runnable document. Contracts are derived automatically from the selected DOTs.
+
+[source,yaml]
+----
+apiVersion: dot.mare6g.eu/v1
+kind: Composition
+id: e3000000-0000-4000-8000-000000000001
+name: keycloak-apisix-oauth
+version: 1.0.0
+vertices:
+  - name: identity
+    source: repository://Keycloak@26.8.1
+    dotId: Keycloak@26.8.1
+    dotVersion: 26.8.1
+    deployment: kubernetes
+  - name: gateway
+    source: repository://APISIX@3.19.0
+    dotId: APISIX@3.19.0
+    dotVersion: 3.19.0
+    deployment: kubernetes
+    dependsOn: [identity]
+----
+
+`name` identifies a Vertex inside this composition. `source` selects the
+repository definition by ID and exact version. `dotx compose` locates the
+nearest `DOT-Repository` containing a `DOTs/` directory, discovers its
+definitions recursively, resolves the ID/version to its reviewed bundle, and
+then verifies that `dotId` and `dotVersion` match the loaded `dot.json`. Neither
+a repository definition nor a local path can silently substitute a different
+DOT. `deployment` selects a deployment by its stable deployment ID or
+unambiguous manifest alias.
+
+Local discovery is the convenience default. `--repository <path-or-Git-URL>`
+selects another authoritative catalogue and `--git-ref <revision>` selects a
+Git revision. Locked and runtime-mutating commands require a full 40-character
+commit SHA for remote repositories; branch and tag names are allowed only for
+unlocked, read-only exploration. Exact commits are cached in a private user
+cache by normalized repository identity and commit, so the same resolved composition and lock
+can be reproduced offline. Resolved compositions, locks, and lifecycle state record only the
+credential-free identity and resolved commit. Credential-bearing URLs are
+rejected; authentication remains external through Git credential helpers, SSH
+agents, or environment-backed CI credentials.
+
+Relative paths remain supported for authored DOT definitions and deployment
+input files. Reusable stable, sample, and test-only DOT definitions belong in
+`DOT-Repository`, under their corresponding catalogue scope. Contracts remain
+authoritative protocol documents and are referenced independently; placing a DOT
+in the repository does not copy OpenAPI, AsyncAPI, Protobuf, or GraphQL facts
+into its Connectors.
+
+`dependsOn` is a readiness graph, not a connection graph. An Edge does not imply
+startup order. This distinction permits reciprocal peer edges and brokered
+topologies without creating false dependency cycles.
+
+=== Composition field reference
+
+The emitted Draft 2020-12 JSON Schema is normative for the serialized
+`v1` shape. This table is the study guide for its top-level ownership:
+
+[cols="2,1,4",options="header"]
+|===
+| Field | Required | Meaning
+
+| `apiVersion`, `kind`
+| Yes
+| Fixed discriminators: `dot.mare6g.eu/v1` and `Composition`.
+
+| `id`
+| Yes
+| Stable UUID of this composition, also used to derive local state and runtime identities.
+
+| `name`, `version`
+| Yes
+| Human-readable identity and version of the composition document.
+
+| `vertices[]`
+| Yes, at least one
+| Named selections of DOT releases and deployments. Every entry pins `source`, `dotId`, and
+  `dotVersion`; published scenarios use an exact `repository://<name>@<tool-release>`
+  source. All Connectors from the selected DOT are available automatically.
+  `deployment`, `dependsOn`, and `deploymentInputs` refine execution.
+
+| `edges[]`
+| No
+| Directed connections between named Vertices. Each Edge contains one or more Channels. A composition
+  with no edges can still expose a standalone capability.
+
+|===
+
+Each Edge requires `name`, `from`, `to`, and `channels`. The two endpoint fields
+name Vertices. A Channel names its `fromConnector` and `toConnector` using their
+DOT-local `connectorId` values. Channel names are unique within the composition.
+Each Channel can carry its own `endpoint`, `network`, `parameters`, `probe`,
+`materializer` or `materializers`, and `security` settings.
+Unknown fields are rejected.
+
+=== Deployment inputs and native workload bindings
+
+`deploymentInputs.environment`, `configFiles`, and `volumes` identify the
+logical `Service` that owns each input. `ociRuntime` and `cdiDevices`
+authorize only requirements already declared by that selected DOT deployment.
+These fields supply instance values and grants; they do not expand the DOT's
+declared configuration surface.
+
+The matching Next source build admits required environment/configuration inputs,
+runtime grants and missing required WASI volumes before apply creates its network
+or workloads, then repeats the check under the lifecycle lock. Changed inputs
+may leave lock bookkeeping, but input refusal writes no composition state and
+mutates no workloads. The initial declaration identity and selected lock are
+rechecked; changed source is rejected. Resume consumes only pending-instance inputs; upgrade and
+rollback select their actual action/restoration inputs. This is static admission:
+it does not fetch native Secret contents, prove image availability or establish
+runtime readiness. Composition volume overrides currently support Docker images
+only. Use direct `dotx run --detach` on current source for WASM host-volume bindings, or select a profile
+without required host volumes.
+
+When a Docker Compose, Kubernetes, or Helm deployment contains several logical
+services with configuration, `deploymentInputs.workloads` is required for every
+configured service. The binding is deliberately instance-owned because native
+service names, labels, and containers can differ between deployment variants or
+environments:
+
+[source,yaml]
+----
+deploymentInputs:
+  workloads:
+    - service: api
+      compose:
+        service: backend
+----
+
+The Kubernetes/Helm form uses exact-match standard labels and may select one
+container:
+
+[source,yaml]
+----
+deploymentInputs:
+  workloads:
+    - service: api
+      kubernetes:
+        matchLabels:
+          app.kubernetes.io/component: api
+        container: api
+----
+
+Labels are combined with dotx's instance ownership selector. A live apply must
+resolve exactly one Deployment, StatefulSet, or DaemonSet, and an omitted
+container is accepted only when that workload has one container. Two logical
+services cannot target the same Compose service or the same Kubernetes
+workload/container pair. Resolved compositions expose the binding and secret identifiers, and
+locks cryptographically pin them; neither contains resolved secret values.
+
+The matching Next source build also scopes generated Kubernetes ConfigMaps and
+Secrets to the selected deployment and runtime instance. It checks ownership
+before updating them and uses observed native identities during cleanup.
+Native manifest ownership also retains an exact identity proof, so different
+valid names cannot become the same owner after Kubernetes label normalization.
+For cluster-scoped manifest resources, that proof also binds the selected
+execution namespace: deploying into another namespace does not authorize reuse
+of the same cluster-wide object. Existing namespace metadata is preserved;
+namespace preparation creates a namespace only when it is absent.
+Older resources missing that proof remain untouched; changing binaries does not
+authorize their adoption, migration or deletion. Retain the original CLI and
+execution context, and review exact native provenance before choosing a recovery
+or cleanup procedure. Do not bypass an ownership refusal with a broad selector.
+
+Use an unprivileged local port (1024 or greater) for managed forwarding when
+running dotx as a non-root user. The matching Next build rejects lower local
+ports before changing workloads; it does not launch a privileged background
+process. Operator-managed privileged exposure remains a separate responsibility.
+
+=== DOT definition versus DOT instance
+
+One pinned DOT definition can appear more than once in a composition. Each
+entry has a distinct composition-local `name`, runtime identity, deployment
+inputs, and edges while retaining the same `dotId` and `dotVersion`:
+
+[source,yaml]
+----
+vertices:
+  - name: site-a
+    source: ./federation-agent
+    dotId: poc11-federation-agent@0.0.0-source.g303b353
+    dotVersion: 0.0.0-source.g303b353
+    deployment: docker
+    deploymentInputs:
+      environment:
+        - {service: federation-agent, name: FEDERATION_NODE_ID, value: site-a}
+  - name: site-b
+    source: ./federation-agent
+    dotId: poc11-federation-agent@0.0.0-source.g303b353
+    dotVersion: 0.0.0-source.g303b353
+    deployment: docker
+    deploymentInputs:
+      environment:
+        - {service: federation-agent, name: FEDERATION_NODE_ID, value: site-b}
+----
+
+Edges reference `site-a` or `site-b`, never the source path. Docker Image
+deployments receive deterministic per-instance container, DNS, network, and
+named-volume identities. Apply rejects repeated instances for deployment
+mechanisms whose manifest-owned resource names cannot yet be isolated safely.
+One native Kubernetes instance may coexist with isolated Docker Image/Compose
+instances of that same DOT because they occupy separate resource scopes.
+Two native Kubernetes instances of the same DOT remain rejected, including
+when a Docker instance separates them in document order. See
+xref:portability-demo.adoc[the Prometheus portability demonstration].
+
+Changing a DOT's version-specific ID does not isolate fixed resource names or
+ports. Apply and upgrade retain exact-ID collision checks and also check
+name-version product families, including fixed-port WASI HTTP instances.
+This conservative guard is not an identifier alias and does not change locks.
+
+The executable example is `DOT-Testing/composition/federation-peers/scenario.yaml`.
+// end::composition-document[]
+
+// tag::wiring[]
+== Direct request/response edge
+
+A edge uses instance names and stable Connector IDs:
+
+[source,yaml]
+----
+edges:
+  - name: oauth-token-to-client
+    parameters:
+      realm: {value: dotx}
+    from:
+      vertex: identity
+      connectorId: client-credentials-token
+    to:
+      vertex: client
+      connectorId: oauth-token
+    materializer:
+      type: ENVIRONMENT_VARIABLE
+      valueFrom: OPERATION_URL
+      target:
+        instance: client
+        service: oauth-client
+        environmentVariable: TOKEN_URL
+----
+
+Composition resolution performs the following sequence:
+
+. Resolve the two pinned DOT instances.
+. Resolve both Connector IDs and require complementary `PROVIDES`/`REQUIRES` roles.
+. Resolve the selected Contract elements.
+. Check selected interface identity and supported interaction, protocol, media
+  and security requirements; do not infer arbitrary
+  schema or domain-meaning compatibility.
+. Resolve the connection endpoint through the selected deployment's `connectorBindings`.
+. Verify that the target service declares `TOKEN_URL`.
+. Build `OPERATION_URL` from the runtime endpoint and the authoritative OpenAPI server/operation path.
+
+The resulting URL is deployment data. It is never copied back into `dot.json`
+or the Connector.
+
+=== Cross-platform external gateway
+
+A Channel between vertices on different runtime platforms must declare a
+reviewed network adapter. The first supported adapter represents a gateway that
+the operator provisions outside `dotx`:
+
+[source,yaml]
+----
+edges:
+  - name: identity-discovery-to-proxy
+    from: identity
+    to: proxy
+    channels:
+      - name: identity-discovery-to-proxy
+        fromConnector: oidc-discovery
+        toConnector: oidc-discovery
+        network:
+          adapter: EXTERNAL_GATEWAY
+          host: identity-gateway.example.net
+          port: 8080
+----
+
+The Contract and bound service port remain authoritative for protocol and
+interaction semantics. The binding replaces only the deployment-specific host
+and port used by materializers. The resolved composition, lock, and private lifecycle state
+record `ownership=EXTERNAL` and `cleanup=NONE`; apply, resume, status, and
+destroy never claim to create, inspect, or remove the gateway. Cross-platform
+edges without a binding, same-platform edges with a redundant binding, unknown
+adapters, URL-shaped hosts, and invalid ports fail before runtime mutation.
+
+The `EXTERNAL_GATEWAY` adapter does not provision gateways, ingresses, tunnels
+or brokers. An explicitly selected broker DOT is an ordinary composition member:
+its selected deployment is applied and destroyed through the usual lifecycle.
+The Channel's `endpoint.instance` selects that declared broker service. A Channel
+never creates a broker or network infrastructure implicitly.
+
+A Channel and a materializer are intentionally separate. The Channel says _these
+Connectors are connected_; the materializer says _write this derived value into
+this declared consumer setting_. A Channel needs no materializer when the runtime
+already provides discovery, a service mesh performs routing, both participants
+use a fixed broker declared elsewhere, or the composition is documenting an
+Connector relation without an executable handoff. Apply still requires every
+actually required service configuration value to have a default or explicit
+input.
+
+For the example above, the human-readable resolved composition makes every resolution step
+inspectable before apply:
+
+[source,text]
+----
+oauth-token-to-client:
+  identity/client-credentials-token
+    -> client/oauth-token [COMPATIBLE]
+  endpoint: keycloak:8080
+    (HTTP, instance=identity service=keycloak port=http)
+  contract: Keycloak@26.8.1::OpenAPI::OIDC
+    selector=#/paths/~1realms~1%7Brealm%7D~1protocol~1openid-connect~1token/post
+  materializer: OPERATION_URL -> client/oauth-client env:TOKEN_URL
+----
+
+The same resolved composition with `--json` is the machine-readable automation output. It includes stable
+instance and Connector references, compatibility reasons, the selected Contract,
+resolved endpoint, derived operation/channel value, materializer targets,
+security status, and forwardable Connector endpoints. Consumers should parse JSON
+rather than scrape the human-readable form.
+
+== Brokered edge
+
+For messaging, the semantic provider, semantic consumer, and connection
+endpoint may be three different instances. Select the broker explicitly:
+
+[source,yaml]
+----
+edges:
+  - name: openc2-command-via-mqtt
+    from:
+      vertex: interpreter
+      connectorId: send-openc2-command
+    to:
+      vertex: actuator
+      connectorId: receive-openc2-command
+    endpoint:
+      instance: broker
+      service: mqtt
+      port: mqtt
+    materializers:
+      - type: ENVIRONMENT_VARIABLE
+        valueFrom: ENDPOINT_HOST
+        target:
+          instance: actuator
+          service: openc2-actuator
+          environmentVariable: MQTT_BROKER_HOST
+      - type: ENVIRONMENT_VARIABLE
+        valueFrom: ENDPOINT_PORT
+        target:
+          instance: actuator
+          service: openc2-actuator
+          environmentVariable: MQTT_BROKER_PORT
+----
+
+The AsyncAPI operations and message schema stay in the Contract. The broker's
+host and port stay in the resolved composition. If a channel has a templated address,
+the edge supplies only values for parameters declared by the Contract.
+
+== Materializers
+
+Materializers are explicit adapters between a resolved endpoint and a
+configuration surface already declared by a service.
+
+[cols="1,3",options="header"]
+|===
+| Type | Behavior
+
+| `ENVIRONMENT_VARIABLE`
+| Writes one resolved scalar to a declared environment variable.
+
+| `CONFIG_FILE`
+| Mounts a declared file and optionally replaces one YAML/JSON value selected
+  by an RFC 6901 JSON Pointer.
+|===
+
+Supported `valueFrom` values are:
+
+[cols="1,3",options="header"]
+|===
+| Value | Result
+
+| `ENDPOINT_HOST`
+| Resolved service host only.
+
+| `ENDPOINT_PORT`
+| Resolved numeric service port only.
+
+| `ENDPOINT_HOST_PORT`
+| `host:port`.
+
+| `ENDPOINT_URL`
+| `scheme://host:port`, using the bound port protocol.
+
+| `OPERATION_URL`
+| Endpoint URL plus the authoritative OpenAPI server base and operation path.
+
+| `CHANNEL_ADDRESS`
+| Address of the authoritative AsyncAPI Channel Object.
+|===
+
+An optional RFC 6570 `uriTemplate` can derive an application-specific URI from
+one resolved scalar. It is explicit composition behavior, not a Connector or
+Contract fact.
+
+=== Configuration-file materialization
+
+A `CONFIG_FILE` materializer always names an operator-controlled source and a
+file path already declared by the target service. Without `valueFrom`, the
+source is supplied unchanged. With `valueFrom`, the source must be YAML or JSON
+and `jsonPointer` selects the scalar to replace.
+
+For endpoint injection, current-source validation requires exactly one YAML or
+JSON document and rejects duplicate keys before editing. YAML connectors and aliases
+are preserved where the selected replacement permits them; a replacement that
+would leave a dangling alias is rejected. Failed validation or encoding publishes
+no generated file; the original source stays unchanged. These checks do not
+restrict pass-through files supplied without `valueFrom`.
+
+[source,yaml]
+----
+materializer:
+  type: CONFIG_FILE
+  source: ./prometheus/prometheus.yml
+  valueFrom: ENDPOINT_HOST_PORT
+  target:
+    instance: prometheus
+    service: prometheus
+    path: /etc/prometheus/prometheus.yml
+    jsonPointer: /scrape_configs/0/static_configs/0/targets/0
+----
+
+This produces a deployable Prometheus configuration without putting the
+provider's runtime address in either DOT. The reusable executable graph is
+`DOT-Repository/Compositions/node-exporter-prometheus-monitoring/composition.yaml`;
+the broader PoC4 validation-only fixture remains under `DOT-Testing/composition/`.
+
+=== URI-template derivation
+
+Use `uriTemplate` only when the application needs an explicit deterministic
+derivation that is not already the selected Contract operation URL:
+
+[source,yaml]
+----
+materializer:
+  type: ENVIRONMENT_VARIABLE
+  valueFrom: ENDPOINT_URL
+  uriTemplate: "{+value}/realms/drax"
+  target:
+    instance: proxy
+    service: proxy-xapp
+    environmentVariable: OIDC_ISSUER
+----
+
+The RFC 6570 variable is named `value`. The template belongs to the
+composition because it adapts one deployment to another; it does not amend the
+Contract or redefine the Connector.
+
+Materialization fails when the target configuration is undeclared, the
+Contract path/channel remains unresolved, alternative server paths are
+ambiguous, two edges produce conflicting values for one target, or the endpoint
+and target are on different runtime platforms without an explicit network
+binding.
+
+== Path and channel parameters
+
+Only deployment-specific scalar values belong in the edge:
+
+[source,yaml]
+----
+parameters:
+  realm:
+    value: drax
+----
+
+The Contract remains authoritative for the parameter name, location,
+requirement, schema, default, and serialization rules. Current composition
+bindings cover OpenAPI path parameters and AsyncAPI channel parameters.
+Query/header/cookie parameters, complex serialization, and runtime-derived
+parameter values require explicit future adapters.
+
+== Security and secrets
+
+Contract security remains authoritative. A edge may demonstrate how one
+declared scheme is satisfied by deployment configuration:
+
+[source,yaml]
+----
+security:
+  bindings:
+    - scheme: bearerAuth
+      mechanism: https://www.rfc-editor.org/rfc/rfc6749#section-4.4
+      participant: {instance: client, service: oauth-client}
+      parameters:
+        tokenUrl: {environmentVariable: TOKEN_URL}
+        clientId: {environmentVariable: CLIENT_ID}
+        clientSecret: {environmentVariable: CLIENT_SECRET}
+----
+
+Sensitive inputs are references, never secret values. They are scoped to the
+DOT instance whose selected deployment consumes them:
+
+[source,yaml]
+----
+vertices:
+  - name: client
+    source: repository://oauth-client@1.0.0
+    dotId: oauth-client@1.0.0
+    dotVersion: 1.0.0
+    deployment: kubernetes
+    deploymentInputs:
+      environment:
+        - name: CLIENT_SECRET
+          secretRef:
+            store: kubernetes
+            name: oauth-client
+            key: client-secret
+----
+
+Resolved compositions and composition state keep only the reference. Docker deployments can
+resolve `store: environment` at final handoff; Kubernetes and Helm preserve
+`store: kubernetes` as `secretKeyRef` without reading the Secret. A
+`CONFIGURED` resolved composition proves configuration completeness, not token validity,
+issuer trust, mTLS, workload identity, or remote attestation.
+
+== Connector access and local forwarding
+
+Every Connector declared by a selected DOT is available to its Vertex. Channels
+refer directly to DOT-local Connector IDs; a composition needs neither a copied
+Contract list nor an exposed-Connector list. The resolver loads the authoritative
+Contract declarations and verifies their pinned payloads automatically.
+
+Host publication is an explicit operator action. Select a provided Connector by
+its Vertex name and DOT-local ID:
+
+[source,bash]
+----
+dotx compose apply scenario.yaml \
+  --forward gateway/protected-metadata=19080
+----
+
+The Connector must resolve to one service-port binding. Forwarding binds to the
+loopback interface; logical availability does not publish every Connector to the
+host or bypass authentication. Managed Kubernetes/Helm forwarding currently
+supports the deployment's first service with a declared port. A selection on
+another logical service is refused before deployment. This adapter limit does
+not restrict Channels or make the composition declaration invalid.
+
+Recorded forwarding retains the selected Connector identity. Resume and upgrade
+verify it against the reviewed definition; owned cleanup remains separate.
+// end::wiring[]
+
+// tag::lifecycle[]
+== Validation, resolution, and lifecycle
+
+Managed background forwarding in the matching Next source build requires Linux
+6.9+ process-group pidfd support. Retain the original CLI, cache and execution
+context; unknown ownership refuses cleanup. See
+<<forward-launch-recovery,forward identity recovery>> if launch or cleanup is refused.
+
+.Composition lifecycle
+ifndef::loader-assembler[]
+image::diagrams/composition-lifecycle.svg["Locking, validation, resolution, apply, active probing, recovery, status, and destroy lifecycle",align=center,scaledwidth=95%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/composition-lifecycle.png["Locking, validation, resolution, apply, active probing, recovery, status, and destroy lifecycle",align=center,scaledwidth=85%]
+endif::[]
+
+ifndef::loader-assembler[]
+xref:attachment$diagrams/composition-lifecycle.mmd[View the Mermaid source].
+endif::[]
+
+=== What each command proves
+
+[cols="1,2,2,1",options="header"]
+|===
+| Command | Proves | Does not prove | Mutates runtime/state
+
+| `compose lock`
+| The exact composition, selected DOT definitions and deployments, Contracts,
+  configuration inputs, and portable resolved composition are content-addressed.
+| Runtime availability, credentials, or policy acceptance.
+| Writes only the requested lock file; `--check` is read-only
+
+| `compose validate`
+| The strict document shape, references, selected deployments, Connectors,
+  Contracts, compatibility evidence, and materializer declarations resolve.
+| The exact runtime actions or live availability.
+| No
+
+| `compose inspect`
+| Everything validated above plus the deterministic instance order, runtime
+  identities, endpoints, Contract standard/format and participant interaction,
+  derived values, security status, and materializers.
+| That the resolved hosts are reachable or credentials work.
+| No
+
+| `compose apply --dry-run`
+| The composition reaches lifecycle preparation and can render supported
+  deployment actions without persisting composition state.
+| Successful deployment or application-level traffic.
+| No
+
+| `compose apply`
+| The supported deployment adapters completed and recoverable state was
+  recorded, subject to rollback behavior.
+| End-to-end Contract behavior unless separately probed.
+| Yes
+
+| `compose upgrade --dry-run`
+| The exact current and target locks resolve, the target SemVer increases, and
+  a deterministic per-instance `ADD`/`UPDATE`/`REMOVE`/`UNCHANGED` diff passes
+  runtime, storage, ownership, and recovery preflights.
+| That an application-specific persistent-data migration is safe.
+| No
+
+| `compose upgrade`
+| The target revision was applied through a checkpointed transaction and the
+  last-known-good control-plane revision remained available until promotion.
+| Reversal of application data writes; stateful mutations are rejected.
+| Yes; failures automatically restore the verified previous revision, while
+  interrupted transactions require `--resume` or `--rollback`
+
+| `compose probe`
+| A selected safe OpenAPI operation, GraphQL lifecycle, finite side-effect-free
+  gRPC method, or correlated AsyncAPI MQTT/NATS/Kafka/AMQP message is observable from the
+  composition's shared Docker network or Kubernetes namespace. GraphQL
+  mutations/subscriptions include mandatory verification or trigger and cleanup.
+| Complete application semantics, unsafe or unbounded gRPC, other AsyncAPI protocols,
+  multi-scheme authentication, authorization-policy quality, or unprobed
+  operations.
+| Creates and removes an ephemeral probe runner without changing member
+  workloads; writes redacted probe evidence to composition state
+
+| `compose status`
+| Native status for recorded instances, edge/Connector forwarding configuration evidence,
+  and the latest recorded active-probe outcomes.
+| Current reachability after the probe timestamp, authentication mechanisms not
+  explicitly identified by the evidence, authorization semantics, response
+  bodies, or policy compliance.
+| No runtime mutation; reads state while holding the lifecycle lock
+
+| `compose destroy`
+| Owned instances were destroyed in reverse order and successful cleanup
+  removed composition state.
+| Cleanup of resources not owned or recorded by this composition.
+| Yes
+|===
+
+The 0.4.0 upgrade admission inspects the selected deployment in both the
+previous and target revisions, not unrelated deployment alternatives. Compose
+YAML/JSON is parsed structurally; Kubernetes persistent volumes, claims,
+StatefulSets and non-ephemeral volume sources are refused. Missing, ambiguous
+or malformed inputs fail closed. Changed Helm and Vagrant instances are refused
+until chart defaults and dynamic Ruby storage can be established safely;
+unchanged instances and normal apply/status/destroy remain supported.
+Use the matching 0.4.0 CLI/catalogue or an explicitly qualified later source set.
+Keep the original binary and context for existing runs. No control-plane rollback
+promises to undo application writes or preserve data in writable container layers.
+
+`validate` answers _is this composition internally resolvable?_ `inspect` answers
+_what exactly would be connected and materialized?_ Keeping both commands
+read-only makes them suitable for review and CI.
+
+`lock` makes those answers reproducible. Its JSON output preserves the original
+`repository://` and relative references while recording SHA-256 digests for the
+composition, every resolved `dot.json`, every supplied Contract, configuration
+inputs, and the portable resolved composition. For an explicit remote repository it
+also records the normalized repository identity and exact commit. It never
+records secret values, runtime addresses, or checkout-local absolute paths.
+Validate, inspect, and apply verify an adjacent lock automatically; `--locked`
+additionally requires it, and `--lock <path>` selects an explicit file. Any
+mismatch fails before runtime mutation.
+
+The resolved composition is computed, not a second document to author. Locks
+and saved state identify it with `resolutionDigest`. Regenerate and review locks
+after updating the CLI. Clean up an existing run with its original binary and
+context before switching; saved state is not migrated or adopted.
+
+`probe` deliberately reuses the interaction selected by the edge instead of
+introducing health-check fields in a Connector or DOT. For OpenAPI, it derives the
+request from the authoritative operation, accepts only `GET`, `HEAD`, and
+`OPTIONS`, and requires one fully bound path. The OAuth 2.0 adapter reuses one
+configured RFC 6749
+client-credentials binding that satisfies a complete, single-scheme OpenAPI
+Security Requirement alternative. It resolves the provider-derived token URL,
+client ID, scopes, and client-secret reference at execution time, then requires
+a Contract-declared `2xx` response from the protected operation. Kubernetes
+Secret values remain `secretKeyRef` references; Docker secrets are supplied
+only through the runner environment.
+
+The 0.4.0 CLI supports an optional native JSON response assertion on safe
+OpenAPI `GET` or `OPTIONS` edges:
+
+[source,yaml]
+----
+probe:
+  openapi:
+    expect: {pointer: /data/status, equals: success}
+----
+
+The existing Contract remains authoritative for the operation and declared
+status codes. With this fixture, the response must additionally be `2xx`, have
+`application/json` or `application/*+json` content type, and contain valid JSON
+whose RFC 6901 pointer equals the non-sensitive expected value. Array indices
+are supported; an empty pointer compares the entire document. Redirects are
+not followed, execution uses the probe timeout, and runner output is limited
+to 1 MiB. Only redacted outcomes and failure codes are recorded, never response
+bodies or actual values. This is explicit value checking, not complete OpenAPI
+response-schema validation. Without the fixture, ordinary operations retain
+status-only behavior; declared native metrics use the bounded profile below.
+The assertion is a lock-covered composition input, not a new DOT or Connector
+property. `HEAD` cannot carry a JSON body assertion.
+
+[#native-query-and-metrics-probes]
+=== Native query and metrics probes in 0.4.0
+
+The *0.4.0* release adds two native
+probes through the existing bounded HTTP runner and selected service binding.
+The published v0.3.0 probe behavior is unchanged.
+
+A SPARQL query edge sends exactly one GET with the encoded fixed `query=ASK {}`
+and `Accept: application/sparql-results+json`. Success requires HTTP 200,
+that response media type, a JSON `head` object and `boolean: true`.
+It does not follow redirects, accept arbitrary query/update fixtures, manage
+datasets or establish authorization beyond that observed request. The probe
+uses the runtime binding and the descriptor's escaped path, never its authority.
+
+A safe OpenAPI GET declaring native metrics on a successful response requests
+OpenMetrics 1.0.0 or Prometheus text 0.0.4 and validates the entire bounded
+UTF-8 response with the official Prometheus parsers. The returned status chooses
+its own response media declaration in this order: exact status, `2XX` range,
+then `default`. Another response's media cannot qualify the body. Error-only
+or default-only native declarations do not activate this profile. Unsupported
+or ambiguous OpenMetrics versions fail instead of reverting to status-only
+success. A declared OpenMetrics response cannot pass using Prometheus text.
+
+OpenMetrics requires the proper `# EOF` marker and rejects malformed or trailing
+content. Prometheus text requires a final newline and has no EOF marker; a
+syntactically complete truncated response cannot be detected by this format
+check. HTTP errors, wrong media/version, malformed or oversized responses fail.
+A JSON expectation remains JSON checking when a successful JSON representation
+is declared; it cannot validate a metrics-only response. Ordinary OpenAPI
+operations without a native metrics success declaration retain their existing
+status-only/explicit-JSON behavior.
+
+These probes establish one negotiated response and syntax at their recorded
+time. Scrape/query behavior, metric semantics, dataset compatibility and
+production acceptance require separate producer/scenario evidence. Probe
+results retain redacted outcomes, not bodies or credentials.
+
+=== Other Contract probe profiles
+
+For GraphQL, the composition supplies the deployment-specific HTTP path and a
+non-sensitive operation document with optional operation name and variables.
+Before resolution succeeds, `dotx` parses the authoritative SDL, validates every
+document and variable set, requires exactly one direct top-level field, and
+requires that field to equal the Connector-selected coordinate. It never guesses
+`/graphql`. Queries use HTTP (the default) and may declare an `expect` assertion;
+they cannot declare `verify`, `trigger` or `cleanup` operations. Mutations require
+HTTP, `expect`, an observable `verify` query and a `cleanup` mutation; they cannot
+declare `trigger`. Subscriptions require explicit `transport: SSE`, `expect`, a
+separate `trigger` mutation and a `cleanup` mutation; they cannot declare
+`verify`. The SSE connection is established before its trigger runs.
+Every phase must return HTTP `2xx`
+without GraphQL errors; the expectation is evaluated against the query
+response, mutation verification result, or delivered subscription event.
+
+For gRPC, the composition supplies one protobuf-JSON `request` for unary and
+server-streaming methods, or an ordered `requests` sequence for client and
+bidirectional streams. The selected Proto3 RPC must declare the standard
+`NO_SIDE_EFFECTS` idempotency level and be discoverable through explicitly
+enabled server reflection. Every streaming fixture declares a positive exact
+`responseCount`; an optional expectation uses `ALL`, `ANY`, `FIRST`, or `LAST`
+matching. Requests are checked against the authoritative input descriptor
+before the pinned `grpcurl` runner starts, then every returned document is
+checked against the authoritative output descriptor. Unsafe, unbounded, wrong-
+count, or descriptor-incompatible calls fail closed.
+
+For AsyncAPI, the active adapters require a provider `send` operation, an
+explicit MQTT/MQTT5, NATS, Kafka, or AMQP channel binding, one concrete destination,
+and a JSON-Schema message payload. The composition declares the message and RFC
+6901 correlation pointer; MQTT additionally declares QoS. The Kafka adapter
+honors the official binding-level `topic` override and restricts topics to the
+Kafka-supported ASCII alphanumeric, dot, underscore, and hyphen syntax. The
+digest-pinned official Mosquitto or NATS client subscribes before publishing a
+fresh UUID-correlated non-retained message. Kafka creates a unique consumer
+group, waits for its topic assignment before publishing the exact correlated
+record through the official Apache Kafka JVM image, and removes the group after
+the bounded check. Kafka records remain subject to broker/topic retention and
+are never represented as transient. The AMQP 0-9-1 adapter applies the official
+0.3.0 channel and operation bindings, declares the exact direct/topic/fanout
+exchange, binds an exclusive auto-delete queue before publishing, acknowledges
+the correlated delivery, and closes the connection to remove the queue. It
+accepts credentials only as a password secret reference. Queue-bound channels,
+headers exchanges, AMQPS, AMQP 1.0, a binding/protocol mismatch, or MQTT-only
+QoS on NATS/Kafka/AMQP fail closed.
+
+All adapters execute digest-pinned runners inside the common Docker network or
+Kubernetes namespace. A supported cross-runtime probe uses a Docker image consumer
+and a Kubernetes/Helm provider through a reviewed `EXTERNAL_GATEWAY`; its runner
+shares the actual consumer's network namespace. The operator provisions and owns
+that gateway. Other cross-platform probe pairs remain unsupported. Runner output
+is capped at 1 MiB before parsing. Secrets and bearer tokens never appear in the
+argument vector or state. Contractless, unresolved and unsupported-protocol edges
+are reported as unsupported rather than inferred healthy. Diagnostics, documents,
+variables, requests, messages, and response bodies are not persisted; state
+contains only normalized identifiers, adapter, result metadata, failure code,
+and timestamp.
+
+The live contract-probe fixture runs a real GraphQL.js producer with distinct
+GraphQL-over-SSE connections, a reflected `grpc-js` server implementing all
+four RPC shapes, Eclipse Mosquitto, NATS, Apache Kafka, and RabbitMQ. It demonstrates the full supported
+boundary; it does not turn those test services or interaction fixtures into
+reusable DOT metadata.
+
+[source,yaml]
+----
+# Composition-level probe input; the DOT and Connector still contain only the
+# authoritative Contract reference and selector Query.health.
+probe:
+  graphql:
+    path: /graphql
+    operationName: Health
+    document: |
+      query Health {
+        health
+      }
+    expect: {pointer: /data/health, equals: true}
+----
+
+[source,yaml]
+----
+# Finite bidirectional gRPC probe. The selected Proto method in the Contract
+# declares stream input/output and NO_SIDE_EFFECTS; these fields supply only
+# instance-specific test messages and acceptance criteria.
+probe:
+  grpc:
+    plaintext: true
+    serverReflection: true
+    requests:
+      - {component: contract-provider, count: 1}
+      - {component: contract-consumer, count: 1}
+    responseCount: 2
+    responseMatch: LAST
+    expect: {pointer: /sequence, equals: 2}
+----
+
+[source,yaml]
+----
+# NATS transport delivery. The selected AsyncAPI channel owns the subject,
+# NATS binding, message schema, and send/receive semantics.
+probe:
+  asyncapi:
+    protocol: NATS
+    correlationPointer: /id
+    message: {id: replaced-at-runtime, severity: critical}
+----
+
+[source,yaml]
+----
+# Kafka retained-stream delivery. The selected AsyncAPI Kafka 0.5.0 channel
+# binding owns the physical topic override and the message schema.
+probe:
+  asyncapi:
+    protocol: KAFKA
+    correlationPointer: /id
+    message: {id: replaced-at-runtime, severity: critical}
+----
+
+[source,bash]
+----
+# Emit the canonical strict Draft 2020-12 schema
+dotx compose schema > composition-v1.schema.json
+
+# Generate once, commit, and verify without rewriting
+dotx compose lock scenario.yaml
+dotx compose lock scenario.yaml --check
+
+# Structure, references, selectors, compatibility, and materializer declarations
+dotx compose validate scenario.yaml --locked
+
+# Deterministic resolved topology; no runtime mutation
+dotx compose inspect scenario.yaml --locked
+dotx compose inspect scenario.yaml --locked --json
+
+# Resolve the catalogue from one immutable remote Git revision
+dotx compose inspect scenario.yaml --locked --json \
+  --repository https://github.com/MARE-EU-Project/DOT-Repository.git \
+  --git-ref <40-character-commit>
+
+# Render runtime actions without state or runtime mutation
+dotx compose apply scenario.yaml --locked --dry-run
+
+# Execute, inspect recorded evidence, and clean up owned resources
+dotx compose apply scenario.yaml --locked
+dotx compose probe scenario.yaml --locked --edge oidc-provider-to-gateway
+dotx compose probe scenario.yaml --locked --edge protected-gateway-to-client
+dotx compose status scenario.yaml
+dotx compose destroy scenario.yaml
+
+# Review and execute a locked upgrade
+dotx compose upgrade scenario-v2.yaml \
+  --from scenario-v1.yaml \
+  --from-lock scenario-v1.lock.json \
+  --locked --dry-run --json
+dotx compose upgrade scenario-v2.yaml \
+  --from scenario-v1.yaml \
+  --from-lock scenario-v1.lock.json \
+  --locked
+----
+
+Apply records each pending instance before runtime mutation, rolls back earlier
+instances on failure, and preserves recoverable state when rollback is
+incomplete or `--keep-on-failure` is selected. `apply --resume` requires an
+identical composition source, resolved composition, runtime options, inputs, ordering,
+and previously applied runtime state. Resume also reconciles an interrupted
+composition-network creation: it reuses the correctly owned network or creates
+the still-missing network before continuing. Destroy checkpoints every
+successfully removed instance, so a retry targets only cleanup that did not
+finish.
+
+For Compose, the matching Next source verifies the selected product/release,
+active native services and expected replicas before trusting an applied instance.
+A https://docs.docker.com/reference/compose-file/services/#depends_on[successful initialization dependency]
+may have exited with code `0`; it need not stay running. Foreign containers,
+missing services or failed initialization prevent resume. Retain the original
+execution context, including enabled profiles and required interpolation values.
+These runtime checks do not establish API acceptance.
+
+Upgrade is a separate lifecycle; `apply` never mutates an already recorded
+resolved composition. Upgrade requires the exact previous and target locks, the same
+composition UUID, and a strictly greater target SemVer. The previous composition
+must be completely applied. Resolve a partial apply or destroy through the original
+lifecycle first; upgrading does not repair missing instance records or recreate
+them implicitly. Existing instance names
+must retain their platform and deployment mechanism. Docker image, Docker
+Compose, Kubernetes manifest, Helm, Vagrantfile, and WASM module instances use
+their stable managed identities. The private transaction journal stores only
+paths, identifiers, phases, and digests—not resolved secrets or input payloads.
+Stateful and host-bound mutations fail before the first runtime action because
+restoring a deployment specification cannot undo workload data changes.
+
+Current-source upgrade detection fingerprints configuration-file bytes as well
+as declarations, including templates supplied by Edge materializers. Changing a
+template at the same relative path updates its receiving instance; an unchanged
+filename alone does not establish unchanged deployment inputs. Retain both
+reviewed input trees and locks for recovery.
+
+Current-source recovery also rechecks completed journal entries before continuing
+an interrupted upgrade or rollback. A stopped, missing or differently owned
+workload stops recovery and retains its journal. A successful detached deployment
+command alone does not prove restoration: Docker images must be running with the
+recorded owner and release; other adapters must report their native running or
+available state. Kubernetes/Helm controller checks use available and updated
+replicas and the native update strategy, not ready counts alone. These checks
+establish runtime evidence, not API health or restoration of application data.
+Repeat the composition's API checks afterward.
+
+[#interrupted-upgrade-recovery]
+=== Recover an interrupted upgrade
+
+Only use these commands for an upgrade with a recorded pending transaction.
+Keep the *original* binary, cache (`XDG_CACHE_HOME`), cluster context
+(`KUBECONFIG`), repository, runtime options, two declarations and two locks.
+The filenames below continue the preceding `scenario-v1`/`scenario-v2` example;
+substitute the original paths from your run. Do not regenerate either lock or
+edit inputs to make recovery pass. Retain any original upgrade `--repository`
+and `--git-ref` selections. Apply-only options such as `--namespace` and
+`--forward` are not accepted by upgrade; it uses the recorded execution context.
+
+Choose *one* recovery action. To continue toward the reviewed target:
+
+// tag::upgrade-resume[]
+[source,bash]
+----
+dotx compose upgrade scenario-v2.yaml \
+  --from scenario-v1.yaml --from-lock scenario-v1.lock.json \
+  --lock scenario-v2.lock.json --resume
+----
+// end::upgrade-resume[]
+
+To abandon the pending target and restore the recorded previous revision:
+
+// tag::upgrade-rollback[]
+[source,bash]
+----
+dotx compose upgrade scenario-v2.yaml \
+  --from scenario-v1.yaml --from-lock scenario-v1.lock.json \
+  --lock scenario-v2.lock.json --rollback
+----
+// end::upgrade-rollback[]
+
+Both commands name the *target* first; `--from` and `--from-lock` still identify
+the previous revision. Rollback is not `apply` of an older document and does not
+restore arbitrary application data. Explicit rollback does not require target-only
+execution secrets or configuration. Previous execution inputs are required when
+previous instances must actually be redeployed; both reviewed declarations and
+locks are still verified. An input/ownership mismatch is a stopping point:
+recover the original context rather than bypassing it.
+
+After a completed resume, inspect `dotx compose status scenario-v2.yaml`; after
+a completed rollback, inspect `dotx compose status scenario-v1.yaml`. Perform
+the original API checks again. When finished with a disposable run, destroy
+that successfully recorded revision and verify only its owned resources are
+gone. Retain the recovery inputs if status, verification or cleanup fails.
+
+The deterministic recovery profile injects an interruption immediately before
+and after network creation, instance deployment, instance destruction, and
+network removal. It also verifies lock contention, lock release after a panic,
+partial cleanup, idempotent resume, and fail-closed composition/runtime drift:
+
+[source,bash]
+----
+task testing:compose:lifecycle-recovery
+task testing:compose:upgrade
+----
+
+The task writes revision-pinned, secret-free JSON evidence under
+`DOT-Testing/e2e/target/` and is enforced by the Composition lifecycle recovery
+workflow.
+
+Apply, probe, status, and destroy acquire a private per-composition process lock. A
+concurrent lifecycle command fails immediately rather than racing local state
+or runtime mutations.
+
+`compose status` reports:
+
+* the recorded phase and native runtime status of each DOT instance;
+* recorded edge compatibility, security configuration, selected endpoint, and materializer count; and
+* recorded Connector forwarding bindings; and
+* the latest redacted active Contract-probe result for each probed edge.
+
+Edge and Connector forwarding entries remain configuration evidence. Only entries under
+active Contract-probe evidence demonstrate a runtime request and declared
+OpenAPI response match, bounded by their timestamp and adapter scope.
+
+== Fail-closed rules
+
+Apply rejects:
+
+* `UNKNOWN` edge compatibility;
+* missing, duplicate, or mismatched IDs and versions;
+* ambiguous deployments, bindings, services, ports, or OpenAPI server paths;
+* unresolved OpenAPI paths or AsyncAPI channel templates;
+* undeclared materializer targets and conflicting target values;
+* readiness dependency cycles;
+* unsupported secret-store/runtime combinations;
+* ungranted OCI capabilities, host namespaces, volumes, or CDI devices;
+* repeated DOT instances on deployment mechanisms that cannot isolate their resource names; and
+* materialized cross-platform edges without an explicit network binding.
+
+Resolution may retain `UNKNOWN` to explain incomplete evidence. Execution never
+silently upgrades `UNKNOWN` to compatible.
+
+== What does not belong in a Connector
+
+Do not add these as optional Connector fields:
+
+* hosts, URLs, numeric ports, broker addresses, or Kubernetes names;
+* credentials, tokens, certificates, or secret values;
+* Camel/Kamelet route syntax;
+* transformation logic;
+* placement, slice, tenant, trust-zone, latency, or availability policy;
+* current health or live authorization state;
+* host paths or operator device names; or
+* orchestration dependencies.
+
+Use Contracts for interaction semantics, service bindings for deployable ports,
+composition inputs for operator-controlled configuration, edges for topology,
+materializers or mediator DOTs for explicit adaptation, and policy engines for
+deployment/security decisions.
+
+== Choosing an extension point
+
+[cols="2,3",options="header"]
+|===
+| Requirement | Preferred representation
+
+| New API/message operation
+| Add or update the authoritative Contract and select it from a Connector.
+
+| Consumer needs a provider address
+| Edge materializer targeting declared service configuration.
+
+| Payload/protocol transformation
+| Explicit mediator DOT with two Contracts and two Connectors.
+
+| Startup/readiness ordering
+| Composition `dependsOn`.
+
+| Secret or certificate
+| Reference-only deployment input and platform/external secret provider.
+
+| Privileged runtime resource
+| Typed deployment requirement plus exact composition grant.
+
+| Broker service
+| Explicit edge `endpoint` selecting the broker service port.
+
+| Network attachment, eBPF/XDP, WASM import/export, or lifecycle event
+| Separately reviewed polymorphic binding type when a real use case requires it;
+  do not grow `Connector` with nullable fields.
+|===
+
+== 6G security composition patterns
+
+The same model supports security-function composition without baking one
+orchestrator's topology language into every DOT:
+
+* *Zero-trust API chain:* identity-provider and policy-decision DOTs expose
+  token, discovery, and authorization Connectors; an API gateway consumes them and
+  exposes a protected application Connector. Contracts carry OAuth/OpenID Connect
+  and application semantics, while the composition supplies client-specific
+  secret references and issuer URLs.
+* *Closed-loop detection and response:* telemetry, inference, CACAO
+  interpretation, and OpenC2 actuation remain separate DOTs. HTTP and MQTT
+  Contracts define the boundaries; the edge selects the broker endpoint and
+  supplies only deployment-specific channel values.
+* *Multi-domain federation:* peer DOT instances can have reciprocal edges while
+  `dependsOn` contains only real readiness dependencies. Trust-domain, roaming,
+  and federation policy belongs in policy inputs or a dedicated policy DOT, not
+  in the Connector.
+* *Near-real-time RAN control:* E2 or management APIs are Contract-backed
+  Connectors. Host networking, accelerators, eBPF/XDP attachments, and radio-device
+  access are explicit deployment requirements and grants, never inferred from
+  a edge.
+* *Observability and digital twins:* metrics, logs, events, and integrity APIs
+  are distinct Connectors. A storage or message broker is selected explicitly as a
+  connection endpoint; a shared host path is not treated as a portable
+  integration boundary.
+
+For cross-domain 6G deployments, a successful resolved composition proves model consistency,
+not trust. Admission policy must still evaluate publisher identity, artifact
+provenance, attestation, slice/tenant placement, data-sovereignty constraints,
+and least-privilege grants before execution. Runtime acceptance should then
+probe the selected Contract operation over the actual network path.
+
+== Troubleshooting
+
+[#runtime-targets-and-context]
+=== Runtime targets and client context
+
+For the matching Next source build, retain the original DOT path and exact
+deployed `--name` for lifecycle commands on a custom Compose or Vagrant instance.
+Source-free commands refuse
+unsupported explicit instance selections before acting on a default peer.
+`--name` does not select a Kubernetes or Helm instance. Helm `deploy`, `status`
+and `destroy` accept `--release`. For Helm `start` or `stop`, pass the recorded
+release as the positional target instead: for an existing release named
+`reviewed-release` in namespace `monitoring`, use
+`dotx stop reviewed-release --deployment helm --namespace monitoring`
+(or `start`). Those two commands do not accept `--release`. An unsupported
+selector is rejected before cleanup.
+
+With a DOT path, `--deployment` accepts an exact deployment ID or an unambiguous
+manifest type. With a deployed name instead of a path, it selects a manifest
+type/alias and applies to *all matching deployment IDs* of that product, narrowed
+by `--name` where supported. Use the original DOT path and exact deployment ID
+to narrow the selected recipe; a name-form alias is not an exact-ID
+selector. Helm runtime targeting follows its native release boundary below.
+Kubernetes cleanup removes verified selected workloads and configuration, but
+retains Namespace objects and reports incomplete cleanup. Owning a Namespace
+does not establish ownership of every workload inside it. An operator must
+inspect and handle that Namespace separately, preserving unrelated resources.
+The CLI checks exact native Compose ownership and Vagrant
+metadata. Existing instances without verifiable ownership need their original
+CLI for cleanup before redeployment; a normalized name never authorizes adoption.
+Compose ownership checks inspect optional profiles without loading their
+inactive environment files; selected profiles still undergo native validation.
+Helm workload selection uses the exact release annotations, rather than requiring a
+chart-specific instance label. Its runtime target is the *native release plus
+namespace*, not a verified exclusive DOT/deployment association. Different recipes
+and normalized product names can address the same release. Current-source selected
+`destroy` requires explicit `--release` when the DOT contains multiple Helm
+deployments, including in dry-run. Review that native target and reserve exclusive
+access; Helm uninstall has no UID precondition against concurrent name reuse. Configuration previews leave workload selectors
+unresolved until native ownership can be checked; do not run those fragments
+as standalone mutation commands. Status listings derive ports and environment
+keys only from the selected deployment or verified Helm release; unknown
+ownership omits those fields. A Helm release reported as `deployed` is release
+metadata, not proof that its controllers are running or its API is healthy.
+
+Docker client settings belong to the invoking shell. Workload variables such as
+`DOCKER_CONTEXT`, `DOCKER_HOST`, `HOME` and `PATH` reach the container without
+redirecting the native client. Docker image deployments transport these values
+through a private environment file; CR/LF values for client-control keys fail
+before replacement, while ordinary application variables retain multiline
+support. Managed Vagrant commands bind project, Vagrantfile and VM-state
+selectors to the verified environment; global box/provider settings remain
+operator configuration.
+
+[#wasm-launch-recovery]
+=== WASM launch or identity cannot be verified
+
+The matching Next source build serializes operations on each WASM instance and
+prepares its module/configuration in a separate private generation before
+publication. Use the exact runtime name printed by `dotx ps`. Managed processes
+require native birth proof; an integer PID or an unreadable identity does not
+authorize stop or cleanup. Keep the original CLI and execution context for
+existing instances whose proof cannot be verified.
+An interrupted launch leaves a private `.launch.pending` fence. Subsequent
+execution for that instance fails closed and preserves its files and process
+evidence. Inspect with the same CLI build, original DOT path, exact deployment
+and execution context. Recorded rows can appear `unknown`; an initial launch without canonical
+state may be absent from `ps`. Operator reconciliation must establish process
+cleanup before removing the fence; clearing it to retry can duplicate a process.
+Cache-root aliases share a physical lifecycle lock, while symlinked managed
+instance/deployment directories are refused.
+
+`WASI_CLI` reports managed launch. Early completion observed before receipt
+capture uses the original child's result: zero succeeds, a nonzero result returns
+CLI exit 1 with the numeric program code. Both retain the existing stopped state
+and private log. Later exits after successful managed launch are observed as
+stopped; their exit codes are not persisted. `WASI_HTTP` retains its running-server
+and separate readiness requirements.
+
+Product ownership is checked even when another DOT selects the same `--name`.
+Local module staging verifies bounded, exact bytes before replacement. HTTP
+`--wait` requires the launched process to own the loopback listener; a different
+process cannot satisfy readiness. Failed-wait cleanup retains the generation
+and state, and reports uncertain termination rather than declaring it stopped.
+See <<interrupted-launch-assistance,maintainer-assisted recovery>> when a
+`.launch.pending` fence or unknown identity prevents lifecycle work.
+
+[#forward-launch-recovery]
+=== Forward launch or identity cannot be verified
+
+Detached forwarding in the matching Next source build records private process
+birth evidence and uses kernel pidfds when signalling its process group. This
+requires https://man7.org/linux/man-pages/man2/pidfd_send_signal.2.html[process-group pidfd support, introduced in Linux 6.9].
+An old integer PID or an unverifiable receipt is preserved and refused; it is
+never converted into permission to signal an unrelated process. It never
+signals an integer PID or numeric process group. A valid receipt whose leader
+has exited can permit cleanup/restart only when a fresh kernel signal-zero
+check proves complete process-group absence (`ESRCH`) in the original boot and
+PID lookup namespace. A missing PID alone is insufficient: a remaining group,
+denied permission or uncertain identity refuses cleanup. Restart repeats this
+proof at final cleanup and retains exact saved mappings and native
+Service/controller UID checks. This proves only the managed group absent, not
+descendants that escaped it. These are executor records, separate from portable
+DOT and composition models.
+
+The same source build creates a private `.pending` sibling before starting a
+forward. Unfinished launch evidence or a registry inspection error prevents
+automatic cleanup/replacement and withholds unverified forwarded ports from
+status, even if no normal receipt was published. Preserve the original cache
+and logs. Use the original CLI, selected DOT and execution context; an operator
+must establish that the launch-owned process group is absent before reconciling
+the evidence. Do not remove the marker just to retry. There is no automatic
+reconciliation or adoption of an unfinished launch.
+
+See <<interrupted-launch-assistance,maintainer-assisted recovery>> for an
+unfinished `.pending` marker or an unverifiable receipt.
+
+[#interrupted-launch-assistance]
+=== Preserve evidence and request assisted recovery
+
+If an unfinished launch blocks the original CLI, there is no supported
+self-service reconciliation command. Stop retries and contact the operator or
+maintainer who supplied the binary for a private review of this run. Do not
+remove a marker, edit a receipt, signal a guessed PID/group or switch binaries.
+
+Retain the original executable and its SHA-256, `dotx version --verbose`
+output, exact DOT/deployment/runtime selection, composition and lock where
+applicable, original cache root, Docker/Kubernetes context and namespace, and the
+failing command's diagnostic, exit status and timestamp. Preserve the relevant
+private managed instance/generation directory, `.launch.pending` or `.pending`
+file, receipt/registry entry and launch log in place. Use only paths identified
+by the original command or its recorded state; do not sweep unrelated caches.
+These files may contain configuration or credentials: arrange a private handoff
+and redact secrets from any public issue rather than posting a cache archive.
+
+With the original build and context, read-only `dotx ps` and the recorded
+selection's `status` can supply additional diagnostics. Record refusal as
+refusal: an absent row, missing PID or unreadable `/proc` identity is not absence
+proof. Do not rerun apply/start merely to obtain another record. The assisting
+maintainer must correlate launch-owned birth/group evidence in the original boot
+and PID lookup namespace, and establish the required process/group absence before
+advising any reconciliation. When that proof is unavailable, leave the evidence
+and instance fenced and cleanup unverified. This route requests assistance; it
+does not promise an automatic repair or authorize a native deletion.
+
+=== Other composition diagnostics
+
+[cols="2,3",options="header"]
+|===
+| Symptom | What to check
+
+| Connector ID is not found
+| The edge references the pinned DOT version, the exact local ID is stable, and the
+  Connector is present in that version's `dot.json`.
+
+| Contract or selector cannot be resolved
+| Inspect the selected DOT's root declarations and the exact owner named by
+  an external `contractId` prefix. Verify the matching complete declaration,
+  URL/hash payload and operation selector. Contracts are derived automatically;
+  do not add a composition Contract list or an adjacent wrapper as a fallback.
+
+| Connector has no deployable endpoint
+| The selected deployment contains exactly one service binding for the Connector,
+  and its named port exists on that same service.
+
+| Compatibility is `UNKNOWN`
+| Inspect `compatibilityReasons` in `compose inspect --json`; add authoritative
+  Contract evidence or use an explicit mediator. Do not override the result.
+
+| Materializer target is rejected
+| The target service declares the environment variable or config-file path,
+  the JSON Pointer is valid, and no other edge writes a conflicting value.
+
+| Security remains unresolved
+| Bind a Contract-required supported scheme, declare all participant variables,
+  and supply sensitive values by `secretRef` rather than plaintext.
+
+| Apply reports the composition is busy
+| Another apply, status, or destroy holds the per-composition lock. Let that
+  command finish; do not delete the lock while a lifecycle process is running.
+
+| Status shows a configured Channel without active evidence
+| Run `dotx compose probe scenario.yaml --locked --edge "$CHANNEL_NAME"` with the Channel's name.
+  If the Channel is skipped,
+  its operation requires a dedicated adapter or application-level acceptance
+  test. Configuration evidence alone is not reachability evidence.
+
+| An OAuth probe reports `AUTHENTICATION_ERROR`
+| Check the bound token URL and client ID, the referenced Secret name/key or
+  environment-store source, required scopes, issuer reachability, and client
+  authorization. Dotx deliberately does not persist the token endpoint's body.
+|===
+
+== Executable examples
+
+* `DOT-Testing/conformance/anchors/` covers the four standards in this fixture,
+  contractless Connectors, validation failures, bindings, and compatibility.
+* `DOT-Testing/e2e/api-gateway-oidc/` is the canonical authenticated request/response lifecycle example.
+* `DOT-Testing/composition/poc6-closed-loop/` demonstrates an explicit MQTT broker endpoint and OpenC2/AsyncAPI operations.
+* `DOT-Testing/composition/federation-peers/` demonstrates reciprocal edges without false readiness cycles.
+* `DOT-Testing/e2e/poc1-ric-aaa/` demonstrates identity, OPA authorization, forwarding, metrics feedback, and deny-list update across seven edges.
+* `DOT-Testing/interoperability/pocs.yaml` is the evidence ledger for all eleven MARE PoCs and records every remaining acceptance gap.
+
+Run the repository gate with:
+
+[source,bash]
+----
+task testing:conformance
+----
+
+The source-adapted E2E tests prove only their documented boundaries. They do
+not claim partner-runtime, live-RIC, production-network, trust-policy, or SFC
+acceptance unless that exact behavior is asserted by the scenario.
+// end::lifecycle[]

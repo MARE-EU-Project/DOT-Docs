@@ -1,0 +1,47 @@
+= Connecting the DOTs: Composition Documents
+:page-nav_order: 4
+:page-toclevels: 3
+:description: Define a strict, versioned composition document with pinned DOT definitions, named vertices, edges, channels, and direct Connector selections.
+:idprefix:
+:idseparator: -
+
+A composition document is owned by the composer or operator, not by any member
+DOT. Its Vertices select exact DOT releases. Edges connect Vertices, and Channels select the Connectors used by each connection.
+
+== Reusable composition catalogue
+
+`DOT-Repository/Compositions/` distributes reusable multi-DOT graphs, reviewed
+locks, READMEs, and non-secret deployment inputs. Start with
+`node-exporter-prometheus-monitoring/` for a two-tool graph, or browse the
+xref:dot-repository:index.adoc[catalogue] for other examples.
+Each directory has `composition.yaml` and `composition.lock.json`.
+
+From the DOT-Repository checkout root, use the matching source CLI. Run the
+first validation online so it can cache the graph's verified payloads:
+
+[source,bash]
+----
+composition=Compositions/node-exporter-prometheus-monitoring/composition.yaml
+dotx compose validate "$composition" --repository . --locked &&
+dotx compose inspect "$composition" --repository . --locked --json &&
+dotx compose apply "$composition" --repository . --locked --dry-run
+----
+
+Expect two Vertices and the `node-metrics-to-prometheus` Channel. The preview
+starts no workloads. For a full catalogue check, use `dotx validate .` with
+the xref:contributor-guide.adoc[pinned contributor setup]. It recursively checks declarations,
+semantic resolved compositions, adjacent locks, and READMEs without deploying or resolving Secrets.
+`task compositions:render` additionally renders every catalogue composition.
+There is no separate composition inventory or Scenario domain type.
+
+A scenario is the broader use-case narrative and acceptance procedure described
+by the README. Synthetic matrices, negative controls, source-adapted PoC
+fixtures, executable harnesses, and evidence remain in DOT-Design's `DOT-Testing/`.
+See xref:first-composition.adoc[Run your first composition] for a two-tool graph and
+xref:guided-demo.adoc[Guided demo] for live acceptance. Catalogue inclusion or
+a valid resolved composition never implies production or live producer acceptance.
+
+include::partial$anchors-and-composition-content.adoc[tag=composition-document]
+
+After defining the participants, xref:wiring-and-security.adoc[connect and
+configure their selected Connectors].

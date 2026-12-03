@@ -1,0 +1,24 @@
+name: DOT-Design
+title: DOT-Design
+version: next
+display_version: Next
+prerelease: true
+start_page: dot-design:index.adoc
+asciidoc:
+  attributes:
+    # Released CLI and the exact catalogue recorded in its release manifest.
+    dot-cli-release-version: '0.6.0'
+    dot-cli-catalogue-ref: '747a0f040860953fc3e924105012a8d8cdb27c2a'
+    page-pagination: '@'
+    sectanchors: true
+    table-caption: false
+nav:
+  - modules/dot-design/nav.adoc
+  - modules/dot-domain/nav.adoc
+  - modules/dot-cli/nav.adoc
+  - modules/dot-repository/nav.adoc
+ext:
+  assembler:
+    - profile: tutorial-books
+      nav:
+        - modules/dot-design/partials/books-nav.adoc

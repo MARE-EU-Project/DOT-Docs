@@ -1,0 +1,6 @@
+extends: default
+heading:
+  min_height_after: auto
+  margin_bottom: 4
+toc:
+  font_size: 9.5

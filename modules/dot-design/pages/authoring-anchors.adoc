@@ -1,0 +1,15 @@
+= Authoring Connectors
+:page-nav_order: 3
+:page-toclevels: 3
+:description: Define contract-backed or contractless Connectors, give them stable identities, bind them to deployable services, and resolve them from authoritative definitions.
+:idprefix:
+:idseparator: -
+
+This page covers the DOT publisher's side of composition. Start with
+xref:anchors-and-composition.adoc[the model overview] if the distinction between
+Contracts, Connectors, bindings, and edges is not yet familiar.
+
+include::partial$anchors-and-composition-content.adoc[tag=authoring]
+
+Next, define the concrete participants and topology in a
+xref:composition-documents.adoc[composition document].

@@ -1,0 +1,157 @@
+= Configure a DOT
+:description: Inspect supported inputs and deploy with native environment settings and configuration files.
+
+A DOT declares its configuration by deployment and service. Check the exact
+deployment before choosing which variables and files to supply. Each tool
+defines how it handles settings supplied through both inputs.
+
+== Choose how to supply settings
+
+* Use `--env NAME=value` for one environment value. Use `--env NAME` to
+  read an exported shell value without putting that value on the command line.
+* Use `--env-file ./settings.env` to have dotx read several environment values
+  from a dotenv file. For multi-service Compose, Kubernetes, and Helm
+  deployments, select a service and use `--env` for its values.
+* Use `--config-file "/container/path=$PWD/settings.yml"` when the application
+  reads a native file such as YAML, INI, or dotenv. The left side is the
+  application’s target path. The right side is the local file.
+
+== Find the supported inputs
+
+Use the released CLI from xref:dot-design:quick-start.adoc[Quick Start]. Confirm
+that `dotx run --help` lists `--detach`. Follow
+xref:installation.adoc#matching-catalogue-commit[Find the matching DOT-Repository commit]
+to check out its catalogue for this local exercise. Run the following from that
+checkout's root with Docker Engine, Bash, `curl` and `jq`. Continue only
+if it shows the `docker` deployment's inputs.
+
+[source,bash,subs="+attributes"]
+----
+[[ "$(git rev-parse HEAD)" == "{dot-cli-catalogue-ref}" ]] &&
+DOT_FILE="$(dotx repository resolve Prometheus@3.15.1 --repository .)" &&
+dotx inspect "$DOT_FILE" --json |
+  jq -e '.deployments[] | select(.id == "docker") | {environment, configFiles}'
+----
+
+If the revision check fails, select the catalogue commit from the installation
+guide before retrying.
+
+The `docker` deployment requires a file at `/etc/prometheus/prometheus.yml`
+and accepts an optional `PROMETHEUS_CLUSTER` environment input. That file
+path is inside the container. The source path you pass to dotx is local.
+
+== Preview, apply, and verify
+
+Run this lab on the Docker host with Docker Engine 28 or later, Bash, `curl`,
+`jq` and `ss` (iproute2).
+Keep the same shell and Docker daemon through cleanup. Set `PROMETHEUS_PORT`
+before running the block to choose a port other than `19090`.
+
+[source,bash]
+----
+DEMO_DIR="$(mktemp -d)"
+DEMO_NAME="prometheus-$(basename "$DEMO_DIR" | tr '[:upper:].' '[:lower:]-')"
+PROMETHEUS_PORT="${PROMETHEUS_PORT:-19090}"
+cat > "$DEMO_DIR/prometheus.yml" <<'YAML'
+global:
+  scrape_interval: 31s
+  external_labels:
+    cluster: '${PROMETHEUS_CLUSTER}'
+scrape_configs: []
+YAML
+chmod 0644 "$DEMO_DIR/prometheus.yml"
+
+inputs=(
+  --deployment docker --name "$DEMO_NAME"
+  --env PROMETHEUS_CLUSTER=lab
+  --config-file "/etc/prometheus/prometheus.yml=$DEMO_DIR/prometheus.yml"
+  --forward "$PROMETHEUS_PORT:9090"
+)
+DOCKER_ID="$(docker info --format '{{.ID}}')" &&
+[[ -n "$DOCKER_ID" ]] &&
+dotx run --detach "$DOT_FILE" "${inputs[@]}" --dry-run
+----
+
+Continue only after the preview shows the file mount and a loopback port
+binding. Keep the following cleanup commands ready. Use them after a
+successful apply, even if verification fails. If apply fails after creating a
+container, inspect that exact name on the same daemon. Confirm the
+`dotx.runtime.identity` label matches `$DEMO_NAME` and the configuration mount
+uses the source file from `$DEMO_DIR` before cleaning up the partial deployment.
+If apply reports a name collision, leave the existing container in place.
+Keep the lab directory until cleanup is verified.
+
+[source,bash]
+----
+[[ "$(docker info --format '{{.ID}}')" == "${DOCKER_ID:?Run the preview first}" ]] &&
+dotx destroy "$DOT_FILE" --deployment docker --name "$DEMO_NAME" &&
+remaining="$(docker ps -a --filter "name=^/${DEMO_NAME}$" --format '{{.Names}}')" &&
+[[ -z "$remaining" ]] &&
+rm -- "$DEMO_DIR/prometheus.yml" &&
+rmdir -- "$DEMO_DIR"
+----
+
+Apply the deployment in the same shell and verify its live configuration:
+
+[source,bash]
+----
+(
+  set -euo pipefail
+  [[ "$(docker info --format '{{.ID}}')" == "${DOCKER_ID:?Run the preview first}" ]]
+  listeners="$(ss -H -ltn "sport = :$PROMETHEUS_PORT")"
+  if [[ -n "$listeners" ]]; then
+    printf 'Port %s is already in use. Choose another port and repeat the preview.\n' \
+      "$PROMETHEUS_PORT" >&2
+    exit 1
+  fi
+  dotx run --detach "$DOT_FILE" "${inputs[@]}"
+  curl -fs --max-time 3 --retry 20 --retry-delay 1 --retry-all-errors \
+    "http://127.0.0.1:$PROMETHEUS_PORT/-/ready" > /dev/null
+  curl -fsS --max-time 3 \
+    "http://127.0.0.1:$PROMETHEUS_PORT/api/v1/status/config" |
+    jq -e '.status == "success" and
+      (.data.yaml | contains("scrape_interval: 31s") and contains("cluster: lab"))'
+)
+----
+
+The check prints `true` when Prometheus reports the file's scrape interval
+and expands the cluster label from the environment. Run the cleanup commands
+when finished.
+
+== Configure Grafana
+
+The Grafana `docker` deployment accepts `/etc/grafana/grafana.ini` and
+`GF_SECURITY_ADMIN_USER`. The environment value takes precedence when
+both set the administrator name. Pass the password separately with
+`--env GF_SECURITY_ADMIN_PASSWORD` after exporting it in your shell.
+
+The deployment also declares provisioning files for Prometheus and
+Elasticsearch under `/etc/grafana/provisioning/datasources/`. Supply
+`prometheus.yml` and `elasticsearch.yml` at their declared target paths.
+If you use only one datasource, supply a provisioning document with
+`apiVersion: 1` and `datasources: []` for the other. The
+xref:dot-design:tutorial-dashboard.adoc[dashboard tutorial] shows how to
+configure Prometheus and verify that Grafana can query it.
+
+== Configure OPA on Kubernetes
+
+For `OPA@1.21.4`, choose `kubernetes` to supply a Rego policy at
+`/policies/policy.rego`. Set `GOGC` if you need to tune garbage collection.
+Choose `kubernetes-server-config` to also supply native OPA settings at
+`/etc/opa/config.yaml`. In that profile, the YAML can reference
+`+${OPA_INSTANCE_LABEL}+`, which OPA expands from the deployment environment.
+
+After deployment, query your policy through the Data API to verify that OPA
+loaded it. The Metrics API reports the effective garbage collection target as
+`go_gc_gogc_percent`. If you supplied server YAML, use `/v1/config` to check
+the effective settings.
+
+== Use configuration in a composition
+
+Put reusable deployment-time inputs under the appropriate vertex's
+`deploymentInputs.environment` and `deploymentInputs.configFiles`.
+Use an explicit `service` when multiple services declare the same name or
+target path. For sensitive inputs, use secret references and keep the values
+outside the composition. Follow
+xref:composition-authoring.adoc[Create a composition] for its validation,
+lock, preview, and cleanup steps.

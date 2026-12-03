@@ -1,0 +1,23 @@
+antora:
+  extensions:
+    - require: '@antora/pdf-extension'
+      config_file: ./antora-assembler-pdf.yaml
+    - require: ./scripts/book-pdf-extension.cjs
+      config_file: ./antora-assembler-books.yaml
+
+site:
+  title: MARE DOT-Design
+  url: https://mare-eu-project.github.io/DOT-Docs
+  start_page: next@DOT-Design:dot-design:index.adoc
+content:
+  sources:
+    - url: .
+      branches: HEAD
+      edit_url: false
+output:
+  dir: DOT-Docs/build/site
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  supplemental_files: ./ui-supplemental

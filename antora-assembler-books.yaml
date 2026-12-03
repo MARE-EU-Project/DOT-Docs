@@ -1,0 +1,18 @@
+assembly:
+  profile: tutorial-books
+  doctype: article
+  root_level: 1
+  insert_start_page: false
+  section_merge_strategy: fuse
+  attributes:
+    title-page: ''
+    toc: ''
+    toclevels: 2
+    pdf-page-size: A4
+    pdf-theme: ./pdf/book-theme.yml
+
+build:
+  dir: ./build/assembler/books
+  publish: true
+  qualify_exports: false
+  keep_source: true

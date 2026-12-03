@@ -1,0 +1,326 @@
+= 3. Connecting the DOTs
+:page-pagination!:
+:page-book-pdf: dots-in-action
+:page-book-title: DOTs in Action
+:description: Connect an authored Prometheus DOT to Node Exporter, review the lock, verify a labelled scrape and clean up.
+
+Create and review a connection between your Prometheus definition and the
+catalogue's Node Exporter, then verify that Prometheus scrapes its metrics.
+Continue in the same Bash shell after verifying Lesson 1's standalone cleanup.
+
+*Goal:* a reviewed two-DOT, one-Edge graph, a labelled scrape returning `1`,
+and verified cleanup of its owned resources.
+*You will learn:* exact instance selection, provided-to-required Edges,
+configuration and reviewed inputs.
+
+== Create the use-case configuration
+
+This file belongs to *your monitoring use case*, not to the shared product.
+The label will let you distinguish your configured scrape from an arbitrary
+successful Prometheus response:
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=config]
+----
+
+The file is non-secret. Mode 0644 lets the unprivileged Prometheus container read
+the mounted file; its enclosing workspace stays private. Do not apply these
+permissions to secret files. The initial target is a placeholder: the Edge
+will write the selected instance's real host and port into the execution copy.
+
+== Create a fresh graph from the reviewed example
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=draft]
+----
+
+Expected: a new UUID and a two-DOT, one-Edge preview. The template and its lock
+stay untouched. No lock is created for your draft and no service is deployed.
+The template's configuration references are initially shared; redirect them
+before editing a configuration.
+
+Read the draft before changing it:
+
+[cols="2,4",options="header"]
+|===
+|Field |Purpose in this graph
+|`apiVersion`, `kind`
+|Identify the generated Composition format, not a tool release or runtime.
+|`id`, `name`, `version`
+|A fresh ownership UUID, a readable use-case name and this graph's version.
+The graph's `1.0.0` is separate from each tool's release.
+|`vertices`
+|Named instances, exact tool identities, selected deployments and instance inputs.
+`prometheus` is an instance name; `Prometheus@3.15.1` is its tool identity.
+|`edges`
+|Connections and the configuration needed to materialize them.
+|===
+
+Open `$LAB/composition.yaml` and make *two changes*. Use the
+xref:tutorial-authoring.adoc#tutorial-editor[editor/save workflow]:
+
+[source,bash]
+----
+nano "$LAB/composition.yaml"
+----
+
+. Replace only the `prometheus` entry under `vertices` with:
++
+Keep the four leading spaces shown before `- name`, matching the other DOT
+item in the CLI-created draft. YAML indentation is part of the document.
++
+[source,yaml,options="unbreakable"]
+----
+include::attachment$tutorial/local-prometheus.yaml[]
+----
++
+Before, this entry selected `repository://Prometheus@3.15.1` and deployment
+`docker`. After, `./prometheus` and `docker-image` select your private authored
+definition. Its identity, tool release and readiness dependency stay the same.
+
+. In `node-metrics-to-prometheus`, change `materializer.source` to
+  `prometheus.yml`. Keep the other Edge fields unchanged.
++
+Before, the source points to the template's `runtime/prometheus.yml` (the draft
+may show its full absolute path). After, it names your own file beside the draft:
++
+[source,yaml,options="unbreakable"]
+----
+materializer:
+  type: CONFIG_FILE
+  source: prometheus.yml
+----
++
+This last snippet shows the changed field's location, not the complete
+materializer: retain its existing `valueFrom` and `target` below these lines.
+
+`./prometheus` selects *your authored definition*, not the catalogue's deployment.
+The local `docker-image` ID comes from your `dotx new` output. Leave Node Exporter
+at its exact catalogue coordinates. Contracts are derived from the selected DOTs.
+The owned Prometheus Contract has the same verified bytes as that release's
+catalogue declaration. Relative file paths resolve beside this YAML file.
+
+== Understand the connection
+
+The Edge connects the two vertices. Its Channel selects a connector declared by each vertex:
+
+[source,yaml,options="unbreakable"]
+----
+from: node-exporter
+to: prometheus
+channels:
+  - name: node-metrics-to-prometheus
+    fromConnector: node-metrics
+    toConnector: scrape-target
+    materializer:
+      type: CONFIG_FILE
+      source: prometheus.yml
+      valueFrom: ENDPOINT_HOST_PORT
+      target:
+        instance: prometheus
+        service: prometheus
+        path: /etc/prometheus/prometheus.yml
+        jsonPointer: /scrape_configs/0/static_configs/0/targets/0
+----
+
+`from` provides metrics; `to` requires them. The materializer derives the
+producer's address and places it at one location in the consumer's configuration.
+It does not implement the scrape: Prometheus does that. `dependsOn` expresses
+startup ordering. A Channel expresses an interface connection.
+
+In the pointer `/scrape_configs/0/static_configs/0/targets/0`, each `0` means the
+first item in a list. Follow `scrape_configs` to its first job, then
+`static_configs` to its first entry, then `targets` to its first value:
+`node-exporter:9100` in your file. The materializer replaces that scalar with
+the selected producer's address in the execution copy; your source file is
+kept as the input.
+
+Node Exporter's metrics operation uses a *source-derived OpenAPI projection*.
+It is not a vendor-published OpenAPI specification or complete OpenMetrics
+certification. Both sides select that same exact interface. The unprivileged
+exporter observes its container; this exercise makes no physical-host claim.
+
+== Validate, lock and preview
+
+These are deliberate review steps: validate the edited declaration, create its
+lock, inspect the exact resolved inputs and topology, then preview deployment.
+The block stops if any step fails; it starts no services.
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=review]
+----
+
+Expected: two DOTs, one Edge and a deployment preview using your local
+`docker-image` definition. Review `$LAB/composition.lock.json`: it binds exact
+definitions, documents and configuration. A lock is reproducibility evidence,
+not runtime state or a second authored model. Intentional input changes require
+another explicit lock review; never regenerate locks just to hide an error.
+
+[#tutorial-lock-review]
+.Open the lock and check the selections
+[cols="2,5",options="header"]
+|===
+|Where to look |Expected fields and meaning
+|`vertices[]`, entry with `instance: "prometheus"`
+|`source: "./prometheus"`, `dotId: "Prometheus@3.15.1"`,
+`deploymentId: "docker-image"`, and a `digest` beginning `sha256:`
+Your private definition and selected deployment are pinned by their bytes.
+|`vertices[]`, entry with `instance: "node-exporter"`
+|`source: "repository://Node-Exporter@1.12.1"`,
+`deploymentId: "docker"`, and a `digest`
+The exact catalogue release is selected.
+|`inputs[]`, entry with `source: "prometheus.yml"`
+|A `name` beginning `edge:node-metrics-to-prometheus:config:` and a `digest`
+The Edge's materializer uses the pinned input scrape configuration.
+This does not establish that a scrape has run.
+|===
+
+Array order and digest values can differ. Relative source paths may be normalized
+(`prometheus` and `./prometheus` select the same folder here).
+Stop if the selected sources or deployments differ: review your edits before
+regenerating the lock. Do not edit the lock by hand. These entries describe
+resolved inputs; the live query below checks the actual scrape.
+
+[#lesson3-preview-complete]
+=== Preview checkpoint
+
+The preview is complete when validation, lock review, topology and dry-run
+succeed using your local Prometheus definition. No composition services have
+started yet. Continue below to run and verify the connection. If you choose
+only to review declarations, you can instead continue with
+xref:tutorial-dashboard.adoc#lesson4-preview[Lesson 4's declaration exercise];
+skip query and destroy for any graph you never applied.
+
+=== Try a controlled diagnostic
+
+Copy the YAML beside its original so relative inputs still resolve. This block
+refuses to replace an existing diagnostic file:
+
+[source,bash]
+----
+(
+set -euo pipefail
+set -o noclobber
+cat "$LAB/composition.yaml" > "$LAB/diagnostic.yaml"
+)
+----
+
+After that succeeds, open `$LAB/diagnostic.yaml` using the editor workflow.
+In the `node-metrics-to-prometheus` Channel, change `fromConnector` from
+`node-metrics` to `missing-metrics`. Connector IDs are resolved directly against
+the endpoint DOT, so no Vertex list needs editing. Save and run:
+
+[source,bash]
+----
+dotx compose validate "$LAB/diagnostic.yaml" --repository "$DOT_REPOSITORY"
+----
+
+Expect a nonzero exit and a missing-Connector message naming `missing-metrics` in
+`node-exporter`. A different error is not the intended result. Restore
+`node-metrics` in that field in the copy and repeat the same validation; it should succeed.
+Create no diagnostic lock and leave the reviewed original unchanged.
+
+== Run and ask a meaningful question
+
+Use an unused `TUTORIAL_PORT` (default `19041`). Before applying, keep the stop
+command below available. *Run it even if apply or a query fails.* Preserve the
+original workspace, cache and binary for recovery.
+
+When using a current-source build of `dotx`, the Docker image forward for
+`prometheus/promql-query-api` publishes on `127.0.0.1` on the Docker Engine host. The
+preview shows `-p 127.0.0.1:19041:9090` with the default tutorial port.
+This applies when Docker creates the container. To change an existing
+container's published ports, clean up with the original CLI and apply again
+with the matching source build. These lessons do not target the released
+composition format. Use Docker Engine 28.0.0 or later when relying on
+loopback isolation.
+https://docs.docker.com/engine/network/port-publishing/[Docker port publishing]
+describes the behavior of older engines and custom network configurations.
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=run]
+----
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=query]
+----
+
+Expected: the check reports progress while waiting, build information returns
+`true`, status lists the selected instances, and a `Verified:` message confirms
+the labelled scrape. The loop permits up to 90 attempts
+with three-second HTTP timeouts and one-second pauses.
+Open the URL printed by the check (http://127.0.0.1:19041[Prometheus] with
+the default port) and evaluate. For a remote browser use
+xref:tutorial-first-dot.adoc#browser-over-ssh[the SSH forwarding instructions]
+with this lesson's selected port:
+
+[source,promql]
+----
+up{job="node-exporter",tutorial="zero-to-hero"}
+----
+
+The result `1` establishes your labelled scrape, not merely an HTTP 200. The
+label came from your configuration; the target address came from the Edge.
+The original catalogue and its configuration are unchanged.
+
+== Stop before extending
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=stop]
+----
+
+Require `Cleanup verified:`: the CLI checked that the recorded containers,
+managed networks and disposable volumes are absent. `Composition destroyed:`
+alone is not that proof. If cleanup fails or is interrupted, restore Docker
+access and retry the original destroy command with the same draft, lock, cache
+and binary. Retained ownership receipts support that retry. The lab's
+time-series data is disposable; do not prune unrelated resources. A later
+`COMPOSITION_STATE_MISSING` only means the lifecycle record is gone.
+
+
+== If the result differs
+
+[cols="2,4",options="header"]
+|===
+|Symptom |What to check before retrying
+|`INPUT_YAML`
+|Check the edited list item's four leading spaces and the surrounding list.
+Do not add a second `vertices:` key. Validate again before creating a lock.
+|A missing Connector or a lock mismatch
+|Compare the exact instance, Connector and local definition references with the
+reviewed edit. If an input changed intentionally, inspect it before explicitly
+recreating the lock. A new lock cannot repair an invalid reference.
+|No sample, or a sample with value `0`
+|`0` means the target's scrape failed; no sample means the selected series is
+absent. Check lifecycle status, the `node-exporter` job, the tutorial label and
+the Edge's materializer source. The API build-information check alone is insufficient.
+|A readiness or query timeout
+|Stop and use this lesson's destroy command. Keep the original files, cache and
+binary if cleanup fails; use the xref:tutorial-first-dot.adoc#resume-tutorial[recovery guide].
+|===
+
+== Checkpoint
+
+Complete this lesson when the labelled query returns `1` and
+`Cleanup verified:` confirms absence of the owned resources. Keep the draft,
+lock and input file for Lesson 4. Preserve the original cache and binary while
+any cleanup is unresolved. The <<lesson3-preview-complete,preview checkpoint>>
+alone establishes declaration review, not a working scrape.
+
+.Explain it back: which direction does this connection run?
+[%collapsible]
+====
+The Edge points from Node Exporter's provided Connector to Prometheus's required
+Connector. At runtime, Prometheus sends an HTTP scrape request to Node Exporter.
+The Edge describes the interface relationship; the application implements the
+request. The materializer supplies its address through configuration.
+====
+
+*xref:tutorial-authoring.adoc[Previous lesson]* · *xref:dots-in-action.adoc[All lessons]* ·
+*Next: xref:tutorial-dashboard.adoc[extend this same system with Grafana].*

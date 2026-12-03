@@ -1,0 +1,215 @@
+= DOT-CLI
+:page-pagination!:
+:description: Install and use dotx to validate, inspect, deploy and connect reusable DOTs.
+
+`dotx` is the Go command-line application provided by the independent
+https://github.com/MARE-EU-Project/DOT-CLI[DOT-CLI repository]. It operates on
+DOT definitions and compositions, using engines such as Docker, Kubernetes,
+Helm, Vagrant and Wasmtime.
+
+[#install-with-go]
+== Installation
+
+[[matching-catalogue-commit]]Follow xref:dot-design:quick-start.adoc[Quick Start] for installation and Hello
+World. For version selection, Git credentials, `GOPRIVATE` and catalogue pins,
+use xref:installation.adoc#install-with-go[Manual installation].
+
+[#_start_with_a_working_dot]
+== Run a first DOT
+
+With dotx and Docker Engine ready:
+
+[source,bash]
+----
+dotx run hello-world
+----
+
+The command resolves the catalogue's `Hello-World`, streams the greeting, and
+removes the container on exit. See xref:dot-design:quick-start.adoc[Quick Start]
+for GitHub authentication and installation.
+For other one-shot Docker-image DOTs, dotx uses a local catalogue if it finds one
+and acquires the default catalogue otherwise. Use `--repository` to override it.
+Unversioned names select the highest release, and `name@version` selects an exact
+version. Multiple Docker-image deployments fail as ambiguous.
+
+Use `dotx run --detach` for a managed workload.
+Launch a versioned catalogue DOT, a local project, or a Git project, then use
+`status`, `start`, `stop`, and `destroy` to operate it. If you are upgrading from 0.5.0, replace `dotx deploy` in your scripts with
+`dotx run --detach`.
+
+== Find the right command
+
+[cols="1,2",options="header"]
+|===
+| Task | Command family
+
+| Check a definition, bundle or complete catalogue
+| `dotx validate`
+
+| Read a DOT's declared interfaces and deployment choices
+| `dotx inspect`
+
+| Discover and inspect catalogue entries
+| `dotx repository`
+
+| Apply environment settings and native files
+| xref:configuration.adoc[Configure a DOT]
+
+| Author or edit a DOT
+| `dotx new`; `dotx edit`
+
+| Execute a Docker-image DOT to completion (source build)
+| `dotx run`
+
+| Operate one selected DOT deployment
+| `dotx run --detach`, `status`, `start`, `stop`, `destroy`, `ps`
+
+| Validate, lock, inspect and display a multi-DOT graph
+| `dotx compose validate`, `lock`, `inspect`, `topology`
+
+| Operate and verify a composition
+| `dotx compose apply`, `status`, `probe`, `destroy`
+
+| Relate a locked graph to observed runtimes and historical probes
+| `dotx compose topology --status` (use the applied run's cache/configuration)
+
+| Refresh or check composition README diagrams and Mermaid files
+| `dotx compose topology Compositions --write` / `--check`
+
+| Check deployment tools and runtime prerequisites
+| `dotx tool`
+|===
+
+Ask the installed binary for its exact options:
+
+[source,bash]
+----
+dotx version
+dotx version --verbose
+dotx help
+dotx compose --help
+dotx compose inspect --help
+----
+
+`version --verbose` adds the source revision, modified-worktree status, Go
+version and OS/architecture without contacting a server. Missing build metadata
+is shown as `unknown`. Plain `version` remains a single line; the version number
+alone does not identify the exact source build used for a rehearsal.
+
+For source selection and existing-workload recovery, use the matching
+CLI/catalogue and retain the original binary and execution context. See
+xref:diagnostics.adoc#next-configuration-and-ownership[Next configuration and ownership details]
+when configuring or replacing workloads.
+
+[IMPORTANT]
+====
+Release 0.4.0 introduced raw HTTPS URL and SHA-256 references for deployment manifests,
+Helm values, environment files and optional non-sensitive configuration defaults,
+as Contracts already do. Inline text and Base64 in those file fields are rejected.
+Use the CLI, generated schema and catalogue for your selected release or
+source revision. Historical v0.3.0 installations use their original format.
+====
+
+Validate the catalogue online once to prepare the verified document cache, then
+use `dotx validate <catalogue> --offline` to check that the required bytes are
+available without downloads. A missing or corrupt entry fails closed. Validation
+does not start a workload. See xref:dot-domain:model-interfaces.adoc#model-Payload[Payload]
+for the shared model and its integrity/hosting boundaries.
+
+Current-source repository validation applies reusable publication checks to
+external/internal definitions with owned Contracts or explicitly implemented
+provided interfaces. Consumed dependencies alone cannot qualify an exposed API.
+For individual bundles, `--profile interoperable` additionally requires Contract coverage for every
+Connector and exposed service port. Runtime-only, client-only and incomplete
+definitions remain visible as gaps in the
+xref:dot-design:verification-and-examples.adoc#catalogue-readiness[catalogue readiness report];
+base validation is not a blanket requirement that every definition is interface-complete.
+These declaration checks do not establish live producer behavior.
+
+Composition subcommand help includes only that operation's flags, an example,
+a suggested next step and its safety boundary. For example, `compose inspect`
+resolves declared inputs without deployment, `apply --dry-run` previews commands,
+and `status` reads recorded runtime state. The complete production profile remains
+available through `dotx compose --help`.
+
+[#_maintain_composition_topology_documentation]
+== Connecting the DOTs: Maintain Composition Topology
+
+From a standalone catalogue checkout, the selected release or matching source CLI can update every
+composition's existing README topology block and adjacent `topology.mmd`:
+
+[source,bash]
+----
+dotx compose topology Compositions --write
+dotx compose topology Compositions --check
+----
+
+From DOT-Design, use `DOT-Repository/Compositions` instead. A single composition
+file is also accepted. Both modes require verified locks; no lock is repaired
+automatically. The command checks every graph and destination before writing,
+preserves authored text outside the marked block, and rejects symlinked files
+and malformed markers. `--check` writes nothing and exits nonzero on drift.
+Individual files are replaced atomically, not as a multi-file transaction;
+resolve any I/O failure and rerun. Display options such as `--format`, `--color`
+and `--status` cannot be combined with documentation modes.
+
+Only `dotx` is needed: the former Bash generator and its jq/awk dependencies are
+not required. The optional `task compositions:topology:generate` and `:check`
+wrappers remain available in both checkouts. A generated diagram is a locked
+resolved composition view, not proof of live interoperability.
+
+== Find a DOT by its readable release coordinate
+
+The current source-built CLI discovers the catalogue from your working directory.
+At each level, starting in the current directory and walking toward the filesystem
+root, it checks for `DOTs/` first, then `DOT-Repository/DOTs/`. Commands therefore
+work from DOT-Design, DOT-CLI, a standalone catalogue checkout, or a directory
+inside one of its DOTs/compositions. A renamed catalogue is recognized by its
+`DOTs/` directory, not by its Git remote or directory name.
+
+[source,bash]
+----
+dotx repository list --skill Metrics-Scraping
+dotx repository list --verbose
+dotx repository inspect Prometheus@3.15.1 --json
+dotx repository resolve Prometheus@3.15.1
+----
+
+The default catalogue table starts with names, versions and scopes, followed by
+up to three Skill names. Every matching DOT remains visible; `+N more` indicates
+additional Skills. `--verbose` shows IDs, groups and categories. `--json` retains
+the complete structured report and takes precedence over `--verbose`. Listing
+definitions does not prove live readiness.
+
+`inspect` and `resolve` accept an exact, case-sensitive DOT `name@version`, as
+well as the authoritative ID/version selector. The version is exact: no fuzzy name
+matching, automatic latest-version choice or identity migration is performed.
+The last `@` separates the version; quote names containing spaces. Ambiguous
+matches fail, and ID matches take precedence over coincidentally matching
+names. JSON output reports the authoritative case-sensitive ID and definition.
+
+Explicit `--repository <path-or-git-url>` overrides discovery. If the selected
+catalogue is malformed, unreadable or missing, the command fails rather than
+switching to a different catalogue. If no local catalogue is found and you
+omit the flag, dotx acquires the default catalogue. To resolve a filesystem
+path, use the managed catalogue or a local path. `repository resolve` rejects
+an explicit Git URL. A catalogue Vertex uses a source such as
+`repository://Prometheus@3.15.1`, with `dotId: Prometheus@3.15.1` and
+`dotVersion: 3.15.1` declared separately. The source takes the tool release
+once. See xref:dot-design:catalogue-versioning.adoc[Catalogue products and releases].
+
+[#_author_a_runtime_only_scaffold]
+== Author a DOT or composition
+
+Use xref:authoring.adoc[Author a DOT] to create a definition and declare its
+interfaces. Use xref:composition-authoring.adoc[Create a composition] to connect
+existing definitions from a reviewed example. Both guides explain what is
+created, how to validate it, and which steps require your review before running.
+
+[#_inspect_deployment_choices]
+== Inspect and troubleshoot
+
+[[_understand_validation_failures]][[next-configuration-and-ownership]][[_recover_from_a_composition_runtime_failure]][[_versions_and_model_authority]]Use xref:diagnostics.adoc#_inspect_deployment_choices[inspection output] to read
+runtime and deployment choices, xref:diagnostics.adoc#_understand_validation_failures[validation diagnostics]
+to correct a definition, and xref:diagnostics.adoc#_recover_from_a_composition_runtime_failure[runtime recovery]
+when a live composition operation fails.

@@ -1,0 +1,282 @@
+= Release qualification and limits
+:description: Exact technical evidence, migration requirements and honestly pending adopter and owner reviews.
+
+The selected release targets *Linux amd64* and the existing single-host execution
+profiles. Three unfamiliar-developer trials and owner reviews of licensing,
+redistribution and hosting remain pending.
+
+Use the selected release's actual assets and `release-manifest.json` for final
+source identities. The CLI acceptance manifest names immutable test fixtures;
+the Design manifest separately names its CLI/catalogue gitlinks. These are
+separate coordinates, not a circular chain of floating latest revisions.
+
+== Current release
+
+Use xref:release-notes.adoc[Release notes] for the changes in each version and
+the selected release's manifests for its exact source and catalogue revisions.
+Install the released binary with xref:quick-start.adoc[Quick Start], then use
+xref:first-composition.adoc[Run your first composition] to verify a live scrape
+and cleanup.
+
+The records below retain the qualification results for earlier releases.
+
+== Historical release 0.4.1
+
+The verified release manifests pin these revisions:
+
+* DOT-Design `0.4.1` — `db4de4005853dcff83149f709efda3f8f2081ba5`
+* DOT-CLI `v0.4.1` — `4cd48f066ab626dc55f43e57c086ef92d2082d2c`
+* CLI revision pinned by Design — `0f71e39a7db6875f8d69e1edabf9f6e6968de934`
+  (documentation follow-up; identical executable)
+* DOT-Repository — `6613a995a7406012aed1bc7bde2f1feabc3db935`
+
+The https://github.com/MARE-EU-Project/DOT-Design/releases/tag/0.4.1[Design release]
+and https://github.com/MARE-EU-Project/DOT-CLI/releases/tag/v0.4.1[CLI release]
+contain the same executable. The actual downloads passed inventory, checksum
+and provenance verification.
+https://github.com/MARE-EU-Project/DOT-CLI/actions/runs/43079229893[CLI acceptance]
+covered the Docker tutorial route and eight cleanup failure, interruption and
+retry cases.
+https://github.com/MARE-EU-Project/DOT-Design/actions/runs/43104394282[Design acceptance]
+ran two lifecycle and cleanup cycles across eight deployment variants.
+
+Release packages reproduced byte-for-byte across builds on each host. The
+standalone CLI SBOM's generator self-hashes and the Domain JAR's entry
+permission attributes differed between the maintainer host and the runner.
+
+[#source-evidence]
+== Historical release 0.4.0 — 2026-11-03
+
+The 0.4.0 release baseline was published directly as stable with owner approval
+on 2026-11-03.
+
+https://github.com/MARE-EU-Project/DOT-Design/releases/tag/0.4.0[DOT-Design 0.4.0]
+and https://github.com/MARE-EU-Project/DOT-CLI/releases/tag/v0.4.0[DOT-CLI v0.4.0]
+are published stable releases. Their verified manifests identify:
+
+* DOT-Design: `8746d199fce9f19306d94f570d2ddc53ad0e3de3`
+* DOT-CLI: `87c87e20e04fabe4d4fae47ca9b330d5052cff16`
+* DOT-Repository: `e9a9342602e811a1b236a551ec05697d3fbbab4e`
+
+Actual GitHub downloads passed complete inventory, checksum and source-identity
+checks. Both releases contain the same CLI bytes, SHA-256
+`ba1fd82250217355ce9176aff5cf9bf433637c9e619e74a97ae445392cefca63`.
+All 151 published Domain class files match the qualified frozen models.
+
+The fresh final demo passed in 28 minutes: seven live paths twice, failure and
+real SIGINT/SIGTERM cleanup, four presenter chapters and its matching fallback.
+Its Design source was `653e9e78bc177fe5d553504e964344828710438d`; the stable cut
+changes only the Antora version descriptor. The post-release Next tree at
+`8ed1a1d6d72ef5903e5921edd9a8812ce5b93e00` is identical to that qualified demo tree.
+
+https://github.com/MARE-EU-Project/DOT-Design/actions/runs/41630028545[Release packaging]
+and https://github.com/MARE-EU-Project/DOT-Design/actions/runs/41630357642[released-binary acceptance]
+succeeded. The latter downloaded the published assets and passed two complete
+48/48 external-tool lifecycle cycles. Its checksummed artifact and exact binary
+identity were retrieved into the restricted durable evidence archive.
+The CLI's initial acceptance-workflow checkout defect was fixed in a CI-only
+follow-up; https://github.com/MARE-EU-Project/DOT-CLI/actions/runs/41607116308[acceptance of the same immutable CLI binary]
+then succeeded. The original failed run remains historical evidence.
+
+All eleven final or superseding workflows succeeded; two optional source
+`linux-stress` jobs were deliberately skipped. Those skips are not passes; the
+separate required released-binary stress job above passed. Next and stable
+documentation, exact PDF hashes, the default Next route and preservation of the
+0.3.0 PDF were verified online. Human trials and owner reviews remain pending.
+
+Maintainer receipts: `demo/run-2th_ez3x/summary.json`,
+`rehearsal/run-wxlkwv59/summary.json`, and `presenter/run-23m3u_0a/summary.json`.
+The archive retains both passing and failed attempts outside disposable build
+trees. Publication qualifies the tested scope; it does not certify the whole catalogue.
+
+== Historical candidate foundation — 2026-11-03
+
+The clean candidate foundation used source version `0.4.0-rc.1`:
+
+* DOT-Design: `a7e55064cc33d9933bd51d71ec3e7a04c44f79f2`
+* DOT-CLI: `e9f2a86573001e8f49235ffde1daff5b211636d2`
+* DOT-Repository: `c7cc840ba0f137aea0f7cdb9382605d05756f7e2`
+
+Twelve exact-source workflows and all 31 jobs passed. The fresh complete demo
+passed all five phases in 27 minutes: seven live paths twice, 19 qualification
+steps, injected-failure and real SIGINT/SIGTERM cleanup, four terminal-driven
+presenter chapters and the matching sanitized historical fallback. Source and
+binary identities remained unchanged. Native source qualification, synthetic
+standards fixtures and real producer acceptance retain their separate labels.
+
+Design and CLI packages reproduced exactly in two builds, with identical CLI
+bytes in both packages and the private evaluation kit. Downloaded copies over a
+loopback-only server passed inventory and packaged-command acceptance. The exact
+packaged binary additionally passed live monitoring, cAdvisor and secure-API
+checks, each with verified cleanup. This was not a GitHub release download.
+Fresh Go-source and Java-runtime-SBOM scans found no issues. Java/schema drift,
+all 77 exported model references and the published Next model PDFs were checked.
+
+Maintainer receipts are recorded as `demo/run-q5cve_jf/summary.json`,
+`rehearsal/run-kpdvxb71/summary.json` and `presenter/run-9z_n6767/summary.json`.
+The restricted evidence archive retains their hashes and exact artifact sets
+outside disposable build trees. They qualify that foundation, not an unbuilt
+future stable artifact; final version metadata, packages, remote jobs and real
+release downloads are checked again during promotion.
+
+The declaration-only report had 24 `INTERFACE_PROFILE_PASSED` definitions and
+43 `INTERFACE_GAP` definitions among 67 entries, with `liveProducerAcceptance: false`.
+Refresh it after catalogue changes. A green release does not certify every
+catalogue producer, deployment or exposed API.
+
+[#source-evidence-20261031]
+== Historical qualified source snapshot — 2026-10-31
+
+Audit date: *2026-10-31*. The tested artifact set is:
+
+* DOT-Design: `caa08754c2e0813686213678d402c8b0c2cfb48a`
+* DOT-CLI: `a140194f8185eed3b817c52b617d766b3e54d819`
+* DOT-Repository: `9c074de005810ae8d1dd3dee2e29ffd30cd592cd`
+
+These are source revisions, not 0.4.0 release artifacts. Later documentation-only
+commits do not turn this snapshot into qualification of a future release tag.
+
+[cols="2,3",options="header"]
+|===
+| Evidence | Result and boundary
+| Local deterministic checks
+| Full CLI CI and Design deterministic CI passed: 163 Java tests, generated
+schemas/bindings, race tests, exact Go coverage, catalogue/locks, all 12 E2E
+dry-runs and Antora HTML/PDF/publication guards. No production model, CLI,
+catalogue definition or lock changed in this qualification increment.
+| Fresh clean-source demo and presenter qualification
+| All five `task testing:demo` phases passed in 32.9 minutes. All 19 qualification
+steps passed: seven live paths twice, failure and SIGINT/SIGTERM cleanup, and
+four terminal-driven presenter chapters. A separate short-guide rehearsal passed
+full flow, early finish, EOF, timeout and both signals. Sources and installed
+binary were unchanged before/after; owned cleanup was verified. Source-adapted
+and standards-native fixtures retain their labels; this is not full producer certification.
+| GitHub checks
+| The preceding refactor's 17 validation/publication workflows and separate badge
+workflow succeeded, as did CLI CI. Its optional external `linux-stress` job was
+skipped, not passed. Those results belong to the preceding revisions, not the
+new source set above; fresh remote checks remain required.
+See https://github.com/MARE-EU-Project/DOT-Design/actions?query=sha%3A6ff6d25f193545c4331a2d151578d2952da4b348[Design runs]
+and https://github.com/MARE-EU-Project/DOT-CLI/actions/runs/41137460583[CLI CI].
+| Published documentation
+| The preceding Next publication and contributor guide were verified online.
+This updated audit still requires publication. Publication proves document
+availability, not live API acceptance.
+| Catalogue declarations, refreshed on the audit date
+| 67 DOTs and five reusable compositions validate. 27 DOTs pass the strict
+interface-declaration profile; 40 report `INTERFACE_GAP`. The report explicitly
+sets `liveProducerAcceptance: false`. These counts apply to this catalogue SHA,
+not a permanent readiness percentage.
+|===
+
+The local receipts are private, ignored artifacts under `DOT-Testing/e2e/target/`:
+
+* Five-phase run: `demo/run-4eva88fs/summary.json`.
+* Exact qualification: `rehearsal/run-qbv4zxn8/summary.json`; its adjacent
+  `fallback/` contains the matching sanitized historical summary.
+* Four official chapters: `presenter/run-ky9b5lmw/summary.json`.
+* Short-guide controls: `guided-rehearsal/run-wle9fkdp/summary.json`.
+
+An earlier clean run, `demo/run-s5qzi8m7/summary.json`, remains *failed*: its
+SIGTERM case stopped at Kubernetes API preflight before workload adoption.
+The API was subsequently Ready and the entire fresh run above passed, but the
+transient failure's cause is not proven. No timeout was weakened or cluster
+restarted; the failed receipt is not replaced by the later success.
+
+Source-packaging checks produced byte-identical model archives and CLI packages;
+the packaged binary passed catalogue/interface acceptance. Full package
+verification nevertheless *failed the SBOM/version identity gate*: the untagged
+source still declares 0.3.0 while SBOM generation derives a pseudo-version.
+These are diagnostic source builds, not qualified 0.4.0 assets. Matching release
+metadata, exact tags and fresh artifact verification remain necessary; do not
+rewrite SBOM identities to turn that failure into a pass.
+
+A subsequent *private local tagged rehearsal* aligned Design and CLI at 0.4.0
+and passed version/SBOM verification without changing those identities by hand.
+The complete Design package was also reproduced byte-for-byte after a second
+clean Java verification build. This demonstrates the packaging procedure, not
+publication or acceptance of future release tags: the real repositories'
+versions and published tags are unchanged. A discovered incomplete-checksum inventory gap is covered by shared
+package checks and pre-execution regression tests; see the
+xref:contributor-guide.adoc[contributor guide].
+Versioned documentation also checks that its installation instructions select
+the aligned CLI release; private packaging alone does not qualify documentation.
+
+Guided four-standard authoring, separate-candidate editing and from-DOT
+composition creation are implemented in source. Start with
+xref:dot-cli:authoring.adoc[authoring] or
+xref:dot-cli:composition-authoring.adoc[composition creation]. The
+xref:compatibility.adoc#payload-migration-040[URL/hash payload migration]
+and the explicitly approved removal of `Connector.semanticTypes` are exceptions to
+0.3.0 model compatibility. Contract-backed Connectors use verified operation
+selectors; undeclared Connector keys are rejected without an alias. Affected locks
+require review. Clean existing workloads with their original CLI and inputs
+before switching; unrelated model changes remain out of scope.
+
+[#remaining-release-gates]
+== Historical 0.4.0 checks and pending follow-up
+
+[cols="2,3",options="header"]
+|===
+| Item | Required result or recorded status
+| Final clean-source qualification
+| *Passed for the published 0.4.0 artifact set above.* Recheck after changes. Retain
+exact source/binary identity, cleanup, presenter controls and matching fallback.
+Earlier source receipts are not silently relabelled as stable-tag acceptance.
+| Coordinated release artifacts
+| *Passed:* aligned Design `0.4.0` and CLI `v0.4.0`, reproducible packages, complete
+checksums, all model archives/SBOMs and actual downloaded-binary acceptance.
+The `v` prefix belongs to Go module tagging, not a different product version.
+| Remote checks and publication
+| *Passed for the recorded 0.4.0 sources and artifacts.* Require every applicable job to succeed and verify released
+assets and documentation. Queued, running, failed, cancelled and skipped jobs
+are not passes; optional skips are reported separately. Required Vagrant and
+other adapters are not waived because a different adapter passed.
+| Three unfamiliar-developer trials
+| *Pending follow-up under the owner's direct-publication decision.* Earlier
+assisted feedback and automated PTY/maintainer tests are not independent success.
+Use the xref:attachment$onboarding-trial-template.md[trial record], retaining
+interventions, failures, exact artifacts and cleanup outcomes.
+| Owner reviews
+| *Pending follow-up under the owner's direct-publication decision.* Licensing,
+redistribution and hosting reviews have not been declared complete. Approval to
+create unlisted Gists is not blanket redistribution clearance; technical checks
+do not supply legal conclusions.
+|===
+
+Keep these statuses visible after publication. The owner changed the publication
+sequence; missing trial results and owner reviews have not become passing checks.
+Use xref:compatibility.adoc#payload-migration-040[the migration guide] before
+switching existing installations and keep their original binary until cleanup.
+
+== Recheck from one checkout
+
+From a clean *DOT-Design checkout root*, with its pinned submodules initialized
+and the contributor prerequisites installed:
+
+[source,bash]
+----
+task ci:deterministic
+task ci:live
+task testing:demo
+----
+
+These are full qualification commands, not presentation commands. Live gates
+start workloads, take substantially longer than coding tests and must verify
+test-owned cleanup. Do not run other rehearsals against the same owned profile
+concurrently. `task demo` is the short interactive presentation; it does not
+replace this qualification. See
+xref:guided-demo.adoc#official-demo-route[the full demo procedure] for receipts,
+recovery and fallback selection.
+
+To refresh only the catalogue evidence, follow
+xref:verification-and-examples.adoc#catalogue-readiness[the readiness report procedure].
+Keep official specifications, source-derived interfaces, runtime-only brokers,
+planning entries and fixtures distinguishable. Imported Protobuf graphs,
+complete Loki/OTLP coverage, stateful recovery, distributed orchestration and
+independent production-producer acceptance remain separate follow-up work.
+
+See xref:production-readiness.adoc[From a working demo to a production integration]
+for per-gap review actions, selected-producer qualification, stateful/import
+acceptance criteria and the pending human/owner handoff. These are explicit
+follow-up boundaries, not additional capabilities claimed by this release.

@@ -1,0 +1,143 @@
+= 5. From a working lab to larger systems
+:page-pagination!:
+:page-book-pdf: dots-in-action
+:page-book-title: DOTs in Action
+:description: Extend the tutorial's learning path into secure APIs, multi-service tools, additional runtimes and supported interface standards.
+
+The preceding lessons take you from authoring a Prometheus definition to
+scraping Node Exporter, then to querying the catalogue's Prometheus DOT
+through Grafana. The exercises cover reuse, connected interfaces,
+configuration, a secret reference and live checks.
+Claim the live results only after running the query checks and observing
+`Cleanup verified:`. Reading the declarations or diagrams does not establish
+those results.
+
+If you have run the Docker compositions, confirm removal of their owned
+resources before leaving the lab; a successful destroy message alone is not
+independent absence proof. Repeat the original cleanup command only for an interrupted or
+unresolved run; missing lifecycle state is expected after successful cleanup.
+Keep the private learning files if useful. Do not
+publish the exercise copies as additional Prometheus or Grafana catalogue roots.
+
+== What you can now do
+
+After completing the live lessons, you have practiced this loop:
+
+. *Describe* a release with Skills, verified Contracts and named Connectors.
+. *Select* a deployment and declare its service configuration.
+. *Connect* provided and required Connectors through reviewed Edges.
+. *Review* exact inputs with validation, a lock and a deployment preview.
+. *Verify* an actual API result, then clean up the owned resources.
+
+Keep your final topology and any observed successful query results as a learning
+record. Only actual live checks establish those particular interactions. Production work
+also needs the security, persistence, operations and interface coverage in the
+xref:production-readiness.adoc[production integration checklist].
+
+== Grow deliberately
+
+[cols="2,3,3",options="header"]
+|===
+|Your next goal |What changes |What must be verified
+|Observe more targets
+|Select more instances and configure additional targets; keep reusable product
+definitions shared. Give each materialization its own reviewed configuration location.
+|Each intended target is actually scraped; labels distinguish producers;
+interruption and recovery affect only the selected instance.
+|Use another runtime
+|Choose a matching deployment from the same tool release. Review its service
+configuration, native workload selection and required permissions.
+|Readiness, real API behavior and cleanup on that adapter. The
+xref:portability-demo.adoc[Docker/Kubernetes example] is deployment portability,
+not proof of a cross-runtime Edge.
+|Cross a runtime boundary
+|Supply an explicitly provisioned external-gateway host/port using the existing
+execution profile. The operator retains gateway ownership.
+|Reachability from the actual consumer and attribution to the exact producer.
+There is no automatic infrastructure or protocol translation.
+|Package a multi-service tool
+|Declare each logical service's ports, config and Connector bindings. Bind services
+to exact native workloads at composition level when needed.
+|Separate configuration and secrets, same-Pod/container selection, peer isolation
+and ownership-safe cleanup. See xref:composition-documents.adoc[services and inputs].
+|Use messaging or another API style
+|Select verified AsyncAPI, GraphQL, Protobuf or SPARQL operations through
+xref:dot-cli:authoring.adoc[guided authoring]. Broker transport endpoints are separate inputs.
+|The supported operation/transport profile, authentication and actual exchange.
+Four-standard test fixtures are not production-producer certification.
+|===
+
+== Operator capstone: authentication and policy
+
+The next difficulty is controlling who can use an API. The existing
+Keycloak/APISIX/OPA/SPARQL composition provides a five-DOT exercise:
+
+* Keycloak provides identity and token operations.
+* APISIX routes a protected capability.
+* OPA decides whether a request is allowed.
+* Oxigraph provides the SPARQL query service.
+* A clearly labelled demo client exercises the authenticated path.
+
+This is a *separate advanced graph*, not a claim that the preceding Grafana lab
+has already been secured or connected to it. Keep your tested monitoring system
+as the small reference while learning native Secret references, policy, multiple
+Edges and service startup. Only combine graphs after defining and testing the
+actual additional interfaces and ownership boundaries.
+
+This capstone requires a qualified operator environment, Kubernetes, native
+Secrets and the matching source toolchain/artifact set. It is not a hidden
+prerequisite for the Docker tutorial. From the *DOT-Design checkout root*, after
+following xref:contributor-guide.adoc[the contributor setup] and the
+xref:mare-poc-compositions.adoc[secure-API prerequisites], the existing presenter
+route is:
+
+[source,bash]
+----
+task testing:pocs:present:secure-api
+----
+
+Expected: anonymous rejection, authenticated success, the expected RDF result
+and policy checks, followed by an inspection pause and owned cleanup. The full
+xref:guided-demo.adoc[qualification route] also exercises failure and interruption
+cleanup. Local HTTP defaults, synthetic clients and explicit-interface boundaries
+remain documented; this is not complete MARE producer acceptance.
+
+[#native-cleanup-audit]
+== Contributor note: native cleanup audit
+
+The matching source CLI includes a native Docker cleanup audit in
+`dotx compose destroy`. Its `Cleanup verified:` message follows successful
+absence checks for recorded containers, managed networks and disposable
+volumes. Verification failure retains recovery state for an explicit retry.
+
+The xref:release-readiness.adoc[historical 0.4.1 release qualification]
+exercised eight Docker recovery cases, including interrupted cleanup and a
+foreign network endpoint that blocks deletion. The tests verified retained
+ownership records and successful retries on that release. Use the current
+lesson checkpoints for the source CLI and composition format in this book.
+
+== Turn a learning result into a contribution
+
+. For an existing product release, propose changes to its one canonical
+  definition. For another supported release, use its exact release folder and
+  release-matched artifacts and Contracts; see xref:catalogue-versioning.adoc[catalogue layout].
+. Keep use-case files in a Composition. Document its purpose, prerequisites,
+  selected deployments, topology, expected API results, cleanup and limitations.
+. Validate against DOT-Domain's generated schemas, inspect and review changed
+  locks, then rehearse the affected real interactions and failure cleanup.
+. Keep credentials and runtime state out of Git. Treat official and
+  source-derived specifications honestly; a hash does not establish origin.
+
+For exact CLI options use `dotx <command> --help`. For deeper explanations use
+xref:dot-cli:authoring.adoc[DOT authoring],
+xref:dot-cli:composition-authoring.adoc[composition authoring],
+xref:dot-domain:index.adoc[the complete model reference] and
+xref:production-readiness.adoc[production integration limits].
+
+Contributors can rehearse the same included command blocks from DOT-Design with
+`task testing:tutorial` (declarations/previews) and `task testing:tutorial:live`
+(actual Docker services and cleanup). The test driver applies the documented
+editor changes, rather than maintaining a second tutorial definition. These are
+maintainer rehearsals, not independent newcomer-trial results.
+
+*xref:tutorial-dashboard.adoc[Previous lesson]* · *xref:dots-in-action.adoc[All lessons]*

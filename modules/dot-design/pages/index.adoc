@@ -1,0 +1,101 @@
+= DOT-Design overview
+:page-pagination!:
+:page-nav_order: 1
+:page-toclevels: 2
+:description: Choose a learning path, run your first DOT, or find the right project reference.
+
+*Describe a tool once. Reuse it in different deployments and compositions.*
+
+DOT-Design helps you reuse software components in the MARE 6G security ecosystem.
+A Dynamic Open Trust component (*DOT*) describes a tool's capabilities,
+interfaces and deployment alternatives. The `dotx` CLI validates that definition
+and runs the deployment you choose.
+
+[#_get_started]
+== Get started
+
+Follow one short path, then explore the areas you need:
+
+. xref:quick-start.adoc[Quick Start]: install `dotx` and run Hello World.
+  Success confirms that the CLI can retrieve a DOT and execute it with Docker.
+. xref:first-composition.adoc[Run your first composition]: connect Node Exporter
+  and Prometheus, verify a scrape, and clean up.
+. xref:dot-cli:composition-authoring.adoc[Create a composition]: make a separate
+  draft from a reviewed example and adapt it to your use case.
+
+Need a prerequisite? The xref:setup.adoc#requirements[Requirements] table links
+to the official tool installation instructions.
+
+== DOT-Design at a glance
+
+The diagram introduces the core DOT models and shows how reusable definitions,
+runtime choices, and compositions relate.
+
+ifndef::loader-assembler[]
+image::diagrams/overview-concepts.svg["Core DOT models and their relationships: Dot, Contract, Connector, Runtime, Deployment, Composition, Vertex, Edge, Channel",align=center,scaledwidth=100%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/overview-concepts.png["Core DOT models and their relationships: Dot, Contract, Connector, Runtime, Deployment, Composition, Vertex, Edge, Channel",align=center,scaledwidth=100%]
+endif::[]
+
+* *DOTs* describe reusable tools and their capabilities and interfaces.
+* *Runtimes and deployments* describe where a tool runs and how it starts.
+* *A composition* selects at least two Vertices and connects them with at least one Edge carrying a Channel. Each Channel selects a Connector ID at each end. Use `dotx run` for one DOT and add `--detach` for a managed workload on current source.
+* *`dotx`* validates and operates the selected composition.
+
+[#_choose_your_first_step]
+
+A *Connector* is a provided or required interface defined once by a DOT.
+A *Vertex* selects a DOT and a deployment, making all of that DOT's Connectors available.
+An *Edge* joins two Vertices; its *Channels* select one Connector ID on each side.
+Service bindings map those interfaces to named ports. Container IDs, addresses,
+and live status belong to the running deployment, not the portable graph.
+
+
+[#_follow_one_api_call]
+== Learn and explore
+
+[[_the_model_in_one_minute]][[_supported_contract_standards]][[_from_one_dot_to_a_working_composition]]Use xref:dots-for-dummies.adoc[DOTs for Dummies] for a conceptual introduction,
+with no installation required. xref:dots-in-action.adoc[DOTs in Action] is the
+longer learning path: deploy Prometheus, author a DOT, connect it to Node
+Exporter, and add Grafana. Each lesson ends with verification and cleanup.
+
+For a focused single-service exercise, use
+xref:getting-started.adoc[Deploy Prometheus with Docker Compose]. For a prepared
+presentation or an advanced runtime example, choose a
+xref:guided-demo.adoc[guided demo].
+
+[#_documentation_map]
+== Reference
+
+[cols="1,3",options="header"]
+|===
+| Guide | Use it for
+| xref:dot-cli:index.adoc[DOT-CLI]
+| Commands, manual installation and diagnostics.
+| xref:dot-repository:index.adoc[DOT-Repository]
+| Finding definitions and reusable compositions.
+| xref:dot-domain:model-reference.adoc[DOT-Domain]
+| Exact model fields, relationships and constraints.
+| xref:anchors-and-composition.adoc[Composition reference]
+| Connections, configuration, lifecycle and recovery.
+|===
+
+[#_maturity_and_scope]
+== Versions and contribution
+
+[[_repository_components]][[_first_steps]]*Next* documents current development. Use the version selector for a released
+binary and follow the version pair specified by your walkthrough; see
+xref:adopting-dot.adoc[compatibility guidance]. Deployment and interoperability
+limits are recorded in xref:production-readiness.adoc[production readiness].
+
+For source changes, start with the xref:contributor-guide.adoc[contributor guide].
+The xref:architecture.adoc#_repository_architecture[architecture map] explains
+module ownership; xref:integration-handoff.adoc[integration handoff] covers
+independent consumers.
+
+== Project links
+
+* https://mare6g.eu/[MARE project]
+* https://mare6g.eu/pocs/[MARE proof-of-concept catalogue]
+* https://github.com/MARE-EU-Project/DOT-Design[DOT-Design source repository]

@@ -1,0 +1,164 @@
+= DOTs in Action
+:page-pagination!:
+:page-aliases: zero-to-hero.adoc
+:page-book-pdf: dots-in-action
+:page-book-title: DOTs in Action
+ifdef::assembler-profile-tutorial-books[]
+:assembly-docname: dots-in-action
+:assembly-doctitle: DOTs in Action
+endif::[]
+:description: Run Prometheus, author a DOT, connect Node Exporter and Grafana, verify the monitoring chain and clean up.
+
+ifndef::loader-assembler[]
+link:../_exports/dots-in-action.pdf[Download DOTs in Action as PDF]
+endif::[]
+
+Build a monitoring system with Prometheus, Node Exporter and Grafana.
+The lessons cover installation, authoring, composition, live API checks and
+cleanup.
+
+== Choose this learning path
+
+Follow these lessons when you want to create and extend definitions, as well
+as deploy them. For a shorter deployment-only route, use
+xref:first-composition.adoc[Run your first composition].
+Read xref:dots-for-dummies.adoc[DOTs for Dummies] whenever you need a model
+explanation; it is not a prerequisite for running Hello World.
+
+== The system you will build
+
+.The monitoring system you will build: HTTP request direction
+ifndef::loader-assembler[]
+image::diagrams/tutorial-monitoring.svg["Grafana queries Prometheus; Prometheus scrapes Node Exporter",align=center,scaledwidth=100%,role=interactive-diagram]
+xref:attachment$diagrams/tutorial-monitoring.mmd[Mermaid source]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/tutorial-monitoring.png["Grafana queries Prometheus; Prometheus scrapes Node Exporter",align=center,scaledwidth=100%]
+endif::[]
+
+Grafana sends queries to Prometheus; Prometheus pulls metrics from Node Exporter.
+The CLI's topology uses a different, logical direction: an Edge points from the
+Connector that *provides* an interface to the Connector that *requires* it. Both views
+describe the same system. An Edge does not determine which tool sends a request.
+
+The reusable DOT says what a tool can do and how it runs. Your composition says
+which instances work together for this particular monitoring use case. Scrape
+targets, datasource configuration and credentials belong to that use case.
+
+== Your route
+
+[cols="1,2,3",options="header"]
+|===
+|Lesson |What you build |How you know it works
+|xref:dots-for-dummies.adoc[Start here: DOTs for Dummies]
+|A mental model of the ecosystem and its main DOT-Domain building blocks
+|You can trace Contract -> Connector -> service port and explain what a composition adds.
+|xref:tutorial-first-dot.adoc[1. Run your first DOT]
+|An existing Prometheus deployment
+|Its real API reports version 3.15.1; cleanup removes its owned resources.
+|xref:tutorial-authoring.adoc[2. Create an interface-aware DOT]
+|Your own Prometheus definition, with a pinned official Contract, named Connectors,
+configuration and two Docker deployment choices
+|Reusable validation passes; you can identify its three Connectors and two Docker deployment choices.
+|xref:tutorial-composition.adoc[3. Connecting the DOTs]
+|Your Prometheus DOT plus the catalogue's Node Exporter
+|A labelled PromQL query returns `1`; native cleanup verifies the owned resources are absent.
+|xref:tutorial-dashboard.adoc[4. Grow the system]
+|The same monitoring graph extended with Grafana
+|Grafana returns the same sample through its datasource; all three owned instances are cleaned up.
+|xref:tutorial-next-steps.adoc[5. Take the pattern further]
+|A route into authenticated APIs, policy, other runtimes and Contract standards
+|You can identify which additional prerequisites and live checks each extension needs.
+|===
+
+*Choose your pace.* Finish Lesson 1 for a first API response and Lesson 2 for
+a validated authored DOT. Complete Lessons 3–4 for the connected monitoring
+system. Lesson 5 is an optional operator path with additional setup.
+Every live lesson ends with cleanup; stop there whenever you need a break.
+Downloads and startup depend on your machine and cache; take the time needed
+to review each result.
+
+To watch before authoring, ask a presenter with a prepared source checkout to show
+ifndef::loader-assembler[]
+xref:guided-demo.adoc[the guided demo].
+endif::[]
+ifdef::loader-assembler[]
+https://mare-eu-project.github.io/DOT-Docs/{page-component-name}/{page-component-version}/dot-design/guided-demo.html[the guided demo on the documentation site].
+endif::[]
+Running that demo yourself requires its separate contributor/operator
+preparation. These lessons use the released CLI and their own setup. You
+create and inspect the files as you work.
+
+== Requirements and versions
+
+Use *Ubuntu 26.04 LTS (amd64)*, Bash, Git, `curl`, `jq`, SHA-256 utilities and
+Docker with Compose. You need read access to the MARE repositories. Use the released CLI from Quick Start.
+
+Lesson 1 reuses the released Quick Start CLI and checks out the matching
+catalogue for local authoring. Keep that binary and checkout unchanged through cleanup. The automated Quick Start
+rehearsal covers Hello World and the two-tool monitoring composition.
+Lessons 1–4 have their own verification and cleanup checkpoints. Identity-based lookups select each exact product release without
+guessing its catalogue path.
+
+[#composition-completion-gate]
+[IMPORTANT]
+====
+Follow Lesson 1's setup for all four lessons. Use the same CLI and catalogue
+revision throughout.
+Require `Cleanup verified:` after composition destroy before calling cleanup
+complete. A missing lifecycle record alone is not resource-absence proof. Keep
+the original binary, files and cache until cleanup succeeds.
+====
+
+[WARNING,options="unbreakable"]
+====
+Use an isolated development machine. The lab exposes disposable HTTP services;
+Docker publication can listen beyond localhost. Restrict access with your host
+firewall and use a lab-only Grafana password. This is not a hardened monitoring
+deployment. Node Exporter observes its container, not your physical host.
+====
+
+Validation establishes declared constraints and resolved interfaces. Only the
+API checks establish the particular live behavior exercised here. Neither
+result certifies every catalogue definition or every API of the selected tools.
+
+== Follow a repeatable rhythm
+
+. *Read the goal*, then run one complete Bash block at a time. Copy commands
+  without adding a shell-prompt character. Keep one terminal and the matching
+  CLI/catalogue throughout; variables carry your workspace into later lessons.
+  A trailing `\` continues the same command on the next line. Copy the whole
+  block, including those characters.
+. *Inspect your work.* Open the named file when a lesson asks for an edit.
+  Keep YAML indentation exactly as shown. The longer shell blocks perform
+  checked setup and verification; you do not need to memorize them.
+. *Check the result.* Validation checks declarations; a dry-run previews
+  deployment. Continue to live execution only after those steps succeed.
+. *Clean up before moving on.* Use the lesson's original draft, lock, binary
+  and cache. If a step fails, stop and use the
+  xref:tutorial-first-dot.adoc#resume-tutorial[resume and recovery guide].
+
+== Know where your work lives
+
+Lesson 1 prints a private workspace path, referred to as `$LAB` throughout.
+The catalogue is a separate, pinned checkout; exercises do not edit it.
+
+[cols="2,4",options="header"]
+|===
+|Inside your workspace |Purpose
+|`session.bash`
+|Your paths, ports and original CLI identity for resuming. It stores no password.
+|`base/dot.json`, then `prometheus/dot.json`
+|The generated scaffold and your enriched reusable tool definition from Lesson 2.
+|`composition.yaml`, `prometheus.yml`
+|Your two-tool graph and its scrape configuration from Lesson 3.
+|`dashboard.yaml`, `grafana/`, `grafana-*.yml`
+|Your extended graph, private Grafana definition and provisioning inputs from Lesson 4.
+|Adjacent `*.lock.json` files
+|Reviewed exact inputs created explicitly for each graph. Keep them for recovery.
+|===
+
+The hands-on lessons end with a checkpoint and a short explanation exercise.
+Use those to test your understanding before moving to the next layer.
+
+*Begin with xref:tutorial-first-dot.adoc[Lesson 1: run your first DOT].*

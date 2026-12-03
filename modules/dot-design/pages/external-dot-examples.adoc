@@ -1,0 +1,282 @@
+= External DOT examples and stress profile
+:page-nav_order: 6
+:page-toclevels: 3
+:description: Reproducible Linux examples and repeated lifecycle acceptance for open-source external DOTs.
+
+The external-product examples demonstrate how an existing open-source workload
+can be described as a DOT without modifying that workload. The upstream project
+remains authoritative for the software, configuration, and interface Contract.
+The DOT descriptor selects a pinned artifact and declares the portable service
+surface that `dotx` can validate and deploy.
+
+Upstream documentation is useful source evidence, but it is not acceptance
+evidence. DOT-Design therefore tests each example at separate levels:
+
+. direct `dotx validate`, using the reusable publication profile where applicable;
+. Contract-selector and DOT-to-DOT Connector composition for reusable definitions;
+. offline inspection and deployment rendering;
+. networked rendering of the exact pinned Helm charts;
+. one real Linux lifecycle on Kubernetes/Helm or Docker; and
+. bounded repeated lifecycle stress with cleanup verification.
+
+== Live composition acceptance
+
+The scheduled External DOT examples workflow checks three catalogue compositions.
+Each run creates an isolated deployment and verifies that unique test data
+reaches the consumer before checking cleanup.
+
+[cols="2,3",options="header"]
+|===
+| Composition | What the test verifies
+| Filebeat → Elasticsearch → Kibana | A fresh log line is searchable through Kibana.
+| Kafka → OpenTelemetry Collector → Loki | An OTLP log published to Kafka is queryable in Loki.
+| InfluxDB → Grafana | Grafana queries a point written to InfluxDB and returns the expected value.
+|===
+
+From the DOT-Design checkout, use the matching source build of `dotx` on a
+supported Docker host to run a profile.
+
+[source,bash]
+----
+task testing:catalogue:live PROFILE=filebeat-elasticsearch-kibana
+task testing:catalogue:live PROFILE=kafka-otel-loki
+task testing:catalogue:live PROFILE=influxdb-grafana
+----
+
+The local evidence under `DOT-Testing/e2e/target/catalogue-live/` records the
+checkout revisions, data exchange, cleanup, and elapsed time.
+
+A separate scheduled onboarding check runs the Bash blocks from
+xref:quick-start.adoc[Quick Start] and xref:first-composition.adoc[Run your first composition]
+with fresh user and Go caches. It uses a read-only GitHub token in place of
+browser sign-in and checks Docker-image authoring in a terminal.
+Run it locally with `task testing:onboarding:cold` after exporting a
+`GH_TOKEN` with read access to DOT-CLI and DOT-Repository.
+Docker images may already be cached on the host.
+
+== Canonical external catalogue
+
+Browse the xref:dot-repository:index.adoc[DOT catalogue] for the full product
+list and exact releases. Reusable compositions select those definitions and
+supply use-case inputs such as scrape targets, routes and data sources.
+
+== Release stress matrix
+
+This table describes the *current source checkout's* stress profile. The
+released quickstart retains its own manifest-pinned catalogue; use that exact
+artifact set rather than treating this table as an instruction to upgrade it.
+
+[cols="2,2,3,3,4",options="header"]
+|===
+| DOT | Catalogue status | Mechanisms in the same DOT | Contract/Connector surface | Live assertions
+
+| `Keycloak@26.8.1`
+| Stable reusable external DOT
+| Codecentric `HELM_CHART` `7.4.0`; official Keycloak `DOCKER_COMPOSE`, `DOCKER_IMAGE` and native Kubernetes deployments, all targeting 26.8.1 in one release definition
+| Exact Keycloak 26.8.1 Admin REST OpenAPI plus an attributed OIDC endpoint projection; Admin realm, JWKS, and client-credentials provider Connectors
+| Exact StatefulSet binding and Compose `start-dev`; readiness; obtain an admin token and assert `GET /admin/realms/master` returns the master realm through both mechanisms
+
+| `Loki@3.7.9`
+| Contract-backed HTTP subset; strict interface gaps remain
+| Grafana Community `HELM_CHART` `20.2.2`; official Loki `DOCKER_COMPOSE` image pinned by digest
+| Attributed source-derived OpenAPI subset for readiness, build information, JSON log ingestion and querying; not a vendor-published complete HTTP/gRPC/OTLP specification
+| Exact single-binary StatefulSet binding and readiness; ingest and query a uniquely labelled real log through both mechanisms
+
+| `Prometheus@3.15.1`
+| Stable reusable external DOT
+| Prometheus Community `HELM_CHART` `29.38.2`; official Prometheus `DOCKER_COMPOSE` image pinned by digest; `DOCKER_IMAGE` for composition-owned scrape configuration
+| Exact Prometheus 3.15.1 OpenAPI 3.1 artifact for build information and PromQL; a required Node Exporter metrics interface materialized through `prometheus.yml`
+| Exact server Deployment binding; readiness; assert `/api/v1/status/buildinfo` reports version `3.15.1` through both mechanisms
+
+| `Wireshark@4.6.1`
+| Runtime sample, not reusable
+| LinuxServer versioned `DOCKER_IMAGE`; equivalent `DOCKER_COMPOSE` image pinned by digest
+| No fabricated Contract: the image exposes a human web desktop, not a supported machine API
+| Container state/environment/volume/ports plus HTTPS for both mechanisms
+|===
+
+Each product is kept under `DOTs/external/` because it is owned outside MARE,
+with every supported mechanism for its selected actual tool release in the same
+release `dot.json`. Additional supported releases occupy separate exact release
+folders. See xref:catalogue-versioning.adoc[Catalogue release selection]. Ownership does
+not imply interoperability maturity. Keycloak and Prometheus declare official
+specification payloads and pass the reusable profile for the documented
+interfaces. Loki has real HTTP-subset acceptance but retains native gRPC/OTLP
+coverage gaps; it is not full interface certification. Wireshark supplies runtime
+and web-desktop reachability evidence, not a machine API integration.
+Chart versions, Compose image indexes, and the direct
+Wireshark image tag are deliberately pinned. `latest` is convenient
+for exploration but unsuitable for release evidence because a repeated run
+could execute different bytes. The Wireshark OCI index currently contains
+Linux amd64 and arm64 manifests. Stable `0.2.0` retained a historical
+cross-built arm64 preview, but subsequent DOT-Design release packaging and
+automated acceptance intentionally target Linux amd64 only.
+
+Authoritative upstream references:
+
+* https://github.com/keycloak/keycloak/releases/tag/26.8.1[Keycloak 26.8.1 release assets], https://www.keycloak.org/docs-api/latest/rest-api/index.html[Keycloak Admin REST API], https://github.com/codecentric/helm-charts/tree/keycloakx-7.4.0/charts/keycloakx[Codecentric Keycloak chart], and https://www.keycloak.org/server/containers[Keycloak containers]
+* https://grafana.com/docs/loki/latest/setup/install/helm/[Grafana Loki Helm documentation]
+* https://github.com/prometheus/prometheus/blob/v3.15.1/web/api/v1/testdata/openapi_3.1_golden.yaml[Prometheus 3.15.1 official OpenAPI 3.1 artifact], https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus[Prometheus Community chart], and https://prometheus.io/docs/prometheus/latest/installation/[Prometheus installation]
+* https://docs.linuxserver.io/images/docker-wireshark/[LinuxServer Wireshark image]
+
+== Run the examples
+
+Run commands from the `DOT-Design` root with a `dotx` built from the checked-out
+`DOT-CLI` revision.
+
+[source,bash]
+----
+# On first use, verify and cache the selected catalogue payloads online
+task testing:contracts:warm
+
+# Cache-only validation and rendering without starting workloads
+task testing:dots:external:offline
+
+# Downloads and renders the pinned charts, but does not deploy them
+task testing:dots:external:dry-run
+
+# Deploys each example once and cleans it up
+task testing:dots:external:live
+
+# Repeats the complete lifecycle three times by default
+task testing:dots:external:stress
+----
+
+The live profiles require Linux, Docker, Kubernetes, Helm, `kubectl`, `curl`,
+`jq`, and network access to the pinned public artifacts. Prepare a Ready selected
+cluster; `dotx tool check kubernetes --start` explicitly permits starting
+Minikube when needed. Plain `dotx tool check kubernetes` checks readiness without
+starting a cluster. Set
+`DOTX_E2E_SKIP_HELM=1` or `DOTX_E2E_SKIP_DOCKER=1` only for focused local
+diagnosis; a release acceptance run must not skip either runtime.
+
+== What the stress profile adds
+
+`DOTX_E2E_STRESS_REPEATS` accepts a bounded value from 1 through 5. Every cycle
+uses a new namespace, Docker runtime name, Compose project names, marker, and
+host-port range. It executes validation again before runtime mutation, selects
+each mechanism explicitly, verifies workload readiness and HTTP/HTTPS
+reachability, and destroys all resources. The runner then fails if the cycle
+namespace, Wireshark container, or any of the four Compose projects still exists.
+If a Kubernetes deployment or readiness check fails, the runner records pod,
+workload, event, and bounded container-log diagnostics before cleanup and skips
+only the assertions that are causally blocked by that failed workload. The root
+failure still fails the cycle; dependent timeout noise is not counted as
+independent evidence.
+
+The resulting matrix contains eight cells:
+
+* Keycloak: `HELM_CHART` and `DOCKER_COMPOSE`;
+* Loki: `HELM_CHART` and `DOCKER_COMPOSE`;
+* Prometheus: `HELM_CHART` and `DOCKER_COMPOSE`; and
+* Wireshark: `DOCKER_IMAGE` and `DOCKER_COMPOSE`.
+
+This is a runtime-mechanism matrix, not a reusable-interface count. Only the
+Keycloak and Prometheus cells carry official machine-readable Contracts; Loki's
+HTTP cells use an explicitly source-derived subset. A separate locked three-DOT composition edges those
+two providers to a headless consumer, resolves the exact official selectors,
+binds the Keycloak `\{realm}` parameter, and asserts the resulting operation
+paths and environment materializers:
+
+[source,bash]
+----
+task testing:compose:keycloak-prometheus-openapi-validation
+----
+
+[source,bash]
+----
+DOTX_E2E_STRESS_REPEATS=5 task testing:dots:external:stress
+----
+
+Evidence is written to `DOT-Testing/e2e/target/external-dots/`:
+
+* one log per cycle;
+* `summary.json`, including the DOT-CLI and DOT-Repository revisions; and
+* `SHA256SUMS` covering the summary and logs.
+
+The dedicated `External DOT examples` GitHub Actions workflow runs the
+non-mutating profile for relevant changes. Its weekly and manually dispatched
+Linux job runs the stress profile and uploads the evidence bundle. Push,
+schedule, and manual runs use distinct concurrency lanes, so requesting a live
+stress run cannot cancel the required push conformance result for the same
+revision.
+
+== Stress-test a locked Composition
+
+The external DOT stress task repeats individual deployments. To repeat the
+locked Node Exporter and Prometheus Composition, use Linux amd64 with local
+Docker Engine 28 or later and the CLI built from the pinned checkout. Run from
+the DOT-Design checkout root with `curl`, `jq`, `python3`, `ss`, and `flock` available.
+
+[source,bash]
+----
+task testing:contracts:warm
+task testing:compositions:external:stress
+----
+
+The task runs three sequential cycles by default. Set
+`DOTX_COMPOSITION_STRESS_REPEATS` to an integer from 1 to 5 to change the count.
+Each cycle verifies the scrape, a port-conflict rollback, and cleanup. The
+harness prints the evidence receipt path for each run, including the CLI hash
+and catalogue revision.
+
+To repeat the Kubernetes Keycloak, APISIX, and OAuth client Composition, use a
+ready `minikube` context:
+
+[source,bash]
+----
+DOTX_COMPOSITION_STRESS_PROFILE=oauth task testing:compositions:external:stress
+----
+
+The OAuth profile checks that APISIX rejects missing or invalid tokens and
+that a real Keycloak token authorizes the protected operation. Each cycle
+uses its own namespace and verifies cleanup. The scheduled and manually
+dispatched external stress workflow runs both profiles with its configured
+repeat count.
+
+== Recorded `0.2.0-rc.3` evidence
+
+link:https://github.com/MARE-EU-Project/DOT-Design/actions/runs/38708940363[
+External DOT examples run 38708940363] completed two independent Linux
+lifecycle cycles against DOT-CLI
+`f8cf796afd985cc0514d42fb149ef67b6a1b7b53` and DOT-Repository
+`76585f6ec68a892f6cc6d48c9b2acdce6b08d48d`. Each cycle passed all 47 checks
+and cleaned up its resources. The complete eight-cell mechanism matrix was:
+
+* Keycloak: Helm chart and Docker Compose;
+* Loki: Helm chart and Docker Compose;
+* Prometheus: Helm chart and Docker Compose; and
+* Wireshark: Docker image and Docker Compose.
+
+For both Keycloak mechanisms, the test invoked the exact Admin REST operation
+selected from the pinned official Contract. For both Prometheus mechanisms, it
+invoked the exact build-information operation selected from the pinned
+official Contract. The uploaded evidence contains `cycle-1.log`,
+`cycle-2.log`, `summary.json`, and `SHA256SUMS`; local checksum verification of
+the downloaded artifact passed for both cycle logs and `summary.json`. This
+evidence supersedes the earlier `rc.2` run because it exercises Keycloak-DOT
+`0.1.1` with the corrected Helm resource profile and pins the exact candidate
+CLI and repository revisions.
+
+== Interpreting a pass
+
+A pass means the pinned public artifacts satisfied the assertions executed in
+the disposable test environment. For Keycloak and Prometheus this includes a
+successful request to the exact operation selected by the DOT Connector, in
+addition to readiness. It does not establish production sizing,
+availability, security hardening, backup/restore, or every upstream feature.
+In particular, the Wireshark example checks its web application surface; it
+does not grant packet-capture capabilities, host networking, or a CDI device.
+Those requirements must be declared and explicitly authorized in a separate
+acceptance profile.
+
+When adding another external DOT, place it under `DOTs/external/` because of its
+ownership and provide an immutable runtime artifact. Use a vendor/project-
+official Contract whenever available. Otherwise either pin a runtime-extracted
+Contract, maintain a clearly identified derived Contract with live conformance,
+or expose an adapter-owned Contract. Every Contract asset declares its authority,
+source revision, license, and SHA-256. A runtime-only external DOT remains valid
+without Contract declarations but makes no interoperability claim. Owned
+declarations belong in `dot.json` as raw HTTPS URLs plus SHA-256; no local
+Contract directory is required.
+Add production claims only after a test explicitly proves them.

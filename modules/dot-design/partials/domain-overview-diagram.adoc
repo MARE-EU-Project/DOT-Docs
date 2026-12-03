@@ -1,0 +1,18 @@
+.Simplified domain model: reusable DOT definitions and a separate Composition
+ifndef::loader-assembler[]
+image::dot-design:diagrams/dot-domain-overview.svg["Composition instances and Edges referencing reusable Dot definitions, Contracts, Connectors and deployments",align=center,scaledwidth=100%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::dot-design:diagrams/dot-domain-overview.png["Composition instances and Edges referencing reusable Dot definitions, Contracts, Connectors and deployments",align=center,scaledwidth=100%]
+endif::[]
+
+Diamonds indicate embedded values; arrows indicate declarations or references.
+The dashed arrow applies to Contract-backed Connectors. Field lists, collection sizes,
+configuration, ports, binding helpers and audit metadata are omitted for
+readability; see the full xref:dot-domain:index.adoc#_class_diagram[generated class diagram]
+for implementation detail. `Composition` is a separate DOT-Domain aggregate:
+its Vertices reference DOTs, its Edges connect Vertices, and its Channels select Connector IDs on those Vertices.
+
+ifndef::loader-assembler[]
+xref:dot-design:attachment$diagrams/dot-domain-overview.mmd[View the editable Mermaid source].
+endif::[]

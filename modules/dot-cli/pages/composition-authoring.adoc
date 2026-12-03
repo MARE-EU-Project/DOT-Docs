@@ -1,0 +1,294 @@
+= Connecting the DOTs: Create a Composition
+:description: Reuse a reviewed example or select exact DOTs to create a validated draft without deploying workloads.
+
+A DOT describes one component. A Composition chooses concrete deployments of
+several DOTs and connects their Connectors through Edges. Start from a catalogue
+example whose README describes your intended use case and its acceptance limits.
+Use the Quick Start release and check out its matching
+catalogue using xref:installation.adoc#matching-catalogue-commit[Find the matching DOT-Repository commit].
+Framework contributors can instead follow the pinned
+xref:dot-design:contributor-guide.adoc[contributor setup]. Run these examples
+from the matching `DOT-Repository` directory.
+
+Use the manifest-pinned catalogue with CLI `v{dot-cli-release-version}`. If you
+build from Next source, use the CLI and catalogue from the same checkout.
+See xref:dot-design:compatibility.adoc[source and release compatibility].
+
+== Choose, preview and create
+
+To select a template interactively, run this from your pinned *DOT-Repository checkout*:
+
+[source,bash]
+----
+dotx compose new
+----
+
+In the native forms, arrows browse, typing filters, Enter selects,
+and Ctrl-C cancels. Choose a template, accept or edit its suggested name/output,
+review the preview, then explicitly choose *Write draft*. Ctrl-U clears a text
+field before replacement. Cancellation or end-of-input leaves the draft unpublished. Noninteractive creation requires all choices and
+`--yes`; no CI job needs to wait for input.
+
+For a repeatable exercise, validate the Node Exporter/Prometheus template
+online first. This also caches the verified inputs needed by the offline steps.
+
+[source,bash]
+----
+TEMPLATE=Compositions/node-exporter-prometheus-monitoring/composition.yaml
+dotx compose validate "$TEMPLATE" --locked &&
+dotx compose new \
+  --from "$TEMPLATE" \
+  --name my-monitoring --output my-monitoring.yaml --offline --yes &&
+dotx compose lock my-monitoring.yaml --offline &&
+dotx compose inspect my-monitoring.yaml --offline --locked &&
+dotx compose topology my-monitoring.yaml --offline --locked
+----
+
+Expected: a preview of two DOTs and one edge, a fresh ownership UUID, and a new
+YAML file with the same exact tool releases, deployment choices, Contract and
+Connector IDs. The reviewed template and its lock are unchanged. The new lock is
+created only by your explicit `lock` command; review it before committing.
+The Composition graph version is retained; it is not another tool release.
+
+No workloads are started. Offline creation needs a warm verified Contract cache;
+without `--offline`, bounded downloads and cache writes may occur even if no
+draft is published. Printed follow-up commands retain `--offline` when selected.
+
+.How draft validation works
+[%collapsible]
+====
+The command verifies its input byte snapshot against the template's adjacent
+lock, applies changes to the Java-generated Composition model, preserves ordinary
+YAML shape/comments, then checks the rendered values exactly and validates the
+candidate with the same generated schema and resolver. YAML merge keys are expanded
+by the YAML parser where necessary: inherited IDs, names and file sources must
+receive the intended new values too. Authoring uses a fresh model of the verified
+input bytes, separate from inferred execution services and probes. It does not
+infer compatibility, invent edges, copy product definitions, download templates
+from Git, change secret values or start a runtime.
+====
+
+== Review shared inputs before customization
+
+Filesystem sources are rebased to the template's existing inputs, *not copied*.
+This avoids silent configuration duplication, but editing a referenced file
+would affect both compositions. Copy an input to your intended directory and
+change the new composition's `source` before customizing it. Repository DOT sources, owner-qualified Contract IDs, absolute host bind grants
+and Secret references retain their identities.
+Host bind paths are not rebased as if they were relative configuration documents.
+
+A fresh UUID prevents lifecycle-state adoption; it does *not* isolate fixed
+ports, application/workload names, named storage or externally owned gateways.
+Review these, Kubernetes namespaces and credentials before any real deployment.
+Existing collision, ownership, configuration and probe safety checks still apply.
+A checked resolved composition or generated topology is not live producer acceptance, security
+hardening or independent adopter acceptance. The template README's limitations
+continue to apply; creation does not qualify an untested producer.
+
+== Recover and clean up
+
+Creator failures now include a stable diagnostic code and a specific recovery
+hint, without printing raw parser, filesystem or download errors:
+
+* `CONTRACT_CACHE_MISS` / cold offline cache: validate the selected template
+  online as shown above. If you are building from selected DOTs, validate
+  their definitions online. Investigate digest mismatches before retrying.
+* `COMPOSITION_NEW_TEMPLATE_SCHEMA`: validate the template against the generated schema.
+* `COMPOSITION_NEW_TEMPLATE_LOCK` / missing or stale lock: inspect the original
+  inputs and lock diff. Review an intentional template update separately;
+  creation never repairs the lock.
+* `COMPOSITION_NEW_OUTPUT_PARENT` / missing or symlinked parent: create/select
+  an existing real directory without directory symlinks.
+* `COMPOSITION_NEW_OUTPUT_LOCK` or `COMPOSITION_NEW_PUBLISH` / existing output or
+  adjacent lock: choose an unused destination; there is no `--force` mode.
+* `COMPOSITION_NEW_RESOLUTION`: validate exact releases, Contract origins and
+  deployment choices using the same repository/offline options.
+
+For diagnostic detail, run `dotx compose validate <template> --locked --json`.
+Creator messages withhold raw parser values, URLs, credentials and filesystem
+or download errors. Failure never automatically repairs inputs/locks, starts a
+runtime or publishes a partial draft. Diagnostics are executor output, not a new model.
+
+Complete private bytes are published without overwriting a concurrently created
+file. Non-overwriting publication needs hard-link support; unsupported filesystems
+fail closed. No lifecycle state, workloads, networks or volumes are created.
+Remove only the exercise's `my-monitoring.yaml` and `my-monitoring.lock.json`
+when finished. For a reusable catalogue contribution, choose its final directory
+before creating it, add a README, review its lock and use
+`dotx compose topology <composition.yaml> --write` to generate its topology docs.
+
+== Current-source alternative: build from selected DOTs
+
+The selection table shows the exact DOT release, catalogue origin and declared
+interfaces. The following deployment table groups that DOT's choices by engine,
+type and profile. Origin comes from the same ownership/evidence paths
+used by catalogue validation. `testing` can include fixtures or planning
+definitions; `Contracts` and `Connectors` describe declarations,
+not live compatibility or production readiness. No entries are silently hidden.
+
+After publication, the summary names the saved file, declaration-validation
+boundary and unchanged runtime state. It prints copyable commands to inspect
+the draft, explicitly create its lock and inspect it locked, retaining the
+selected repository and offline mode. None of these actions runs automatically.
+Review shared inputs and the newly created lock before any deployment.
+
+From the same DOT-Repository checkout, with the verified cache warmed above,
+prepare an isolated draft directory and its Prometheus input before opening
+the wizard:
+
+[source,bash]
+----
+DRAFT_DIR="$(mktemp -d)" &&
+mkdir -- "$DRAFT_DIR/runtime" &&
+cp -- Compositions/node-exporter-prometheus-monitoring/runtime/prometheus.yml \
+  "$DRAFT_DIR/runtime/prometheus.yml" &&
+dotx compose new --from-dots --repository . --offline --name my-monitoring \
+  --output "$DRAFT_DIR/composition.yaml"
+----
+
+Omit `--name` to open a native Huh *Composition name* field prefilled with a
+random, readable suggestion such as `calm-otter`. Enter accepts it; Ctrl-U clears
+the field so you can type a replacement. Names, paths, selections and
+confirmations all use the shared form interface, not just the choice menus.
+
+The adjective–animal suggestion varies each run; compound animal names are
+hyphenated too (for example `calm-guinea-pig`). Ctrl-C cancels a native form;
+the line fallback also supports `q`. EOF or an incomplete form aborts without
+publishing or accepting defaults. The same field is used by current-source
+template creation. Existing catalogue folder/file names are skipped, but a
+suggestion does not reserve a destination: final publication checks still reject
+concurrent collisions. An explicit `--name` is retained exactly and skips the
+prompt; noninteractive `--yes` still requires it. This friendly label is separate
+from the fresh ownership UUID and is not a secret or security identifier.
+
+Select exact releases and explicit deployments. The native *Instance name* field
+is prefilled with a lowercase, hyphenated label derived from the selected tool's
+name, such as `prometheus`.
+
+Press Enter to use it, or Ctrl-U and type a unique label such as `metrics-primary`.
+Suggestions skip aliases already used in this composition: `prometheus`, then
+`prometheus-2`, `prometheus-3`, and so on. Explicit duplicate names are rejected;
+custom names are never silently rewritten. Cancel or EOF never accepts an
+unanswered default. This label does not change the selected DOT's
+identity or tool release, and does not isolate fixed workload names, ports or
+storage. Existing compositions and locks are not renamed or regenerated.
+
+Deployment choices put the platform first, followed by the manifest type and
+the exact profile ID:
+
+[source,text]
+----
+ENGINE      | DEPLOYMENT TYPE  | PROFILE
+DOCKER      | DOCKER_COMPOSE   | docker-compose
+DOCKER      | DOCKER_IMAGE     | docker
+KUBERNETES  | HELM_CHART       | helm-chart
+----
+
+Options are grouped by engine, then manifest type, retaining the declared profile
+order within each group. Only the selected DOT's deployments are listed; the
+menu is not filtered by locally installed tools because authoring does not deploy.
+The profile ID distinguishes alternatives with the same engine and type.
+Headers and columns stay aligned while filtering, in both scrolling and numbered
+menus. Untrusted display text is escaped rather than interpreted by the terminal.
+
+The native scrolling selector lets you browse *all* catalogue DOTs
+with ↑/↓, type initial letters such as `Pro` or `Key` to filter immediately,
+select with Enter and cancel with Ctrl-C. Backspace edits the case-insensitive
+substring query; no `/` prefix is needed. New and edit use this same TUI. Deployment,
+Connector and connection choices use the same UI. No DOT, Contract or Connector ID
+needs to be constructed manually.
+
+For a screen reader or the numbered interface, set `DOTX_NO_TUI=1` or
+`ACCESSIBLE=1` before the command. Redirected output, small and `TERM=dumb`
+terminals also use this non-redrawing fallback: `/text` filters, `n`/`p` pages, a displayed
+number selects and `q` cancels. The header states the visible range and total;
+the first 12 rows are not the whole catalogue. The UI does not change validation
+or perform any deployment. Input must still be a terminal; piped input is rejected.
+The native Go interface uses https://github.com/charmbracelet/bubbletea[Bubble Tea]
+through https://github.com/charmbracelet/huh[Huh] form components. Views share
+navigation and cancellation behavior without owning model validation, deployment
+or cleanup logic.
+Draft publication uses *Write draft / Cancel* buttons, initially selecting
+*Cancel*: Enter alone does not authorize a write. Existing defaults containing
+control characters use an explained escaped line fallback when a single-line
+form cannot preserve them losslessly. Original bytes remain authoritative.
+If you omit `--output`, press Enter to accept
+`Compositions/my-monitoring/composition.yaml` inside the selected catalogue.
+From DOT-Design, `--repository DOT-Repository` instead suggests
+`DOT-Repository/Compositions/my-monitoring/composition.yaml`. This is a draft's
+storage location, not a deployment destination. The same default applies to the
+current-source interactive template flow. Missing default folders are created
+only after validation and explicit write confirmation; cancellation creates no
+folders. A composition name used as a folder must be one path component, not
+`.`/`..` or a path; other valid display names can use an explicit output path.
+
+A relative `--repository` path is relative to your current working directory,
+not the draft's directory. The current-source resolver retains an absolute
+execution location, so a draft saved elsewhere still deploys the selected
+catalogue bundle. Portable sources and lock identities remain `repository://`
+references; no machine-local path is written into the authored YAML or lock.
+
+To save elsewhere, enter another path at the prompt or supply `--output`.
+An explicit output's parent must already exist. Existing files, adjacent locks
+and directory symlinks are refused; there is no overwrite mode. Publication
+failure attempts private-staging cleanup but can retain public folders or a complete
+candidate for review. It never removes public names whose ownership may have
+changed concurrently. Creating the catalogue draft
+does not add a README, topology artifacts or a lock; review and complete those
+before contributing the composition.
+The directory reviewed before confirmation must retain its identity. A replaced
+parent or newly appeared adjacent lock stops publication; directory-confined
+staging cannot follow a replacement symlink into another folder.
+If the destination or adjacent lock changes during publication, the command
+reports failure; inspect any retained complete candidate and folders before
+retrying. It does not delete a possible peer replacement to make cleanup appear
+successful. Cancellation before confirmation still creates nothing.
+For the monitoring use case, start with the reviewed template in
+xref:dot-design:first-composition.adoc[Run your first composition]. To rebuild
+it in the wizard, use the staged draft directory from the earlier example:
+
+. Select `Node-Exporter@1.12.1` and `Prometheus@3.15.1` with the `docker`
+  deployment for each.
+. Leave the optional DeploymentInputs fragment blank. At Prometheus’s required
+  configuration prompt, enter `runtime/prometheus.yml`.
+. Connect `node-metrics` to `scrape-target`. Choose a config-file materializer
+  that derives `ENDPOINT_HOST_PORT`. Enter `runtime/prometheus.yml` as its
+  source, `/etc/prometheus/prometheus.yml` as its target, and
+  `/scrape_configs/0/static_configs/0/targets/0` as the JSON Pointer.
+. Review the binding and confirm its transfer to the Edge. The resulting draft
+  keeps one binding to the staged file. The source path is relative to the draft.
+
+If you already supplied a direct configuration file or environment binding for
+the same service target, the wizard asks whether to *transfer that target to the
+Edge*. Confirm only after reviewing the named instance, service and target. The
+draft then retains one binding; it does not remove the input file or read a
+Secret value. Declining or cancelling stops without publishing. Preview checks
+these merged inputs using the same conflict rules as execution, without fetching
+Secret values or starting services.
+
+The menu labels connections accepted, incompatible or UNKNOWN using the ordinary
+compatibility authority. UNKNOWN is not verified; required authentication must
+be explicitly bound and checked. Required operation parameters and service
+configuration are separate from identifiers. Enter native Secret *references*,
+never their values. A reviewed optional `DeploymentInputs` YAML/JSON fragment
+uses the exact generated model for advanced workload selectors, volumes and
+OCI/CDI grants; paths resolve beside the new composition, not beside the fragment.
+Missing, ambiguous, unsupported or unsafe inputs fail closed without output.
+
+Brokered AsyncAPI send/receive pairs require a separately selected broker
+service/port, including existing MQTT, NATS, Kafka and AMQP profiles. This endpoint
+is not another Connector edge. Cross-runtime pairs require an explicit, already
+provisioned `EXTERNAL_GATEWAY` host/port. The operator owns that gateway and its
+cleanup; the CLI neither creates networking infrastructure nor uses host-network
+fallbacks. The complete graph still passes the existing resolver's constraints.
+
+Expected: exact deployment choices and a topology preview, then explicit write
+confirmation. A fresh ownership UUID and generated-model round-trip check precede
+non-overwriting publication. No lock is created, no existing state is adopted and
+nothing is deployed. `--from-dots` cannot be combined with `--from` or `--yes`,
+and requires a terminal. A complete validated draft is not live API acceptance.
+
+After reviewing the YAML and every referenced input, explicitly create and review
+its lock using the same catalogue/offline options, then follow the real monitoring
+or authenticated secure-API acceptance route. Declaration validation does not
+qualify a catalogue gap, producer double or fixture for production use.

@@ -1,0 +1,13 @@
+= Connecting the DOTs: Lifecycle and Design Guidance
+:page-nav_order: 6
+:page-toclevels: 3
+:description: Lock, validate, inspect, apply, actively probe, check status, and destroy compositions using fail-closed rules, explicit extension points, 6G security patterns, and executable examples.
+:idprefix:
+:idseparator: -
+
+
+Follow this reference after xref:wiring-and-security.adoc[wiring the selected
+Connectors]. It covers command guarantees, state ownership and recovery; use
+xref:dot-cli:composition-authoring.adoc[composition authoring] to create a draft.
+
+include::partial$anchors-and-composition-content.adoc[tag=lifecycle]

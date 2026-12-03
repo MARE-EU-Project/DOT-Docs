@@ -1,0 +1,807 @@
+= Guided demo
+:page-nav_order: 3
+:page-toclevels: 3
+:description: A reproducible DOT-Design walkthrough for onboarding, workshops, and live presentations.
+
+This guided demo explains how a reusable DOT becomes part of a checked
+composition. Start with the <<one-command-demo,one-command guided experience>>,
+then explore the <<official-demo-route,official ecosystem demo>>,
+choose the shorter 10-15-minute standards route, or the five-minute
+<<read-only-tour,read-only tour>>. These paths connect authoritative Contracts,
+Connectors, deployment choices and explicit edges; they prove different things.
+
+The read-only core path takes about five minutes on an existing checkout. It is
+read-only apart from temporary files created and removed by the CLI. The
+live presenter route uses Docker and Kubernetes and performs deployment,
+protocol probes, inspection and cleanup.
+
+[IMPORTANT]
+====
+Run the commands from the DOT-Design repository root. Keep evidence levels
+separate: a valid resolved composition proves deterministic resolution, a dry-run proves that
+the executor can render supported runtime actions, and only a live probe proves
+the observed protocol exchange.
+====
+
+== Choose a path
+
+For MARE use cases, start with
+xref:mare-poc-compositions.adoc[the PoC composition walkthroughs]: real PoC4
+monitoring, PoC10 authenticated policy enforcement, then a labelled PoC6
+CACAO/OpenC2 rehearsal using an NWDAF double.
+Its presenter tasks add a bounded post-verification inspection pause and
+automatic cleanup, with the same live assertions used by acceptance.
+
+For a fully executable local presentation spanning Docker, Kubernetes, and
+OpenAPI/GraphQL/Protobuf/AsyncAPI edges, follow
+xref:live-multi-runtime-demo.adoc[Docker/Kubernetes four-Contract composition].
+It includes the rehearsal, real probe outcomes, cleanup, and evidence boundaries.
+
+[cols="2,2,3,2",options="header"]
+|===
+| Path | Time | Demonstrates | Runtime mutation
+
+| One-command guided experience
+| At your pace; actual startup time depends on the host
+| A real Prometheus API response first, then optional authenticated five-DOT composition
+| Disposable Docker resources; Kubernetes only if you continue
+
+| Official ecosystem demo
+| 15-20 minutes of explanation, plus runtime waits
+| One DOT on two runtimes, secure policy enforcement and stateless recovery;
+  optional four-standard deep dive
+| Disposable Docker and Kubernetes resources
+
+| <<read-only-tour,Read-only overview>>
+| About 5 minutes
+| Repository validation, a reusable external DOT, 21 cross-standard Channels, and
+  a Kubernetes lifecycle rendering
+| None
+
+| Live presenter route
+| About 10-15 minutes after preparation
+| Six core concepts, one traced edge, four Contract standards across Docker and
+  Kubernetes, and a real MARE use-case graph
+| Disposable Docker and Kubernetes resources
+
+| New developer
+| About 15 minutes
+| The read-only overview plus selected resolved composition details, authoritative Contract facts,
+  endpoint materialization, and evidence boundaries
+| None
+
+| Live acceptance
+| Depends on image downloads and host capacity
+| GraphQL, all four finite gRPC shapes, and MQTT, NATS, Kafka, and AMQP 0-9-1
+  delivery against standards-native test producers and real brokers
+| Disposable Docker resources
+|===
+
+[#one-command-demo]
+== One command, immediate explanation, real feedback
+
+Prepare once offstage from the matching checkout, then check readiness:
+
+[source,bash]
+----
+task demo:prepare
+task demo:check
+----
+
+These short commands default to the Prometheus Docker-only chapter: Kubernetes
+is not required. Preparation validates the canonical DOT and warms its pinned
+image/document cache; it never installs tools or deploys workloads. The check
+is read-only and never repairs a cold or corrupt cache. Prerequisites such as
+the matching installed CLI, Docker and Compose must already be available.
+
+For the optional five-DOT chapter, use `task demo:prepare DEMO=secure-api` and
+`task demo:check DEMO=secure-api` with an already Ready Minikube node. Neither
+command starts Minikube.
+
+Preparation/check success is not live API acceptance.
+The long `task testing:demo` qualification suite remains separate.
+
+On stage, run:
+
+[source,bash]
+----
+task demo
+----
+
+Run from this checkout in an interactive Linux-amd64 terminal. This is the
+on-stage experience, not another qualification suite. This wrapper is available
+in the current source checkout. Follow its preparation instructions to install
+the exact pinned CLI source revision; the released quickstart is a separate,
+manifest-matched route. The wrapper adds no new `dotx` command or portable model.
+It immediately explains
+what will happen, checks prerequisites without deployment, and reuses the exact
+Prometheus quickstart commands from xref:getting-started.adoc[the Prometheus Compose tutorial].
+It then shows the verified build-information version and a clickable localhost
+URL while Prometheus is running. Open the URL, explain the result, and press
+Enter to clean up. Type `d` then Enter at the inspection pause for the underlying
+deployment command and Contract ID; detailed tool logs stay private rather than
+flooding the screen. Green result headings respect `NO_COLOR` and plain terminals.
+
+Startup is not a silent wait. The display shows elapsed `mm:ss` time and the
+current phase: prerequisites, startup, API verification, inspection and cleanup.
+The composition lists the exact DOT releases from native locked resolution,
+then reports each DOT as `QUEUED`, `STARTING` and `DEPLOYED`, with `n/total`
+deployment counts and per-DOT elapsed time. While waiting, it prints a status
+line every 10 seconds; native rollout changes can appear sooner. Counts describe
+deployment progress, *not* an estimated percentage, ETA or production readiness.
+`DEPLOYED` means the deployment command completed; only the separate verified API
+heading means the live assertions passed. Timer updates pause during inspection
+so they do not interrupt your input; cleanup resumes visible progress. Raw tool
+logs, tokens, URLs from private errors and API bodies are not forwarded to the
+public progress display. Colors are optional; all statuses remain readable in
+plain text.
+
+After Docker cleanup passes, press `q` then Enter to finish, or simply press
+Enter to continue with Keycloak, APISIX, OPA, Oxigraph and the OAuth test client.
+Kubernetes is needed only for this optional chapter. A separate read-only
+preflight checks Ready Docker-driver Minikube, exact cached images, namespace and
+port conflicts before it deploys anything. The node may use either Docker or
+containerd; the Docker *driver* and the node's *container runtime* are separate
+choices. Preflight detects the runtime from the validated Linux-amd64 node and
+inspects its actual image cache, not a substitute host cache. Unknown or missing
+runtime metadata fails closed. The short results display explains
+anonymous/invalid-token rejection, authenticated reads, forbidden writes and the
+controlled `200 → 403 → 200` policy transition. Type `d` then Enter for the native
+`dotx compose topology` graph and status command. Tokens and raw API payloads are
+never printed by the guided display. The protected localhost URL must reject
+anonymous browser access; it is not a broken demo or a public unauthenticated UI.
+
+No long command needs to be copied. Enter requests cleanup at each inspection
+pause; Ctrl-C, EOF and the bounded timeout also trigger the original harness's
+ownership-safe cleanup. Inspection defaults to 600 seconds, configured by the
+existing `DOTX_POC_PRESENT_TIMEOUT` (1–1800 seconds); the optional chapter choice
+also finishes after 600 seconds or EOF, when no demo workloads remain.
+The command stops on prerequisite, API or cleanup failure. It does not claim
+success from a compatible graph, a running container, or an earlier receipt.
+Readiness failures name the short chapter-specific preparation/check commands.
+They do not automatically retry or mutate the runtime. For a deployment failure,
+inspect the original harness's cleanup receipt before retrying: a failed exit
+alone cannot establish that cleanup succeeded.
+Private diagnostic logs are retained under
+`DOT-Testing/e2e/target/guided-demo/run-*/`; do not publish raw logs.
+The terminal-driven CI rehearsal retains its public console transcript separately
+from those private tool logs. CI prepares the optional secure-API image cache
+offstage before exercising the complete interactive route; `task demo` itself
+still checks prerequisites without installing tools or building images on stage.
+Explicit cache preparation pulls only the selected digest-pinned images into
+their target runtime (Docker or containerd's CRI image service), then rechecks
+the cached identity and Linux-amd64 platform. Containerd verification also
+requires the requested manifest/index digest in its repository digests; that
+digest is not the image configuration ID. Read-only preflight never pulls or
+silently falls back to another runtime when an image or its metadata is missing.
+
+The quickstart's port lease coordinates our test harnesses, not unrelated host
+processes. If another socket takes the selected port before Docker binds it,
+the run fails closed and cleans up its own resources. The guided display reports
+a host-port conflict without exposing the raw error; check listeners and retry,
+or set `DOTX_HTTP_PORT` to a free port. Never stop an unrelated listener to make
+the demo pass. A failed control run must be repeated, not counted as a successful
+signal or API test.
+
+=== Prepare once offstage
+
+For the complete route, use the existing <<official-demo-route,qualification and
+preparation instructions>> and run `task testing:demo` before the presentation.
+That installs the aligned source CLI, prepares caches, qualifies the full matrix
+and cleans up. `task demo` does none of that installation, building or full-matrix
+testing on stage. It is *not* an offline guarantee: real deployment/probe paths
+may still require registry or Contract-server access. Keep the qualified source
+set, CLI and runtime contexts unchanged.
+
+For a separate resilience rehearsal, use the
+xref:mare-poc-compositions.adoc#secure-api-resilience[OPA outage/restart qualification].
+It verifies fail-closed access, restart recovery and injected-failure cleanup
+offstage; the short interactive route never stops a dependency unexpectedly.
+
+For the Docker-only first chapter, only Bash, Python 3, Task, the pinned source
+`dotx`, Git/Go (for provenance), jq, curl, Docker/Compose, timeout, awk, sha256sum,
+ss and flock are needed, with the selected Prometheus image and verified Contract
+already cached. Java, Kubernetes, Helm and the four-standard fixture builds are
+not prerequisites. The small display intentionally leaves deeper concepts until
+there is a working service to explain.
+
+This first chapter has no edges. The optional composition is the existing
+source-adapted PoC10 slice, including an Oxigraph substitution and synthetic
+OAuth client—not acceptance of the whole producer PoC or every catalogue DOT.
+
+include::partial$official-demo-route.adoc[]
+
+[#presenter-route]
+== 10-15-minute live presenter route
+
+Use this route for an audience new to DOTs. The detailed stages below remain
+the reference walkthrough; this section is the talk track, not another harness.
+For a ten-minute slot, shorten the edge inspection and show the MARE graph as
+the closing example rather than starting a second deployment.
+
+*The three messages to leave with the audience:*
+
+* Reuse a product definition; put PoC-specific configuration in the composition.
+* Keep existing interface standards authoritative; edges are not protocol translators.
+* Distinguish a compatible resolved composition from a verified live exchange and production acceptance.
+
+For technical Q&A, add xref:developer-demo.adoc[the five-minute developer extension]:
+inspect a real product's deployment choices and official Contract provenance,
+demonstrate rejection of an invalid edge, and show where a PoC contribution belongs.
+
+=== Before the audience arrives
+
+Follow xref:live-multi-runtime-demo.adoc#_prepare_before_presenting[the mixed-runtime prerequisites]
+and rehearse on the same Linux-amd64 checkout, installed CLI, Docker and local
+Minikube context that you will present. Install this checkout's CLI for the exact
+pinned acceptance suite. The
+https://github.com/MARE-EU-Project/DOT-CLI/releases/tag/v{dot-cli-release-version}[published CLI v{dot-cli-release-version}] includes native
+topology and the CLI operations used by the presenter harnesses; a release
+binary does not include later source fixes, and the version
+string alone does not identify the tested binary.
+Record the three checkout revisions as shown in that walkthrough.
+
+For the Keycloak/APISIX/OPA/SPARQL follow-up, use
+`task testing:demo:preflight DEMO=secure-api` before deployment. This read-only gate checks the
+exact installed CLI revision, local Contracts, cluster readiness, cached images
+and namespace/port conflicts. Follow
+xref:mare-poc-compositions.adoc#_presentation_preflight[the secure-API preflight instructions]
+to keep the same overrides in the presentation terminal.
+Select `DEMO=four-contracts` for the mixed-runtime fixture, or `DEMO=monitoring`
+for node-exporter/Prometheus. Select `DEMO=portability` or `DEMO=upgrade` for the
+additional comparison/recovery lanes. Without a selector, all five are checked.
+These are point-in-time prerequisite checks, not live acceptance or resource
+reservations. In particular, four-Contract preflight checks cached images,
+Docker resource conflicts and selected NodePorts, not end-to-end gateway routing.
+
+After deployment, the mixed-runtime harness waits for actual TCP reachability
+from its owned Docker consumer, with bounded socket attempts and an overall
+deadline. Pod readiness alone does not establish NodePort reachability.
+Connection establishment may be repeated during this readiness wait; Contract
+operations are not retried. A persistent failure stops the run and triggers
+owned cleanup, with allowlisted connectivity diagnostics retained separately.
+
+Pre-download/build the images by completing the existing live acceptance task
+before the talk, and require successful cleanup:
+
+[source,bash]
+----
+task testing:demo:docker-kubernetes-four-contracts:live
+----
+
+The timing below is a speaking budget, not a deployment-time guarantee. Cold
+downloads, image builds and a slow cluster can exceed it. Keep the previously
+recorded, revision-matched rehearsal evidence available and label it as such
+if the live run fails; never describe a resolved composition or saved result as a new live pass.
+Use an isolated demo network: the example's plaintext NodePorts and anonymous
+MQTT are not safe public production defaults. Do not run competing acceptance
+or cleanup tasks during the presentation.
+
+=== Minutes 0-2: the problem and the six concepts
+
+*Say:* "We want to describe a component once and reuse it across deployments
+and MARE use cases. DOT-Design connects existing interface standards to explicit
+deployment and composition choices; it does not replace those standards."
+
+[cols="1,2,3",options="header"]
+|===
+| Concept | Audience meaning | In this demonstration
+| DOT | Reusable software component description
+| Provider, consumer and Mosquitto use canonical catalogue definitions.
+| Contract | Authoritative description of an interface
+| OpenAPI, GraphQL SDL, Protobuf and AsyncAPI describe different interactions.
+| Connector | Named provided or required interaction
+| The provider and consumer select the REST alerts operation from its Contract.
+| Edge | Connection between compatible Connectors
+| `rest-alerts` connects the provider's Connector to the consumer's Connector.
+| Deployment | How a DOT runs on a selected platform
+| Provider and broker run on Kubernetes; consumer runs on Docker.
+| Composition | Participants, connections and deployment-instance inputs
+| One locked graph selects those DOTs, deployments, edges and configuration.
+|===
+
+*Point out the ownership:* `DOT-Repository` stores reusable DOT bundles and
+compositions; `dotx` in `DOT-CLI` validates, resolves and executes them;
+`DOT-Domain` defines the shared model. `DOT-Design` brings together documentation
+and executable acceptance harnesses. The synthetic demo graph stays in
+`DOT-Testing`; it is not a new production product.
+
+=== Minutes 2-4: read the topology before deploying
+
+[source,bash]
+----
+dotx compose topology DOT-Testing/composition/docker-kubernetes-four-contracts/scenario.yaml --locked --color always
+----
+
+*Show:* three DOTs and four logical edges. Match the diagram's `N` and `W`
+identifiers to the aligned DOT and connection tables. `CONTRACT` names the
+interface standard; the separate `PROTOCOL` column names the transport protocol.
+Explain provider versus
+consumer and the selected runtime, rather than reading UUIDs aloud.
+The separate `T4` connection identifies MQTT's broker transport endpoint;
+it is not a fifth Connector edge. Arrows mean logical PROVIDES-to-REQUIRES,
+not packet direction: an HTTP consumer may initiate the request.
+
+*Expected observation:* the graph is available without deploying anything.
+Parallel edges may share one arrow, but every edge remains in the table.
+This is a locked composition view, not a live health display.
+
+=== Minutes 4-6: trace one edge from Contract to configuration
+
+[source,bash]
+----
+dotx compose inspect DOT-Testing/composition/docker-kubernetes-four-contracts/scenario.yaml --locked --json |
+  jq '.edges[] | select(.name == "rest-alerts") |
+      {name, from, to, contractStandard, selector, operationPath,
+       compatibility, materializer}'
+----
+
+*Say:* "The OpenAPI Contract owns `GET /alerts`. The Connectors select that
+operation; the edge names the two participants. The materializer puts the
+resolved operation URL into the consumer's declared `OPENAPI_YAML_URL`
+environment variable. We are not copying the API definition into the edge."
+
+*Expected observation:* `OpenAPI`, the selected operation, provider/consumer
+Connector references, `COMPATIBLE` and the environment-variable materializer.
+The template's `192.0.2.1` address is deliberately not a live target. The
+existing harness substitutes the actual Minikube address and locks that
+run-specific graph before applying it. Do not manually apply the template.
+
+*Limit:* compatibility is checked against declared interfaces. It is not proof
+of reachability, delivery or application correctness. There is no automatic
+OpenAPI-to-gRPC-to-MQTT protocol translation.
+
+=== Minutes 6-11: deploy, verify and inspect the live composition
+
+Prepare offstage once before the talk. This builds/imports the fixture images
+and prepares the exact pinned probe-helper images; it does not deploy the
+composition:
+
+[source,bash]
+----
+task testing:demo:prepare DEMO=four-contracts
+----
+
+Then run the presenter. It verifies the prepared caches without building or
+pulling images on stage:
+
+[source,bash]
+----
+task testing:demo:docker-kubernetes-four-contracts:present
+----
+
+This is the existing acceptance path with an inspection pause, not a parallel
+demo implementation. It deploys through `dotx`, checks readiness and executes
+probes from the actual Docker consumer's network namespace to Kubernetes.
+Presenter mode keeps build and deployment chatter in the printed, owner-only
+`details.log`. The terminal shows the numbered resolved composition, deployment, probe,
+inspection and cleanup stages; a failure still reports its stage, exit code
+and diagnostic-log location. Ordinary noninteractive acceptance remains verbose.
+
+[cols="1,3",options="header"]
+|===
+| Standard | Explain the expected live result
+| OpenAPI | HTTP 200 plus the expected JSON alert; the running consumer derives
+  `REVIEW_REQUIRED` from its connected endpoint.
+| GraphQL | `Query.health` returns `true`.
+| Protobuf / gRPC | The selected health RPC returns `serving: true`.
+| AsyncAPI / MQTT | The broker delivers the exact uniquely correlated,
+  schema-valid message after subscription acknowledgement.
+|===
+
+*Show:* the verified pause appears only after all four live assertions and
+recorded status checks pass. Keep the first terminal at this pause. In a second
+terminal, copy the exact recovery/status command printed by the harness; it
+selects this run's private cache and Kubernetes configuration. Inspect the
+per-edge outcomes and redacted `result.json`, not access tokens or Secrets.
+The final live-results table separates `CONTRACT`, `PROTOCOL`, `OBSERVED` and
+`OUTCOME`. It is generated only after each successful probe is also present in
+recorded lifecycle status; `COMPATIBLE` and running workloads do not populate it.
+The observations summarize checked assertions, not raw API responses. The same
+four rows are saved in `result.json` and the plain-text `results.txt`.
+Before the pause, point out the controlled negative step: the owned fixture
+temporarily returns HTTP 200 with severity `low`, the native assertion records
+`RESPONSE_MISMATCH`, and the running consumer changes its decision. The harness
+then restores the critical alert and requires a newer `REVIEW_REQUIRED` receipt
+and successful native assertion. This distinguishes endpoint health from
+correct application data; it is not a claim of complete schema or policy validation.
+The graph remains the locked composition, not an inferred network map. Presenter lanes
+using the shared lifecycle helper, including the four-Contract lane, append
+timestamped runtime observations with `compose topology --locked --status`.
+Their results tables still provide the separate application assertions.
+
+To refresh this run's topology in the second terminal, start from its printed
+recovery/status command. Keep its complete environment assignments and exact
+composition path; replace only `compose status` with `compose topology` and
+append `--locked --status`. Do not substitute a catalogue graph: the four-Contract
+fixture and the Keycloak/APISIX composition have different ownership identities
+and state, even when they use the same cluster.
+
+Explain the layers separately: `APPLIED` is a recorded lifecycle phase;
+`RUNNING` describes a process, container or VM; `CONTROLLERS_AVAILABLE` describes
+selected Kubernetes controller status, not rollout or API acceptance. An empty
+selection is `NO_CONTROLLERS`; query failures are `UNKNOWN` and return nonzero.
+Historical edge probes show their original timestamps. `RECENT_RECORD` means
+recently recorded, never a fresh API call; `STALE_RECORD` requires a fresh probe
+before claiming current acceptance. The default record age boundary is five
+minutes, adjustable with `--probe-max-age 2m` (positive, at most 24 hours).
+This observation mode does not deploy, mutate configuration or run probes; it
+uses the lifecycle coordination lock. Mermaid export remains declaration-only.
+
+*State the boundary:* Mosquitto is a real external broker, but provider and
+consumer are test-only DOTs with standards-native fixture Contracts, not
+vendor-official or MARE producer APIs. The consumer now executes the REST
+exchange and derives a synthetic review decision; explicit probes exercise
+GraphQL, gRPC and MQTT from its network namespace.
+The MQTT probe subscribes and publishes to prove broker delivery, not a
+provider application's business-event publication. This verifies interoperability
+mechanics across runtimes, not a production application or the whole MARE stack.
+
+=== Minutes 11-13: relate the mechanism to a real MARE use case
+
+Keep the live demo paused and show this separate, read-only catalogue graph:
+
+[source,bash]
+----
+dotx compose topology \
+  DOT-Repository/Compositions/keycloak-apisix-opa-sparql/composition.yaml \
+  --locked --color always
+----
+
+*Say:* "The same model expresses a PoC10-derived protected data service:
+Keycloak supplies identity, APISIX gates access, OPA decides policy, Oxigraph
+serves SPARQL and a client obtains a token and requests the protected capability."
+Point to the five edges, then explain that this graph has not been deployed by
+the four-Contract demo.
+
+For a longer session, use the existing
+`task testing:pocs:present:secure-api` in a separate, rehearsed run. Its live
+checks require HTTP `401` for missing and malformed bearer tokens,
+authenticated POST `403`, and an authorized
+GET reading the stored `mare-poc10` value. See
+xref:mare-poc-compositions.adoc[Connecting the DOTs: MARE PoC Walkthroughs] for prerequisites
+and commands. This is source-adapted evidence: Oxigraph substitutes for GraphDB,
+the client is synthetic, and SPARQL/OPA use explicit protocol interfaces rather
+than fabricated official OpenAPI Contracts. It does not accept the complete
+producer deployment, LDAP, telemetry or automated response.
+
+=== Minutes 13-15: clean up and leave a reproducible next step
+
+For deployment reuse, xref:portability-demo.adoc[the Prometheus portability lane]
+runs one canonical DOT and official Contract on Docker Compose and Kubernetes,
+with the same pinned image and fresh API/self-scrape checks. It compares two
+independent servers; it does not claim a edge, replication or data migration.
+
+For a separate technical follow-up, xref:upgrade-demo.adoc[the stateless upgrade
+lane] reuses the canonical OPA DOT, changes a policy configuration through native
+`compose upgrade`, and verifies automatic last-known-good recovery after a
+deliberately broken revision. Rehearse it separately; do not fit its intentional
+rollout timeout into this 10–15-minute route or imply application-data rollback.
+
+Return to the paused demo terminal and press Enter. Expect a receipt with
+`cleanup=PASSED` and `exit=0`; the harness checks its owned resources for
+leftovers. Ctrl-C also invokes cleanup and exits `130`. EOF, timeout and SIGTERM
+are non-success exits with cleanup, not successful acceptance. The inspection
+pause defaults to ten minutes; see the mixed-runtime walkthrough for its bound.
+If cleanup fails, retain the receipt and use that walkthrough's recovery
+instructions. Never delete unrelated namespaces, containers or volumes.
+
+Close with: "A valid definition is not a running workload; a compatible resolved composition
+is not a successful exchange. We have shown the live results and their limits."
+
+Direct attendees to xref:getting-started.adoc[the Prometheus Compose tutorial] to deploy real
+Prometheus, xref:mare-poc-compositions.adoc[the reusable PoC walkthroughs] to
+explore compositions, and xref:anchors-and-composition.adoc[Connecting the DOTs]
+to author their own integration. Keep the xref:verification-and-examples.adoc[verification matrix]
+available for questions; do not equate catalogue validity with production
+readiness or claim DOT-Registry REST API or joint SFC acceptance.
+
+[#audience-faq]
+== Audience FAQ
+
+=== Why not just use Docker Compose, Kubernetes or Helm?
+
+Those tools remain the native deployment mechanisms. DOT adds a reusable
+component description, authoritative interface references, named interactions,
+explicit cross-component wiring and a checked resolved composition. `dotx` delegates
+supported deployment actions rather than replacing those platforms. If an
+existing Compose file is all a use case needs, DOT's additional value is the
+shared catalogue and interoperability description, not a different container
+scheduler.
+
+=== What is reused, and what changes between PoCs?
+
+The product's canonical `dot.json`, Contracts and Connector identities are reused.
+A composition selects participants and deployments and supplies use-case-specific
+configuration: routes, policies, scrape targets and credential references.
+There is no need to create another Keycloak DOT for every PoC. Runtime platform
+means _where_ it runs; deployment mechanism means _how_ it is deployed.
+
+=== Does connecting two Connectors make incompatible APIs work together?
+
+No. Edges connect declared compatible interactions; they do not translate
+OpenAPI, GraphQL, gRPC or MQTT automatically. An application-specific adapter,
+if required, must be implemented and described explicitly. The four-Contract
+demo verifies four separate standards-native exchanges, not one message
+automatically converted through four protocols.
+
+=== Is a Contract the same as a protocol? Are all Contracts official?
+
+No. OpenAPI is an interface-description standard; HTTP is a protocol used by
+the selected operation. Protobuf describes messages/services used by the gRPC
+profile; AsyncAPI describes messaging interactions and transport bindings.
+The topology table separates `CONTRACT` from `PROTOCOL` for that reason.
+Use vendor/project-official documents when available. Source-derived Contracts
+and test-fixture Contracts must be labelled, not advertised as official.
+An explicit protocol interface is not an invented official Contract; the
+topology labels that case `explicit interface`. A `-` on a transport-only
+`T` link does not create another Contract-backed Connector edge.
+
+=== Does validation mean a DOT is production-ready?
+
+No. Base validation checks definitions and declared references; stricter
+interface checks assess declaration completeness. A locked compatible resolved composition
+checks the selected graph. A successful deployment establishes a runtime state.
+A live probe verifies a particular observed exchange. None alone proves full
+business functionality, resilience, security hardening, scale or acceptance
+of an unmodified PoC producer. Read the declared scope with each result.
+
+=== What does the lock file guarantee?
+
+It pins the composition's portable definition inputs and resolved composition so that
+unreviewed definition changes are detected. It does not freeze runtime health,
+network addresses, credentials or upstream service behavior. Contract payload
+digests verify the referenced bytes; a downloadable URL is not itself evidence
+that the live implementation conforms to the whole Contract.
+
+=== Where do credentials and configuration belong?
+
+DOTs declare supported service configuration. Compositions provide deployment
+inputs and secret references; secret values and concrete runtime state are not
+part of a reusable public interface description. The PoC10 rehearsal uses
+native Kubernetes Secret references. Do not display Secret contents, tokens,
+raw deployment state or private diagnostic logs during the talk. The
+four-Contract fixture uses plaintext/anonymous demo settings and is not an
+example of production security hardening.
+
+=== What did this presentation actually demonstrate?
+
+The official route verifies one Prometheus DOT on two runtimes, a source-adapted
+secure API with policy denial/restoration and unchanged stored RDF, and native
+stateless OPA upgrade/recovery. The optional standards chapter uses test-only
+provider/consumer components and real Mosquitto to verify four exchanges from
+the consumer's network namespace. The shorter standards-focused route shows
+the PoC10 graph only unless its separate live task is run; a topology alone
+never accepts it. Producer doubles, stubs, validation-only fixtures and source adaptations
+remain labelled. DOT-Registry REST API, complete producer/PoC acceptance and
+joint SFC/partner acceptance are not claimed by these demonstrations.
+
+=== How can an attendee try this afterwards?
+
+Start with xref:getting-started.adoc[the real Prometheus quickstart], which needs
+neither a Java/Go development toolchain nor Kubernetes when using the supported
+released binary. Then explore xref:mare-poc-compositions.adoc[reusable compositions]
+and xref:anchors-and-composition.adoc[the authoring guide]. The new topology and
+presenter features require the installed development checkout described above;
+do not assume an older release contains them.
+
+[#read-only-tour]
+== Read-only tour
+
+[#_prepare_the_checkout]
+Use the full xref:contributor-guide.adoc[contributor checkout and pinned CLI];
+run these commands from the DOT-Design root. This route needs `dotx`, `jq`, and
+HTTPS for documents that are not already cached. It creates no workloads;
+any temporary rendering files are removed on exit.
+
+[#_the_story_in_one_diagram]
+For the conceptual chain, use
+xref:architecture.adoc#_contract_anchor_binding_and_edge[the architecture diagram].
+For a shorter exercise focused on changing a DOT and rejecting a bad edge,
+use xref:developer-demo.adoc[the developer demo].
+
+== Stage 1: validate the authoritative catalogue
+
+[source,bash]
+----
+dotx validate DOT-Repository
+----
+
+This recursively discovers every `dot.json`; there is no separate inventory.
+The command validates schema shape, identities, Skills, Contract payload
+integrity, selectors, service ports, Connector bindings, repository placement,
+and catalogue-wide uniqueness. Contract-backed external and internal bundles
+also receive the strict reusable profile.
+
+.What this proves
+****
+The checked-out catalogue is internally consistent and every declared
+reference resolves. It does not deploy a workload or claim that a third-party
+service is reachable.
+****
+
+== Stage 2: inspect a reusable external DOT
+
+Keycloak is a useful example because its canonical DOT uses official,
+digest-pinned Contracts while offering multiple deployment mechanisms.
+
+[source,bash]
+----
+KEYCLOAK=DOT-Repository/DOTs/external/Keycloak/26.8.1
+dotx inspect "$KEYCLOAK" --json |
+  jq '{name, version,
+       skills: (.skills | length),
+       contracts: (.contracts | length),
+       connectors: (.connectors | length),
+       deployments: (.deployments | length),
+       supportedDeploymentSystems}'
+----
+
+Read the counts from the selected definition instead of comparing them with a
+second, manually maintained catalogue snapshot here.
+
+.What this proves
+****
+One reusable DOT root can describe several supported deployment choices without
+forking its identity for each PoC. Deployment-instance realms, routes,
+credentials, and endpoints remain composition inputs rather than copied DOTs.
+All five deployment choices target the same Keycloak 26.8.1 release in this
+one release definition. Additional supported tool releases have separate
+product/release folders; the exact selection never falls back to another release.
+****
+
+== Stage 3: resolve the cross-standard composition
+
+The canonical Contract matrix selects six DOT Vertices. One authored Edge
+carries 21 Channels. Its committed lock pins every DOT, Contract, configuration input, and
+portable resolved composition.
+
+[source,bash]
+----
+dotx compose lock \
+  DOT-Testing/composition/contract-standards/scenario.yaml --check
+
+dotx compose validate \
+  DOT-Testing/composition/contract-standards/scenario.yaml --locked
+
+dotx compose inspect \
+  DOT-Testing/composition/contract-standards/scenario.yaml --locked --json |
+  jq '{apiVersion, name, version,
+       vertices: (.vertices | length),
+       edges: (.edges | length),
+       compatibleEdges: ([.edges[] |
+         select(.compatibility == "COMPATIBLE")] | length),
+       standards: ([.edges[].contractStandard] | unique),
+       interactions: ([.edges[].providerInteraction] | unique)}'
+----
+
+Expected summary:
+
+[source,json]
+----
+{
+  "apiVersion": "dot.mare6g.eu/v1",
+  "name": "contract-standards-matrix",
+  "version": "1.0.0",
+  "vertices": 6,
+  "edges": 21,
+  "compatibleEdges": 21,
+  "standards": ["AsyncAPI", "GraphQL", "OpenAPI", "Protobuf"],
+  "interactions": [
+    "BIDIRECTIONAL_STREAM", "CLIENT_STREAM", "MUTATION", "QUERY",
+    "REQUEST_RESPONSE", "SEND", "SERVER_STREAM", "SUBSCRIPTION"
+  ]
+}
+----
+
+The project gate asserts the complete result rather than only printing a
+summary:
+
+[source,bash]
+----
+task testing:compose:contract-standards
+----
+
+.What this proves
+****
+Every provider and consumer selector resolves against its authoritative
+Contract; all 21 pairs are compatible; endpoints, interactions, probes, and
+materializers can be derived without copying standard-specific semantics into
+Connectors.
+****
+
+=== Follow one AsyncAPI edge
+
+Inspect the Kafka edge to see how standard-derived facts and deployment facts
+remain separate:
+
+[source,bash]
+----
+dotx compose inspect \
+  DOT-Testing/composition/contract-standards/scenario.yaml --locked --json |
+  jq '.edges[] | select(.name == "asyncapi-kafka") |
+      {name, compatibility, contractStandard, contractFormat,
+       providerInteraction, consumerInteraction, channelAddress,
+       connectionEndpoint, materializers, probe}'
+----
+
+The AsyncAPI Contract supplies the complementary send/receive operations,
+channel, message schema, Kafka binding, and correlation field. The composition
+selects the broker instance and materializes its resolved address and topic for
+the consumer. A resolved composition still does not claim that a message was delivered.
+
+== Stage 4: render a lifecycle without mutating it
+
+The APISIX, Keycloak, and OAuth-client scenario demonstrates dependency order,
+configuration materialization, native Kubernetes Secret references, rollout
+readiness, and direct Connector forwarding:
+
+[source,bash]
+----
+dotx compose lock \
+  DOT-Repository/Compositions/keycloak-apisix-oauth/composition.yaml --check
+
+dotx compose apply \
+  DOT-Repository/Compositions/keycloak-apisix-oauth/composition.yaml \
+  --locked \
+  --namespace dot-guided-demo \
+  --dry-run \
+  --forward gateway/protected-metadata=19080
+----
+
+The rendering ends with:
+
+[source,text]
+----
+Dry run complete; composition state was not written.
+----
+
+The command may create bounded temporary rendering files and removes them when
+it exits. It does not create Kubernetes resources, start a port forward, or
+write composition state. The rendered order is Keycloak, APISIX, then the OAuth
+client, matching the declared readiness dependencies.
+
+.What this proves
+****
+The reference executor accepts the locked inputs and can derive the exact
+platform-native actions. It does not prove rollout success, credentials, or
+HTTP behavior; those require the live acceptance layer.
+****
+
+== Stage 5: connect claims to evidence
+
+The preceding steps establish catalogue validity, compatibility for the selected
+21-Channel fixture and deployment rendering. None sends application traffic.
+Use xref:verification-and-examples.adoc[the verification matrix] to choose the
+next gate: live probes, runtime portability, isolation or producer acceptance.
+That page owns the command/evidence inventory and recorded acceptance limits.
+
+== Optional: run the live Contract probes
+
+[WARNING]
+====
+This path builds images, starts disposable Docker workloads, and downloads
+pinned images when absent. Use the presenter path when time, network, or host
+capacity is uncertain.
+====
+
+[source,bash]
+----
+task testing:compose:contract-probes:live
+----
+
+The xref:verification-and-examples.adoc#_coverage_claims_and_gates[verification
+guide] describes this harness's supported interactions and evidence. Require
+its cleanup result; this is test-producer evidence, not production acceptance.
+
+[#_five_minute_presenter_script]
+For a five-minute presentation, follow the <<read-only-tour,read-only tour>>
+above and finish at its evidence boundary.
+
+== Supported boundary
+
+Use the xref:anchors-and-composition.adoc#release-status-and-supported-profile[supported
+Composition profile] for the executor boundary and
+xref:production-readiness.adoc[production integration requirements] for claims
+that these demonstrations cannot establish. Neither a resolved PoC graph nor a
+source-adapted rehearsal accepts every unmodified partner workload.

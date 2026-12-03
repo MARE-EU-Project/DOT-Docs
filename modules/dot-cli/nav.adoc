@@ -1,0 +1,7 @@
+.DOT-CLI
+* xref:index.adoc[CLI guide]
+* xref:installation.adoc[Manual installation]
+* xref:configuration.adoc[Configure a DOT]
+* xref:authoring.adoc[Author a DOT]
+* xref:composition-authoring.adoc[Create a composition]
+* xref:diagnostics.adoc[Inspection and diagnostics]

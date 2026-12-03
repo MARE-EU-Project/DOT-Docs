@@ -1,0 +1,249 @@
+[#official-demo-route]
+== Official ecosystem demo: reuse, compose, enforce, recover
+
+For the simplest first experience, use <<one-command-demo,`task demo`>> above;
+it starts with Docker only and offers composition after the first verified API.
+Use this route for the deeper ecosystem presentation. Budget 15-20 minutes of
+explanation for the first three chapters; provisioning, readiness and the
+intentional failed rollout add runtime-dependent waiting. The fourth chapter
+is an optional standards deep dive. For a short slot, show chapters 1 and 2.
+The shorter <<presenter-route,standards-focused route>> remains available below.
+
+The story is: *one authoritative definition → explicit composition → observed
+behaviour → controlled recovery*. DOT-Domain and its generated Schemas define
+the portable models; `dotx` resolves and executes them. Docker/Kubernetes remain
+the workload engines. A Channel selects a declared Connector at each end of an Edge.
+The producer and consumer still implement the protocol.
+
+For questions about the rest of the catalogue, use
+xref:verification-and-examples.adoc#catalogue-readiness[the catalogue readiness guide]
+and the generated report for the selected revision. Definition validity,
+declared interface completeness and live producer acceptance are separate;
+the rehearsed chapters do not qualify every catalogue entry.
+
+=== Prepare and qualify one exact checkout
+
+Run from the DOT-Design checkout root on Linux amd64, with repository access,
+Git, Go, Task, Python 3, Bash, jq, curl, `ss`, Docker/Compose, kubectl and a Ready
+local Docker-runtime Minikube node. Select context `minikube`. This advanced
+developer rehearsal installs the pinned source CLI. Do not replace that binary after
+qualification, even with the same version: the exact checkout revisions and
+binary SHA-256 identify the frozen, qualified source set. This is the supported
+Linux-amd64 profile, not certification of every MARE producer or deployment.
+Put Go's executable install directory (`GOBIN`, or `$(go env GOPATH)/bin` when
+unset) on `PATH`; the installation phase verifies that plain `dotx` resolves to
+the aligned version and records any PATH warning in its printed install log.
+The xref:getting-started.adoc[Getting started] path uses Docker Compose and
+offers either Go installation or a checksummed release binary.
+
+Commit reviewed source changes before using these qualification commands.
+Choose unused namespaces and ports; keep the same overrides for preflight,
+rehearsal and presentation:
+
+[source,bash]
+----
+export DOTX_PORTABILITY_NAMESPACE=dotx-demo-portability
+export DOTX_PORTABILITY_KUBERNETES_PORT=19083
+export DOTX_POC10_NAMESPACE=dotx-demo-secure-api
+export DOTX_POC10_FORWARD_PORT=19010
+export DOTX_UPGRADE_NAMESPACE=dotx-demo-upgrade
+export DOTX_UPGRADE_PORT=19081
+task testing:demo
+----
+
+`task testing:demo` is the complete off-stage readiness command. Sequentially,
+it installs and verifies the aligned source CLI, runs the existing demo guards
+and locked validation/rendering, prepares all image caches with preflight,
+qualifies all seven live paths twice plus the four official presenter chapters,
+and exports sanitized fallback evidence from that exact successful receipt.
+It stops at the first failure; an older successful receipt is never substituted.
+Every lane is included regardless of a focused `DEMO` selector; namespace and
+port overrides still apply. Allow substantial runtime for builds, rollouts and
+cleanup; this is not a command to start during the talk. It needs the tools and
+already Ready Minikube listed above; it does not install system prerequisites.
+Successful qualification cleans up its test-owned workloads rather than leaving
+the presentation running. Start the chapter-specific presenter commands below
+when ready to show them. Keep sources and `dotx` unchanged throughout the run.
+The console explains five numbered phases and each live lane's purpose, reports
+elapsed time and outcome, and finishes with a results table, exact evidence and
+fallback paths, and the next presenter commands. Detailed tool output stays in
+per-step logs rather than flooding the terminal. The umbrella's own report and
+table live under `DOT-Testing/e2e/target/demo/run-*/`; preparation and live
+qualification retain their separate evidence scopes below. A failed or
+interrupted phase stops the run and names its logs; it never prints demo-ready
+success or exports a fallback from an older run.
+
+After qualification, use `dotx version --verbose` and the exact root `summary.json`
+printed by this run to show the three checkout SHAs and binary SHA-256.
+Expect `Modified worktree: false`. Do not replace this identity evidence with
+the version label alone, an older receipt, or a newer unrehearsed checkout.
+Changes after qualification require a fresh rehearsal and fallback export.
+
+The granular commands remain available for investigation:
+
+`prepare` explicitly pulls only selected digest-pinned official images, builds
+and tests the standards fixtures from this checkout, and imports their provider
+image. It may start disposable image-test containers, but never applies a
+composition or provisions credentials. Fixture preparation shares the live
+harness's concurrency guard and label-scoped failure cleanup. Image caches and
+build cache intentionally persist. Registry access is needed; preparation does
+not promise offline operation. The command ends with read-only preflight.
+Use `DEMO=portability`, `upgrade`, `secure-api`, `monitoring` or `four-contracts`
+with either preparation or preflight for a focused lane; the default is all five.
+
+`preflight` does not pull, build, deploy, adopt or delete resources. It checks
+the installed CLI provenance, local Contracts/locks, Ready Minikube, selected
+image caches and relevant namespace/port/runtime conflicts. It reserves nothing.
+The Compose comparison also needs the descriptor-declared port `18919` free.
+
+`rehearse` runs the quickstart, monitoring, portability, secure API,
+upgrade/rollback, OAuth gateway and four-Contract paths *twice each*, followed by
+injected-failure and signal cleanup controls. It preserves every existing live
+assertion rather than replacing tests with a summary. All three checkouts must
+be clean; before/after revisions, tracked/untracked fingerprints and the binary
+SHA-256 must remain identical. Do not edit sources or reinstall `dotx` during it.
+This is qualification before the talk, not a command to start on stage.
+
+`qualify` runs that same complete live rehearsal, then drives all four official
+chapters through a real terminal: wait for the verified inspection pause,
+inspect native status and topology, press Enter, and verify cleanup. It reuses
+the existing live harnesses and terminal driver rather than another deployment
+implementation. Application-result expectations are shared by both paths.
+Interrupted, timed-out and rejected-evidence steps remain visible as failures,
+even when the child command itself exited zero. The existing standalone
+`rehearse` Task remains useful when only noninteractive acceptance is wanted.
+
+For the optional four-Contract chapter, use the prepared fixture path on stage:
+
+[source,bash]
+----
+export DOTX_DEMO_PREPARED=1
+----
+
+Preparation records source fingerprints, the installed binary hash, both Docker
+fixture image IDs and the imported Minikube provider image ID. `qualify` enables
+this mode automatically. With this variable set, the four-Contract live/presenter
+harness verifies that receipt before deploying and does *not* build, pull, import
+images or start Minikube. Missing preparation or changed sources/binary/images
+fail closed: re-run explicit preparation off stage and qualify again. Official
+digest-pinned images and probe-runner caches must still be available; this is
+not an air-gapped operation guarantee or a promise against registry outages.
+Do not retag images or switch Docker/Minikube contexts during the talk. Without
+this opt-in, the existing source-building live test path remains available;
+builds now have bounded five-minute timeouts.
+
+The printed `summary.json` and adjacent `results.txt` consolidate step exits,
+logs and hash-linked child receipts/results. Receipt-backed live lanes require
+successful assertions, exact CLI identity and `cleanup=PASSED`; prerequisite,
+cleanup-control and log-only quickstart evidence stay separately labelled.
+Preparation has its own report under `DOT-Testing/e2e/target/preparation/` and
+explicitly claims *no live API acceptance*. Qualification reports live under
+`DOT-Testing/e2e/target/rehearsal/`. A missing/failed receipt or source change
+fails the complete rehearsal. These local evidence directories are not published
+as though they were current online service health.
+
+=== Chapter 1: reuse one DOT on two runtimes
+
+[source,bash]
+----
+task testing:demo:portability:present
+----
+
+*Say:* both nodes use the same Prometheus release ID, official OpenAPI Contract and
+immutable image with two deployment mechanisms. The Docker deployment also
+scrapes Node Exporter through a Channel.
+*Show:* both build-information API versions match the selected image, `GOGC=75`,
+the declared default configuration and a real self-scrape `up=1`. At the verified
+pause, compare the runtime observations and the localhost endpoints in the table.
+Press Enter and require cleanup to pass before chapter 2.
+See xref:portability-demo.adoc[the complete comparison and storage boundaries].
+
+=== Chapter 2: compose and enforce a real API boundary
+
+[source,bash]
+----
+task testing:pocs:present:secure-api
+----
+
+*Say:* identity, gateway, policy engine, RDF service and client are independently
+reusable DOTs, connected by reviewed Connectors/edges and deployment-instance inputs.
+Existing Contracts remain authoritative where present; explicit interfaces are
+not misrepresented as vendor-official OpenAPI documents.
+*Show:* anonymous/invalid-bearer rejection, token acquisition and authenticated
+SPARQL access to stored RDF. The controlled policy change gives `200 → 403 → 200`
+and restores the original policy without changing the stored RDF data. Tokens
+stay out of printed results; native Secret references are inspected by name only.
+This is the source-adapted portable PoC10 slice, not acceptance of every producer
+or of the complete MARE security architecture. Enter verifies cleanup.
+See xref:mare-poc-compositions.adoc[PoC walkthroughs and their remaining gaps].
+
+=== Chapter 3: inspect a change and recover safely
+
+[source,bash]
+----
+task testing:demo:upgrade:present
+----
+
+*Say:* reuse the canonical OPA DOT; the change belongs to stateless composition
+configuration. *Show:* the native upgrade diff, successful stricter policy,
+deliberately invalid Rego, failed rollout and automatic last-known-good recovery.
+The recovered version is `1.1.0`, not the original `1.0.0`; a fresh API decision
+must pass with no pending transaction before the presenter pause appears.
+This does not demonstrate an OPA software-version upgrade, database migration
+or universal stateful rollback. Enter verifies cleanup.
+See xref:upgrade-demo.adoc[the native lifecycle safety boundary and recovery].
+
+=== Optional chapter 4: cross-runtime, four-standard interoperability
+
+[source,bash]
+----
+task testing:demo:docker-kubernetes-four-contracts:present
+----
+
+*Show:* real OpenAPI/HTTP, GraphQL/HTTP, Protobuf/gRPC and AsyncAPI/MQTT exchanges
+from the actual Docker consumer's network boundary to Kubernetes. A controlled
+HTTP-200 value mismatch is rejected, changes the consumer decision, and is then
+restored and freshly verified. Mosquitto is real; the provider and consumer are
+labelled standards-native fixtures, *not* production producer acceptance or MARE
+analytics. See xref:live-multi-runtime-demo.adoc[the protocol and network details].
+
+=== Close with evidence, not a blanket readiness claim
+
+At every pause, the Mermaid graph is the *locked composition*. The new runtime table
+is a timestamped observation; a running container or available controller is
+not API acceptance. Historical probe records keep their own timestamps and age.
+The final application tables come from the separately completed live assertions.
+Use the printed cache/Kubernetes context for further inspection. Never substitute
+a fresh cache when recovering an interrupted run. Enter, Ctrl-C, EOF and timeout
+take the ownership-safe cleanup path; never delete unrelated resources or force
+namespace finalizers. Require the cleanup receipt, not just an empty terminal.
+
+Keep matching rehearsal reports as a clearly labelled fallback. The umbrella
+`task testing:demo` automatically exports the sanitized audience summary and
+prints its path. When using the granular `testing:demo:qualify` task instead,
+export it manually using the exact printed receipt path:
+
+[source,bash]
+----
+task testing:demo:fallback RECEIPT=/absolute/path/to/summary.json
+----
+
+The exporter requires complete, clean-source live and presenter qualification
+and checks linked artifact hashes. It writes only `fallback/summary.json` and
+`fallback/README.md` beside that receipt: fixed step outcomes, source revisions
+and binary/receipt hashes. It does not copy logs, arbitrary API fields, host
+paths, runtime state, tokens or kubeconfig. Keep the parent run directory private.
+The exported result is historical rehearsal evidence, not live service health
+or an independent adopter/producer certification. Do not replay it as a claimed
+live result. For the catalogue-wide appendix, run
+`task testing:contracts:readiness` and consult the
+xref:verification-and-examples.adoc[verification boundaries]. Interface
+declarations, source-derived Contracts, runtime-only brokers, validation-only fixtures,
+stubs and producer doubles do not become production-certified through this demo.
+DOT-Registry and partner/SFC acceptance remain separate integration work.
+
+The existing *Kubernetes and Helm runtime E2E* workflow accepts the optional
+`full_demo_readiness=true` manual input to run the same `task testing:demo`
+entry point. Ordinary pushes retain their focused runtime matrix; the long
+full-demo qualification is explicit. Uploaded reports are redacted evidence,
+not automatically a public live-service dashboard.

@@ -1,0 +1,7 @@
+* xref:dot-design:dots-for-dummies.adoc[DOTs for Dummies]
+* xref:dot-design:dots-in-action.adoc[DOTs in Action]
+** xref:dot-design:tutorial-first-dot.adoc[1. Run your first DOT]
+** xref:dot-design:tutorial-authoring.adoc[2. Create an interface-aware DOT]
+** xref:dot-design:tutorial-composition.adoc[3. Connecting the DOTs]
+** xref:dot-design:tutorial-dashboard.adoc[4. Grow the system with Grafana]
+** xref:dot-design:tutorial-next-steps.adoc[5. Take the pattern further]

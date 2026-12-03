@@ -1,0 +1,15 @@
+/build/
+/.antora-playbook.*.yaml
+/node_modules/
+**/.local/*
+!**/.local/.gitkeep
+__pycache__/
+*.py[cod]
+*.png
+!modules/*/images/diagrams/*.png
+*.html
+*.pdf
+!modules/dot-domain/attachments/dot-domain-reference.pdf
+!modules/dot-domain/attachments/dot-domain-a4.pdf
+.env
+.env.*

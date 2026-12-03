@@ -1,0 +1,345 @@
+= Architecture
+:page-nav_order: 3
+:page-toclevels: 3
+:description: DOT-Design components, ownership boundaries, source-of-truth rules, and resolution flow.
+
+DOT-Design separates reusable component description from deployment-instance
+topology. That separation allows a DOT to be authored and validated once, then
+instantiated in multiple compositions without embedding addresses, credentials,
+or orchestrator-specific connection objects in the DOT aggregate.
+
+The diagrams use a consistent visual language: blue identifies authored or
+persistent artifacts, teal identifies validation and resolution activities,
+amber identifies decisions or incomplete evidence, green identifies successful
+outcomes, and red identifies rejection. Labels and line styles carry the same
+meaning when the documentation is printed without color; dashed lines indicate
+optional, indirect, or evidence-only relationships.
+
+== System context
+
+.DOT-Design system context and runtime support
+ifndef::loader-assembler[]
+image::diagrams/dot-system-context.svg["DOT authoring, validation, composition, lifecycle, and supported runtime mappings",align=center,scaledwidth=100%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/dot-system-context.png["DOT authoring, validation, composition, lifecycle, and supported runtime mappings",align=center,scaledwidth=100%]
+endif::[]
+
+ifndef::loader-assembler[]
+xref:attachment$diagrams/dot-system-context.mmd[View the Mermaid source].
+endif::[]
+
+`DOT-Repository` is the authoritative catalogue of reusable definitions.
+`dotx` is the reference validation, resolution, deployment, and composition
+client. Platform-native systems remain responsible for workload execution and
+live state.
+
+For exact platform/manifest mappings and WASI execution fields, use the
+xref:dot-domain:model-deployment.adoc[runtime and deployment reference]. Model
+membership, adapter support and live runtime qualification are separate facts.
+
+== Source-of-truth boundaries
+
+All portable model definitions originate in `DOT-Domain`, including the
+separate `Composition` aggregate. The existing generation pipeline is
+Java/Jackson/Jakarta constraints → Victools JSON Schemas → quicktype Go input
+bindings. `DOT-Repository/Schema/` stores the generated artifacts; the CLI
+embeds the same Composition schema. There is no independent CLI input model or
+hand-authored production schema to keep in sync. Resolved compositions, locks and runtime
+state are executor representations, not alternative domain definitions.
+
+[cols="2,3,3",options="header"]
+|===
+| Concern | Authoritative source | Explicitly excluded
+
+| DOT identity and supported capability
+| `dot.json`: `id`, `name`, `version`, Skills, and Contracts
+| Composition-local instance names and live state
+
+| Contract semantics
+| OpenAPI, AsyncAPI, Protobuf, GraphQL, or bounded SPARQL query Contract payload
+| Repeated protocol, media, schema, or security fields on a contract-backed Connector
+
+| Logical composition point
+| `Dot.connectors[]`
+| Hosts, URLs, credentials, placement, health, and policy decisions
+
+| Deployable endpoint declaration
+| `Service.ports[]` and `connectorBindings[]`
+| Allocated addresses, forwarded ports, and certificates
+
+| Runtime configuration surface
+| `Service.config`
+| Operator-supplied values already applied to one deployment
+
+| Multi-DOT topology and readiness
+| Composition document edges and `dependsOn`
+| Changes to either participating `dot.json`
+
+| Runtime state
+| Platform-native resources plus private `dotx` composition state
+| Contract or Connector metadata
+|===
+
+== Repository architecture
+
+[source,text]
+----
+DOT-Design
+├── DOT-Domain       Java model and validation
+├── DOT-CLI          independent Go CLI and reference executor
+├── DOT-Repository   DOTs, high-level Skills, and generated Schema (submodule)
+├── DOT-Testing      conformance, composition, interoperability, and E2E evidence
+└── DOT-Docs         Antora sources, UI, playbooks, and generated diagrams
+----
+
+The Maven build contains the `DOT-Domain` Java module. `DOT-CLI` has its own Go
+module and lifecycle. `DOT-Testing` is deliberately outside both module
+hierarchies. `DOT-Repository` is the only admitted source for valid deployable
+DOT definitions used by shared tests. It also owns the generated JSON Schema
+and the optional high-level Skill classification catalogue, avoiding separate
+repositories for assets that evolve with the DOT catalogue.
+
+== DOT aggregate
+
+`Dot` owns the embedded Connectors, Runtimes, deployments and service declarations.
+`Skill` and `Contract` have independent identities; root Contract declarations
+are authoritative while services reference interfaces by ID. A `Composition`
+references reusable DOTs rather than owning copies of them.
+
+The xref:dot-domain:model-identity.adoc#model-Dot[generated Dot reference]
+contains the complete field inventory and example. Java validation mechanics
+belong in xref:dot-domain:index.adoc[the library guide].
+
+[#_contract_anchor_binding_and_edge]
+== Connecting the DOTs: Contracts, Connectors, Bindings and Edges
+
+These four concepts form a resolution chain but have different owners:
+
+.From an authoritative Contract operation to deployed configuration
+ifndef::loader-assembler[]
+image::diagrams/contract-anchor-wire-chain.svg[Contract to Connector to binding to edge resolution chain,align=center,scaledwidth=90%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/contract-anchor-wire-chain.png[Contract to Connector to binding to edge resolution chain,align=center,scaledwidth=90%]
+endif::[]
+
+ifndef::loader-assembler[]
+xref:attachment$diagrams/contract-anchor-wire-chain.mmd[View the Mermaid source].
+endif::[]
+
+* The *Contract* defines the interaction.
+* The *Connector* identifies one logical participation point.
+* The *binding* says which declared service port implements that Connector.
+* The *edge* connects named deployment instances.
+* The optional *materializer* writes a resolved value into configuration that
+  the receiving service has already declared.
+
+See xref:anchors-and-composition.adoc[Connecting the DOTs] for the field
+model, compatibility rules, and examples.
+
+== Runtime and deployment separation
+
+The model separates two orthogonal questions:
+
+[cols="2,2,3",options="header"]
+|===
+| Concept | Field | Answers
+
+| `PlatformEngine`
+| `Runtime.platform.engine`
+| Where does the workload run? For example Docker, Kubernetes, Vagrant, or WebAssembly.
+
+| `ManifestType`
+| `Deployment.manifest.type`
+| How is it deployed? For example Docker image, Kubernetes manifest, Helm chart,
+  Vagrantfile, or WASM module.
+|===
+
+Every manifest type declares its target platform. Runtime validation rejects a
+deployment whose manifest mechanism does not align with its platform.
+
+`Service` is the unit that binds a deployed service to Contracts,
+named ports, Connectors, and supported configuration. Configuration is
+service-scoped; there is no deployment-level shared configuration surface.
+
+[[multi-service-dots]]
+=== One DOT, several services
+
+Use one DOT when a tool's native Compose project, Kubernetes manifest or Helm
+chart deploys several cooperating services. List those services in the selected
+deployment's `services` collection. Each service has its own `config`, ports and
+Connector bindings. You do not need a Composition just to describe the tool's
+internal containers; a Composition selects and connects independently reusable
+DOT instances.
+
+For example, `api` and `worker` may both declare an environment variable named
+`MODE` and a file at `/etc/dot/service.json`. These declarations belong to
+different services and may have different defaults. Within one service, names
+and target paths must be unique. File defaults use the shared HTTPS URL and
+SHA-256 `payload`; sensitive files must not supply defaults.
+
+Composition inputs identify the service explicitly. This fragment changes only
+the worker's environment and the API's file; it does not replace either service's
+other declarations:
+
+[source,yaml]
+----
+deploymentInputs:
+  environment:
+    - service: worker
+      name: MODE
+      value: worker-kubernetes
+  configFiles:
+    - service: api
+      source: ../api-service.json
+      target: /etc/dot/service.json
+----
+
+The file path is relative to the Composition document. Review the complete
+https://github.com/MARE-EU-Project/DOT-Design/tree/main/DOT-Testing/composition/service-workloads[service-to-workload example]
+for the selected DOT, native workload mappings and Secret references.
+
+The executor also needs an unambiguous native destination:
+
+* *Docker Compose:* map each logical service to its Compose service key.
+* *Kubernetes and Helm:* map each service to labels selecting exactly one
+  composition-owned workload, plus the exact container when it has several.
+  Two services may select different containers in the same Pod. Different
+  selectors that resolve to the same workload/container are rejected before
+  service configuration is patched.
+
+Kubernetes configuration resources and Pod volumes distinguish the runtime
+instance, service, complete target path and resource kind. Two paths with the
+same filename must not share a configuration resource. Native Secret references
+remain operator-owned; destroying a DOT does not delete a referenced Secret.
+
+After updating all selected services, dotx requests one configuration-triggered
+restart per distinct native workload. Each operation uses a fresh non-secret
+Pod-template token, so rapid applies do not depend on clock precision. Individual
+Pod-template patches may also trigger native rollouts; apply is not transactional.
+Paused Deployments requiring configuration-file restarts are rejected without automatic resume.
+Containers sharing a Pod also share that workload's restart lifecycle.
+
+Manifest `envFiles` have a different purpose: Docker image defaults use
+`docker run --env-file`; Compose defaults use `docker compose --env-file` for
+project interpolation. They are not per-service configuration declarations.
+Use `services[].config` and service-targeted inputs for that purpose.
+
+These guarantees apply to the supported Compose, Kubernetes and Helm execution
+profiles. They do not imply independent multi-service WASM execution or
+automatic wiring of native storage. Keep storage in the native manifest where
+the selected profile requires it. See
+xref:verification-and-examples.adoc[Verification and examples] for deterministic
+checks and separate live acceptance tasks.
+
+Lifecycle scope remains narrower than configuration scope. For a custom
+Compose project, use its recorded runtime name for `dotx stop` / `start`;
+path-based Compose lifecycle uses the DOT name and may require the manifest's
+interpolation inputs again. Kubernetes path-based stop/start selects a single
+service-derived Deployment. Named Kubernetes/Helm stop/start operates on
+Deployments and restores one replica; it does not manage StatefulSets or
+DaemonSets. The multi-service acceptance below qualifies apply, status, resume
+and destroy, not general stateful recovery.
+
+== Contract resolution
+
+The reference resolver maps a Connector selector to an authoritative Contract element:
+
+[source,text]
+----
+Connector(contractId, selector)
+        |
+        v
+load Contract by case-sensitive ID
+        |
+        v
+standard-specific resolver
+        |
+        v
+identifier + interaction + protocols + media types
+          + input/output schema references + security scheme names
+----
+
+Resolution is read-only. Derived facts are returned to consumers and never
+written back into the Connector. Contractless Connectors already carry their explicit
+direction, protocols, and media types and therefore have no selected Contract
+element.
+
+[#_composition_resolution]
+== Connecting the DOTs: Composition Resolution
+
+The stable Composition v1 executor uses a compile-like pipeline:
+
+.Fail-closed composition resolution pipeline
+ifndef::loader-assembler[]
+image::diagrams/composition-resolution-pipeline.svg["Validation, compatibility, resolution, dry-run, and apply pipeline",align=center,scaledwidth=90%,role=interactive-diagram]
+endif::[]
+ifdef::loader-assembler[]
+image::diagrams/composition-resolution-pipeline.png["Validation, compatibility, resolution, dry-run, and apply pipeline",align=center,scaledwidth=90%]
+endif::[]
+
+ifndef::loader-assembler[]
+xref:attachment$diagrams/composition-resolution-pipeline.mmd[View the Mermaid source].
+endif::[]
+
+. Validate the strict Draft 2020-12 composition shape.
+. Load each local DOT source and verify the pinned textual ID and version.
+. Derive owned Contracts from the selected DOTs and verify their exact IDs.
+. Resolve the exact external Contract owners named by qualified `Connector.contractId` values without copying their
+  declarations or searching other bundles; lock the originating definitions.
+. Select one deployment for every named DOT instance.
+. Resolve Connector references and service-port bindings.
+. Evaluate three-state compatibility: `COMPATIBLE`, `INCOMPATIBLE`, or `UNKNOWN`.
+. For provider-neutral OIDC requirements, verify the supported discovery profile
+  against the actual selected provider Contract. Exact consumers retain strict
+  same-Contract matching; this is not general OpenAPI substitutability.
+. Derive connection endpoints, explicit cross-platform network ownership,
+  parameter values, security status, and materializers.
+. Build a deterministic resolved composition and readiness order.
+. On apply, prepare configuration and delegate workload operations to the
+  existing single-DOT lifecycle adapters.
+
+Resolution may retain `UNKNOWN` with reason codes so missing evidence is visible.
+Apply rejects `UNKNOWN` rather than treating absence of evidence as compatibility.
+
+== Security boundaries
+
+DOT-Design models declarations and explicit grants; it does not infer trust.
+
+* Contract security requirements remain in the Contract.
+* Sensitive deployment values are supplied by reference, not embedded in a
+  composition or persisted as resolved values.
+* OCI capabilities, host namespaces, volumes, and CDI devices require exact
+  DOT declarations and exact operator grants.
+* A configured edge does not prove credential validity, authorization, remote
+  attestation, policy compliance, or network reachability.
+* An `EXTERNAL_GATEWAY` binding records operator ownership and `NONE` cleanup;
+  it does not assert that `dotx` provisioned or verified the gateway.
+* Cross-domain admission decisions belong to deployment or policy systems.
+
+Active traffic and trust evidence must be collected by scenario-specific probes
+after deployment.
+
+== Catalogue and API boundaries
+
+`DOT-Repository` versions reusable definitions and its catalogue metadata in
+Git. `dotx repository` validates and resolves those entries; `dotx compose`
+provides the executable compatibility reference. A future remote catalogue or
+API is free to use another language, framework, storage engine, and transport
+provided it preserves the domain semantics and passes the consumer acceptance
+profile.
+
+`dotx compose` stores private, local lifecycle state under the user's cache
+directory. Per-composition locking prevents concurrent local lifecycle commands
+from racing that state. The current model is therefore explicitly single-host;
+shared orchestration state remains future work.
+
+== Design principles
+
+* Reuse established Contract standards instead of inventing parallel protocol models.
+* Keep stable logical identity separate from runtime location.
+* Make adapters, transformations, privileges, and secret access explicit.
+* Fail closed on ambiguity and missing security evidence.
+* Preserve independently versioned DOT definitions; keep topology in composition.
+* Treat generated resolved compositions and test evidence according to what they actually prove.

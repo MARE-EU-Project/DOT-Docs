@@ -1,0 +1,160 @@
+= Developer demo: reuse, inspect and extend
+:description: A five-minute technical extension showing a reusable real DOT, official Contract provenance, a rejected edge and the path to a MARE contribution.
+
+Use this optional five-minute extension after the
+xref:guided-demo.adoc#presenter-route[10-15-minute presenter route], or during
+technical Q&A. It adds no new live deployment. Run from the DOT-Design checkout
+root with its installed `dotx`, initialized catalogue, Bash and `jq`.
+
+The developer takeaway is: *reuse the product definition, describe the real
+interface, configure a composition, then prove the intended exchange.*
+
+== 1. One real product, several deployment choices
+
+*Ask the audience:* "If two PoCs use Keycloak with different realms and
+deployment platforms, which parts should they share?"
+
+[source,bash]
+----
+include::attachment$demo/developer-tour.sh[tag=inspect]
+----
+
+*Show:* one `Keycloak@26.8.1` identity with Docker Compose and Kubernetes/Helm
+deployment choices in one release `dot.json`. Supported tool releases have
+separate exact release folders in the same product folder. All deployment artifacts must match 26.8.1. PoC-specific
+configuration stays in composition inputs or named deployments, not a cloned
+product identity. The selected `admin-realm-read`
+Connector refers to the Admin REST Contract and its `GET` selector. The
+root Contract declaration identifies the release-specific official raw document
+and SHA-256; source/provenance boundaries remain in the audit. No API definition
+is copied into the Connector.
+
+This bundle declares every owned Contract completely in `dot.json`, using
+`payload.url` for raw HTTPS bytes and `payload.sha256` for integrity. Contracts
+do not need a local directory. Validate online once before using `--offline`;
+the CLI then rechecks cached bytes without downloads. Composition inputs name
+the exact owner, not a copied wrapper. Official documents remain preferred;
+derived specifications and their acceptance limitations remain labelled.
+
+*Explain the boundary:* an inspector reporting a supported deployment is not
+live acceptance of every deployment variant. The PoC10 rehearsal selects
+pinned native Kubernetes deployments `Keycloak@26.8.1` and `APISIX@3.19.0`,
+with composition-owned realms, routes and policy. It does not
+certify every variant or every Admin REST operation. Compare each resolved composition's `dotId`, `dotVersion` and
+`deploymentId` when explaining provenance.
+
+== 2. Show the guardrail, not just the happy path
+
+[source,bash]
+----
+task testing:demo:developer-tour
+----
+
+The task repeats the short inspection, validates the source-adapted three-DOT PoC7 graph, then checks the deliberately
+rejected direct collector-to-scorer edge. Expect:
+
+[source,text]
+----
+EXPECTED REJECTION (exit=1): scoring-api-to-collector mixes Contract-backed and contractless Connectors.
+The source-adapted three-DOT graph validates. These checks do not deploy workloads.
+----
+
+The task itself exits zero only when the positive graph resolves and the
+negative graph returns that specific compatibility diagnostic. Missing
+credentials, a broken checkout, a missing CLI or an unrelated validation error
+are not counted as a successful negative test.
+
+*Say:* "Putting two boxes on a diagram is not an implemented integration. We
+cannot make an undeclared collector interface compatible by drawing a edge."
+At the https://github.com/MARE-EU-Project/PoC7/blob/b32f0df923d9f55dfe51dddd308ce07fec6cdfb7/UBI/netflow_collector.py#L95-L101[pinned source boundary],
+the collector prints flow data rather than
+calling the scorer. This control demonstrates interface admission, not a
+live trust-scoring result or a runtime security test.
+
+The first current rejection is Contract-backed/contractless incompatibility;
+it does not prove that a later undeclared-configuration check ran. After
+implementing a real consumer, declare its supported endpoint configuration,
+Connector and binding, then validate the resulting edge and test the actual call.
+
+== 3. What a PoC developer changes, and what stays shared
+
+[cols="2,3,3",options="header"]
+|===
+| Concern | Owning artifact | Developer action
+| Product capability and interfaces
+| The existing DOT bundle, root Skills/Contracts, Connectors and service bindings
+| Reuse it. Extend the shared definition only when the software genuinely
+  supports an additional capability or interface.
+| API or messaging semantics
+| Official Contract, or an explicitly labelled source-derived Contract
+| Select an existing operation. Do not redefine request/response schemas or
+  invent a consumer implementation in a edge.
+| Deployment choice
+| A selected runtime/deployment already declared by the DOT
+| Choose a supported deployment ID. Add a reusable variant to the product root
+  if a new mechanism is genuinely needed; test that variant.
+| Realm, route, policy, scrape target or configuration file
+| Composition inputs and endpoint materializers
+| Configure the use case without copying or hard-coding the product definition.
+| Credentials and concrete runtime state
+| Secret references and the deployment instance
+| Keep secret values outside reusable public descriptors and presentation output.
+| Reproducibility and proof
+| Reviewed composition lock and executable acceptance harness
+| Inspect the resolved composition, review changed lock inputs, run dry-run checks, then verify
+  the real workload and its cleanup. Commit definitions, not local runtime state.
+|===
+
+The practical contribution sequence is:
+
+. Find the product under `DOT-Repository/DOTs/external/` or `DOTs/internal/`;
+  check its README, source revision and declared gaps.
+. Use official interface documents where available. For MARE-owned code,
+  export or derive the Contract from the implementation and review its limits.
+. Declare the provided/required Connector and the selected deployment's service
+  binding. Ensure the application really reads the declared configuration.
+. Add or update a reusable graph under `DOT-Repository/Compositions/`, with
+  its README, non-secret inputs and reviewed lock. Put synthetic fixtures and
+  live test drivers under `DOT-Testing`, not beside a new duplicate product.
+. Run `dotx validate DOT-Repository`, inspect the locked composition and deployment
+  dry-run, then add a far-end behavioral assertion and success/failure cleanup.
+
+`Skill` is a required high-level capability reference; it is not an API
+operation or a command executor. Connectors and authoritative Contracts describe
+the concrete interoperability boundary.
+
+ifdef::loader-assembler[]
+<<<
+endif::[]
+
+== 4. Show the broader potential without extending the live claim
+
+[cols="2,3,3",options="header"]
+|===
+| Capability | Existing executable evidence | What to say
+| Four Contract standards, 21 selected Channels
+| `task testing:compose:contract-standards`
+| Broader deterministic interface coverage than the four-edge live demo;
+  a compatible resolved composition is not traffic.
+| GraphQL query/mutation/SSE; finite unary and streaming gRPC; MQTT, NATS, Kafka and AMQP 0-9-1
+| `task testing:compose:contract-probes:live`
+| A separate, longer test-producer/broker acceptance suite. Do not start it
+  unexpectedly during a short presentation or claim partner-producer acceptance.
+| Configuration defaults and overrides across six adapters
+| `task testing:compose:runtime-configuration`
+| Docker image/Compose, Kubernetes/Helm, Vagrant and WASI rendering; not proof
+  that every possible DOT runs on every adapter.
+| Repeated multi-service instances and selective cleanup
+| `task testing:compose:service-workloads:live`
+| A separate Compose/Kubernetes/Helm isolation test, not multi-host orchestration.
+|===
+
+Choose one row in response to a technical question rather than reading the
+entire test matrix aloud. The examples demonstrate extension points and tested
+profiles, not automatic protocol conversion, arbitrary networking, complete
+PoC production readiness, a DOT-Registry REST API or joint SFC acceptance.
+
+Continue with xref:anchors-and-composition.adoc[Connecting the DOTs] for
+authoring, xref:verification-and-examples.adoc[Verification and examples] for
+the evidence matrix, and xref:guided-demo.adoc#audience-faq[the audience FAQ]
+for short answers.

@@ -1,0 +1,469 @@
+= Deploy Prometheus with Docker Compose
+:page-nav_order: 2
+:page-toclevels: 3
+:description: Deploy a long-running Prometheus service with a pinned CLI and catalogue, query its API, and clean up.
+
+Use this focused tutorial to run a long-lived service, inspect its API and
+remove its resources. It uses a pinned released CLI and catalogue and is also
+the installation chapter reused by xref:dots-in-action.adoc[DOTs in Action].
+For a first installation check, use xref:quick-start.adoc[Quick Start].
+For the recommended two-tool route, use
+xref:first-composition.adoc[Run your first composition].
+
+Before continuing, prepare the Docker Compose tools listed in
+xref:setup.adoc#requirements[Requirements]. The commands target Ubuntu 26.04
+LTS (amd64) and run on the Docker host in one Bash terminal.
+
+This example runs Prometheus 3.15.1 on port `18909`. Allow time for initial
+image and Contract downloads. Use an isolated development host: the Compose
+manifest publishes unauthenticated HTTP on all host interfaces. Restrict
+access using your host firewall. Cleanup deletes the example's metrics data.
+
+// tag::tutorial-install[]
+== Open a Bash terminal
+
+Use one Bash terminal on the Docker host through cleanup. If you connected
+over SSH, the commands run on that remote host.
+
+== Check before installing
+
+Paste this block as your normal user on the machine where you will run Docker.
+It checks the platform, lists missing commands, and tests access to both Docker
+Engine and its Compose plugin.
+
+// tag::tutorial-preflight[]
+[source,bash]
+----
+(
+  missing=()
+  for tool in bash git curl jq docker mktemp uname; do
+    command -v "$tool" >/dev/null || missing+=("$tool")
+  done
+  if (( ${#missing[@]} )); then
+    printf 'Missing command: %s\n' "${missing[@]}" >&2
+    exit 1
+  fi
+  if [[ "$(uname -sm)" != 'Linux x86_64' ]]; then
+    printf 'This quickstart needs Linux amd64.\n' >&2
+    exit 1
+  fi
+  docker info --format '{{.ServerVersion}}' &&
+  docker compose version &&
+  printf 'Quickstart prerequisites are ready.\n'
+)
+----
+// end::tutorial-preflight[]
+
+Continue when you see `Quickstart prerequisites are ready.`
+
+If a tool is missing, follow its official installation link in
+xref:setup.adoc#requirements[Requirements], then repeat the failed check.
+
+For Docker permission errors, ask the administrator for the intended access
+and rerun `docker info` as your normal user. If Engine responds and
+`docker compose version` fails, install the Compose plugin and rerun the block.
+
+=== Create a setup directory
+
+For a fresh setup, create a private directory under your home directory.
+
+[source,bash]
+----
+DOT_SETUP="$(mktemp -d "$HOME/dot-setup.XXXXXXXX")" &&
+cd "$DOT_SETUP" &&
+pwd
+----
+
+Keep the path printed by `pwd`. If you already finished the quickstart, reuse
+your setup through the book's entry-point instructions.
+
+[#browser-over-ssh]
+=== Browser access from an SSH session
+
+The printed localhost and 127.0.0.1 URLs refer to the machine running Docker.
+If your browser runs on that machine, open the printed URL. If commands run
+over SSH, the terminal API checks still run on the remote machine. To use a
+browser on your own computer, open a second terminal there and forward the
+chosen port through SSH:
+
+[source,bash]
+----
+ssh -N -o ExitOnForwardFailure=yes \
+  -L 127.0.0.1:18909:127.0.0.1:18909 user@host
+----
+
+Replace `user@host` with the same SSH destination used for the lesson. Replace
+both `18909` values if you chose another port. Keep this second terminal open
+and open `http://127.0.0.1:18909` in your local browser. Stop the forward with
+Ctrl-C afterward; keep lesson commands in the original remote Bash terminal.
+The terminal API checks work without a browser. Keep the host firewall
+restriction: a tunnel does not change the deployment's published interfaces.
+
+== Check Git access
+
+Use a Git credential helper or SSH configuration that can read both private
+MARE repositories. See https://mare-eu-project.github.io/DOT-Docs/{page-component-name}/{page-component-version}/dot-cli/installation.html#install-with-go[the Git credential
+setup for Go] for help. Check access from the same terminal:
+
+[source,bash]
+----
+GIT_TERMINAL_PROMPT=0 git ls-remote \
+  https://github.com/MARE-EU-Project/DOT-CLI.git HEAD &&
+GIT_TERMINAL_PROMPT=0 git ls-remote \
+  https://github.com/MARE-EU-Project/DOT-Repository.git HEAD
+----
+
+Expect two lines ending in `HEAD`. If access fails, check your Git credentials
+and ask your MARE project contact to verify your repository access.
+
+ifdef::tutorial-quick-start-cli[]
+== Use the Quick Start CLI
+
+Complete xref:quick-start.adoc[Quick Start] if you have not installed its
+released CLI. Check that the current terminal sees the same binary:
+
+[source,bash,subs="+attributes"]
+----
+command -v dotx &&
+dotx version &&
+test "$(dotx version)" = 'dotx {dot-cli-release-version}'
+----
+
+Keep that executable through cleanup.
+
+== Check out the catalogue for authoring
+
+These lessons need a checkout because you will create local drafts. Reuse an
+existing checkout at the tested commit, or run this block in the new setup
+directory. An existing `REPOSITORY_VERSION` override changes the tested pair.
+Use the same CLI and catalogue throughout the lessons.
+
+[source,bash,subs="+attributes"]
+----
+TESTED_COMMIT={dot-cli-catalogue-ref}
+git clone https://github.com/MARE-EU-Project/DOT-Repository.git &&
+cd DOT-Repository &&
+git checkout --detach "${REPOSITORY_VERSION:-$TESTED_COMMIT}" &&
+git rev-parse HEAD
+----
+
+Retain the printed revision. If resources from an earlier exercise still exist,
+finish cleaning them up with the original CLI, catalogue and Docker context.
+endif::tutorial-quick-start-cli[]
+
+ifndef::tutorial-quick-start-cli[]
+== Install dotx with Go
+
+From your setup directory, install the CLI tag matched to the catalogue below.
+Use the Go toolchain described in xref:setup.adoc#go[Setup]. `GOPRIVATE` applies
+to this command and tells Go to fetch the private MARE module directly. If
+`bin/dotx` already exists, use <<existing-setup>>.
+
+[source,bash,subs="+attributes"]
+----
+test ! -e bin/dotx &&
+mkdir -p bin &&
+GOBIN="$PWD/bin" GOPRIVATE='github.com/MARE-EU-Project/*' \
+  go install github.com/MARE-EU-Project/DOT-CLI/cmd/dotx@v{dot-cli-release-version} &&
+export PATH="$PWD/bin:$PATH" &&
+dotx version &&
+printf 'Keep this CLI directory for recovery: %s/bin\n' "$PWD"
+----
+
+Expected version: `dotx {dot-cli-release-version}`. Keep the setup directory and
+the same shell through cleanup. Continue at <<_check_out_the_catalogue>>.
+
+[#_install_the_released_cli]
+=== Alternative: install the checksummed release binary
+
+If you prefer the prebuilt binary, open the
+https://github.com/MARE-EU-Project/DOT-CLI/releases/tag/v{dot-cli-release-version}[selected GitHub release]
+in your browser. Download `dotx-{dot-cli-release-version}-linux-amd64` and
+`SHA256SUMS` into a directory named `dot-quickstart-download` inside your setup
+directory. From your setup directory, verify the files and install the binary.
+Use <<existing-setup>> if you already installed it there.
+
+// tag::tutorial-fresh-install[]
+
+[source,bash,subs="+attributes"]
+----
+cd dot-quickstart-download &&
+(set -o pipefail; sha256sum dotx-{dot-cli-release-version}-linux-amd64 |
+  grep -Fx -f - SHA256SUMS) &&
+mkdir bin &&
+install -m 0755 dotx-{dot-cli-release-version}-linux-amd64 \
+  "$PWD/bin/dotx" &&
+export PATH="$PWD/bin:$PATH" &&
+dotx version &&
+printf 'Keep this CLI directory for recovery: %s/bin\n' "$PWD" &&
+cd ..
+----
+
+// end::tutorial-fresh-install[]
+
+The checksum must match the downloaded filename and bytes. Continue when
+`dotx version` reports `dotx {dot-cli-release-version}`. Keep the printed bin path
+for recovery. The GitHub release also provides an SBOM and a build manifest.
+
+[[_check_out_the_catalogue]]
+== Clone DOT-Repository from GitHub
+
+From your setup directory, clone the catalogue and select the acceptance
+revision recorded in the CLI release manifest:
+
+[source,bash,subs="+attributes",options="unbreakable"]
+----
+git clone https://github.com/MARE-EU-Project/DOT-Repository.git &&
+cd DOT-Repository &&
+git checkout --detach {dot-cli-catalogue-ref}
+----
+[#existing-setup]
+.Existing or interrupted setup
+[%collapsible]
+====
+If a previous run still owns resources, finish cleanup with its original CLI,
+catalogue and Docker context before changing the setup. Keep existing files.
+To reuse a completed setup, return to its catalogue root with the original
+private `bin` selected on `PATH`. For a Go install, verify the installed module
+tag and catalogue revision:
+
+[source,bash]
+----
+go version -m "$(command -v dotx)" &&
+git rev-parse HEAD
+----
+
+The `mod` line should show `github.com/MARE-EU-Project/DOT-CLI` at
+`v{dot-cli-release-version}` and Git should report `{dot-cli-catalogue-ref}`.
+
+For a checksummed release binary, compare the catalogue revision and the
+installed bytes against the original download:
+
+// tag::tutorial-reuse-binary[]
+[source,bash,subs="+attributes"]
+----
+(
+set -euo pipefail
+test "$(dotx version)" = "dotx {dot-cli-release-version}"
+test "$(git rev-parse HEAD)" = "{dot-cli-catalogue-ref}"
+cd ../dot-quickstart-download
+sha256sum dotx-{dot-cli-release-version}-linux-amd64 |
+  grep -Fx -f - SHA256SUMS
+installed="$(sha256sum "$(command -v dotx)")"
+downloaded="$(sha256sum dotx-{dot-cli-release-version}-linux-amd64)"
+test "${installed%% *}" = "${downloaded%% *}"
+printf 'Matching CLI and catalogue verified.\n'
+)
+----
+// end::tutorial-reuse-binary[]
+
+Expected: `Matching CLI and catalogue verified.` The sibling download path is
+this guide's layout. Use the actual retained download location if yours differs.
+If the checks fail, start in a fresh directory after verifying previous cleanup.
+====
+endif::tutorial-quick-start-cli[]
+// end::tutorial-install[]
+
+Run each block only after the preceding block succeeds, in the same Bash
+terminal from the *DOT-Repository root*. The selected `dot.json` identifies its
+exact Compose document by HTTPS URL and SHA-256 checksum. The CLI does not
+infer a neighbouring Compose file.
+
+== Select and validate
+
+The selection block generates and prints a distinct runtime name. Keep that
+name and the same shell for cleanup. To choose your own name, first run
+`DOT_NAME=my-prometheus-lab` and ensure it belongs only to your run; a random
+default is not permission to adopt an existing project. For a different host port, run
+`export DOTX_HTTP_PORT=18919` before the selection block.
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=select]
+----
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=validate]
+----
+
+Validation checks the schema, official HTTPS OpenAPI Contract and SHA-256,
+Connector selectors, and reusable deployment bindings. Inspection shows deployment
+choices. The exact ID `docker-compose` selects only that mechanism. Dry-run
+prints its commands; it does not prove that a service is running.
+
+[#quickstart-docker-target]
+== Record the Docker target and deploy
+
+[[_deploy_and_verify]]
+Before this fresh run's first deployment, record the effective Docker daemon.
+Keep its printed ID, original private CLI path, cache, instance name, port and
+catalogue path for recovery. Do not recapture an ID to silence a mismatch.
+`docker context show` names the selected context; `DOCKER_CONTEXT` or
+`DOCKER_HOST` can change the effective target. Restore the original connection
+and environment before recovering a run; do not copy credentials into notes.
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=docker-target]
+----
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=deploy]
+----
+
+Wait up to 60 attempts (each HTTP attempt has a two-second timeout), then verify
+the service's build-information API and version:
+
+[%unbreakable]
+--
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=verify]
+----
+--
+
+Expected: `Prometheus Server is Ready.`, `true` from `jq`, then
+`Verified: Prometheus 3.15.1 answered its official API.` and your browser URL.
+Check runtime status:
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=status]
+----
+
+Expect a running workload. Open `http://localhost:18909` (or your chosen port)
+to view Prometheus. If your browser is on another computer, follow
+<<browser-over-ssh>>.
+
+The `build-information` Connector selects the official OpenAPI operation whose
+server prefix produces `/api/v1/status/buildinfo`. The `promql-query-api`
+Connector selects query operations; both bind to the deployed service's `http`
+port. Its `scrape-target` requirement references Node Exporter's metrics
+interface; this first example does not connect another DOT as a scrape target.
+
+The pinned image's default configuration starts the service. The descriptor
+declares a Compose-managed `prometheus-data` volume. Data survives container
+restarts until the volume is deleted.
+
+== Clean up
+
+[WARNING]
+====
+For Compose, `dotx destroy` runs `down --volumes`: it deletes this instance's
+containers, network, and named volume, including collected metrics. Use the
+same `DOT_NAME` as deployment. Never target another user's instance.
+====
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=cleanup]
+----
+
+The final checks succeed silently. If interrupted, restore your original
+selection variables and repeat cleanup. Before closing the shell, note the
+printed instance name, catalogue checkout, private CLI path, cache, Docker
+daemon ID and selected port. To recover that
+same run in a new shell, set `DOT_NAME` to its original value and
+`DOTX_HTTP_PORT` to its original port, change to that same catalogue checkout,
+restore the recorded `DOTX_TUTORIAL_DOCKER_ID` and private CLI `bin` on `PATH`,
+then repeat selection and cleanup. Do not rerun the fresh target-recording block. Do not accept a newly generated
+name for cleanup. Retain the original CLI, cache and Docker context until cleanup
+is verified. xref:dots-in-action.adoc[DOTs in Action] saves these
+values in a private session file. Downloaded images remain cached.
+
+[#_next_connect_existing_dots]
+== What next?
+
+Your first run is complete once cleanup is verified with the original binary,
+catalogue and Docker context. Choose a next step:
+
+[cols="2,4",options="header"]
+|===
+|You want to… |Start here
+|Understand how the pieces fit together
+|xref:dots-for-dummies.adoc[DOTs for Dummies] explains the model without requiring
+an installation.
+|Create your own DOT
+|xref:tutorial-first-dot.adoc#tutorial-entry[Lesson 1's entry-point instructions]
+set up the Next source CLI and matching catalogue in a private learning
+workspace. Then author a definition in Lesson 2 of
+xref:dots-in-action.adoc[DOTs in Action].
+|Connect existing DOTs on Docker
+|Switch to the tested source CLI using xref:quick-start.adoc[Quick Start], then
+xref:first-composition.adoc[run your first composition]. The source CLI
+retrieves the matching catalogue.
+|Use a different runtime
+|Install the tools required by your selected deployment and
+xref:adopting-dot.adoc#_check_the_selected_deployment_without_starting_it[check its prerequisites].
+|Explore authenticated APIs or contribute code
+|xref:contributor-guide.adoc#_validate_and_inspect_a_composition[The contributor
+composition preview] uses a full source checkout and its development CLI.
+The guide covers the additional toolchain and links to live operator scenarios.
+|===
+
+Finish cleanup before changing binaries, catalogues or Docker contexts.
+
+== Troubleshooting
+
+// tag::tutorial-troubleshooting[]
+[cols="2,4",options="header"]
+|===
+| Symptom | Action
+| Install or clone returns 404/403
+| Repeat the Git access checks. Verify the account, Git credentials and
+organization SSO authorization if required. Check browser access to the release
+if you chose the prebuilt binary.
+| CLI missing or wrong version
+| Check `command -v dotx`; restore the original recorded private `bin` first on
+`PATH`. Do not install another binary while cleanup is unresolved.
+| Docker permission denied
+| Check `docker info` as your user. Ask the administrator for the intended
+Docker access, then log in again. Docker group access grants host-level power.
+| Compose unavailable
+| Install the Compose plugin/package for your Docker distribution and verify
+`docker compose version`. The legacy `docker-compose` executable is insufficient.
+| Port already allocated
+| Clean up the failed example, select a free `DOTX_HTTP_PORT`, and deploy again
+with the same name and explicit `--env` override. Book readers must also
+xref:tutorial-first-dot.adoc#tutorial-change-ports[save revised ports in the existing session]
+before redeploying. Quickstart readers must update their recorded port.
+| Docker target is missing, changed or unreachable
+| Restore the original Docker connection/context and environment, then compare
+its daemon ID with the recorded one. Do not replace the recorded ID to bypass
+the check. For an incomplete older receipt, recover the original context with
+the operator before lifecycle commands; do not adopt an arbitrary current daemon.
+| Contract download or digest check fails
+| Check network/proxy access to the declared URL. Never bypass its digest.
+Private raw GitHub URLs require `MARE_READ_ONLY_TOKEN` or `GITHUB_TOKEN`;
+Git credentials do not supply those to `dotx`. Use `--offline` only with
+matching documents already in the verified local cache.
+| Readiness or version fails
+| Use the instance-scoped logs below and `dotx ps --all`, check the selected
+image/port, then clean up. No local Compose file is required for this diagnostic.
+| Interrupted cleanup
+| Restore the original name and catalogue path, repeat cleanup, and inspect
+resources carrying `com.docker.compose.project=$DOT_NAME`.
+|===
+
+=== Read only this instance's logs
+
+Keep the original `DOT_NAME`. This block discovers containers by their Compose
+project label and reads bounded logs. It works from the catalogue checkout:
+`docker compose -p ...` alone would not locate the descriptor's downloaded
+Compose document. No resources are changed or removed.
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=diagnose]
+----
+
+If Docker access fails or no matching container is found, the block fails;
+it does not query another instance. Use the same lesson's cleanup command and
+retain the original context until cleanup is verified.
+// end::tutorial-troubleshooting[]
+
+Download xref:attachment$quickstart/prometheus.sh[the shared command blocks].
+Contributors rehearse them from DOT-Design with
+`task testing:quickstart:dry-run` or the opt-in `task testing:quickstart:live`.

@@ -1,0 +1,48 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="{{{siteRootPath}}}">{{site.title}}</a>
+      <div class="theme-control" hidden>
+        <label class="theme-label" for="color-theme">Theme</label>
+        <select id="color-theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="{{{siteRootPath}}}">Documentation</a>
+        <a class="navbar-item" href="https://mare6g.eu/" target="_blank" rel="noopener">MARE project</a>
+        <a class="navbar-item" href="https://mare6g.eu/pocs/" target="_blank" rel="noopener">PoCs</a>
+        <a class="navbar-item" href="https://github.com/MARE-EU-Project/DOT-Design" target="_blank" rel="noopener">Source</a>
+        <div class="navbar-item">
+          <span class="control">
+            {{#if page.component.name}}
+            {{#if page.attributes.book-pdf}}
+            <a
+              class="button is-primary"
+              href="{{{siteRootPath}}}/{{page.component.name}}/{{page.version}}/_exports/{{page.attributes.book-pdf}}.pdf"
+              download="{{page.attributes.book-pdf}}.pdf"
+              title="Download {{page.attributes.book-title}} as PDF"
+            >Download book PDF</a>
+            {{else}}
+            <a
+              class="button is-primary"
+              href="{{{siteRootPath}}}/{{page.component.name}}/{{page.version}}/_exports/{{page.component.name}}-{{page.version}}.pdf"
+              download="{{page.component.name}}-{{page.version}}.pdf"
+              title="Download {{page.component.name}} {{page.version}} as PDF"
+            >Download PDF</a>
+            {{/if}}
+            {{/if}}
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

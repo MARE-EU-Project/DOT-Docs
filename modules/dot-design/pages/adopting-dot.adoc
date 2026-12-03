@@ -1,0 +1,213 @@
+= Adopting DOT
+:description: Choose compatible artifacts, author with generated schemas, check prerequisites safely and measure independent onboarding.
+
+DOT connects reusable component descriptions, authoritative API Contracts,
+deployment choices and explicit composition edges. It does not replace OpenAPI,
+AsyncAPI, Protobuf, GraphQL, Docker Compose, Helm or Kubernetes. Start by
+reusing a complete catalogue bundle, not by inventing a new descriptor.
+
+== Choose a compatible set
+
+* *Start with the released CLI.* xref:quick-start.adoc[Quick Start] installs
+the verified Linux amd64 binary. Then xref:first-composition.adoc[run your first composition]
+using the pinned catalogue snapshot retrieved by `dotx` through GitHub CLI.
+* *Try Docker Compose.* The xref:getting-started.adoc[released Prometheus walkthrough]
+gives the exact CLI and catalogue pair and uses Docker with the Compose plugin.
+* *Develop the framework or catalogue.* Use the matching submodules from one
+DOT-Design checkout. Start with the xref:contributor-guide.adoc[contributor guide].
+
+Use the documentation version selector to switch between *Next* and released guides.
+
+*Selected release baseline:* CLI `v{dot-cli-release-version}` includes
+`dotx compose new` for the supported Linux-amd64 profile. Its release
+manifest selects the catalogue for that release’s model. It does not certify every producer or catalogue entry.
+For the official demo, use the submodules
+pinned by one clean DOT-Design commit, run `task testing:demo`, and retain its
+exact checkout revisions and binary SHA-256. Do not mix the latest release
+binary with the current catalogue. See xref:guided-demo.adoc#official-demo-route[the source-qualified demo route].
+
+[cols="1,2",options="header"]
+|===
+| Artifact | Compatibility rule
+| Published CLI binary
+| Use its immutable release tag, checksum, acceptance manifest and matching
+catalogue revision. The xref:getting-started.adoc[released quickstart] pins
+that catalogue explicitly; do not substitute current `main`.
+| Source-built CLI
+| Use the exact DOT-CLI and DOT-Repository submodules pinned by the DOT-Design
+checkout. `dotx version --verbose` identifies the revision and modified state.
+The source version label alone does not identify its capabilities.
+| DOT definition and Contract versions
+| These describe the component and interface, not the CLI release. Keep stable
+IDs, select exact DOT versions and review changed payload hashes and locks.
+| Composition v1
+| `apiVersion: dot.mare6g.eu/v1` selects the portable Composition input model.
+It does not imply support for every adapter, probe or future extension.
+|===
+
+Current source supports textual Skill/Contract IDs and exact Contract standard
+spellings `OpenAPI`, `AsyncAPI`, `Protobuf`, `GraphQL`, plus `SPARQL` in
+0.4.0; `format` retains its
+separate uppercase vocabulary. Use this checkout's pinned CLI for current
+catalogue work and its bundle-aware prerequisite check. Do not silently
+rewrite IDs, spelling, manifests or reviewed locks to make mismatched artifacts
+appear compatible. Follow the pinned source route in the
+xref:contributor-guide.adoc[contributor guide] for current catalogue work.
+See xref:compatibility.adoc[the compatibility and migration policy] for
+intentional spelling/identity boundaries, release-version rules and preservation
+of existing files, Connector IDs and reviewed locks.
+
+The native SPARQL addition uses a pinned W3C Service Description in
+`N_TRIPLES` with standard version `1.1`; OpenMetrics remains an OpenAPI response
+format. See xref:authoring-anchors.adoc#native-query-and-metrics-profiles[the native profiles]
+for query, media, provenance and acceptance limits. The published v0.3.0
+binary remains unchanged.
+
+Current source also distinguishes owned Contract declarations, explicit external
+Connector references and provider-neutral OIDC requirements. Consumer bundles no
+longer carry producer Contract copies. An external reference requires its exact
+originating DOT in the selected catalogue; missing dependencies fail validation,
+including offline validation. See xref:anchors-and-composition.adoc[Connectors and
+composition] for syntax, resolution and the deliberately narrow OIDC profile.
+
+== Edit with the actual model schema
+
+Opening the DOT-Design root in VS Code associates `dot.json` with
+`DOT-Repository/Schema/schema.json`; opening the standalone DOT-Repository root
+uses `Schema/schema.json`. Both checkouts include workspace associations.
+JSON editing uses the built-in language service. For YAML compositions, enable
+the recommended Red Hat YAML extension; its workspace association uses the
+generated `composition-v1.schema.json`. No DOT-specific editor plugin is needed.
+
+For other editors, associate those same *local* files with `dot.json` and
+`composition.yaml`, respectively. Use a matching pinned catalogue rather than
+a mutable remote schema. The generated schemas provide field descriptions,
+allowed values and structural validation without a Java runtime. Do not add
+an editor-only `$schema` property to DOT definitions: use editor configuration
+instead, preserving the portable document shape.
+
+Editor validation is only the first check. It cannot replace bundle-local
+Contract integrity, Connector selector resolution, catalogue identity checks or
+locked composition validation. Run `dotx validate` and the applicable local
+CI Tasks before committing. There is no automatic migration or lock repair.
+
+For guided creation, xref:dot-cli:authoring.adoc[author an owned OpenAPI interface]
+with the same generated Contract model and existing verifier. The actual tool
+release is explicit; the wizard can generate provided Connectors and service-port
+bindings without copying a dependency Contract or inferring live acceptance.
+Raw-URL import can construct that declaration without hand-writing Contract JSON;
+its computed digest pins downloaded bytes, not upstream authority.
+
+== Check the selected deployment without starting it
+
+Install the prerequisites for the deployment you want to run. Docker image
+deployments use a reachable Docker Engine. For Vagrant, use the Vagrant,
+`vagrant-libvirt`, libvirt and KVM setup on your local execution host. For
+Kubernetes, install `kubectl` and configure access to a cluster. Helm deployments
+also require Helm. On supported Ubuntu systems, `dotx tool install --help` lists
+installer options. Use `dotx tool check docker compose` or
+`dotx tool check vagrant` to check the selected tools.
+
+Use the matching source CLI and catalogue submodules from one DOT-Design
+checkout. Run this block from its `DOT-Repository` directory and compare the
+printed revisions with that checkout’s pins:
+
+[source,bash]
+----
+dotx version --verbose &&
+git rev-parse HEAD &&
+PROMETHEUS_JSON="$(dotx repository resolve Prometheus@3.15.1 --repository .)" &&
+PROMETHEUS_BUNDLE="$(dirname -- "$PROMETHEUS_JSON")" &&
+dotx validate "$PROMETHEUS_BUNDLE" --repository . --profile reusable &&
+dotx tool check --dot "$PROMETHEUS_BUNDLE" --deployment docker-compose
+----
+
+Exact identity resolution works with the released and product/version layouts. For a standalone bundle outside a catalogue add
+`--schema /path/to/matching/Schema/schema.json`.
+
+Online validation prepares the verified cache. The tool check requires an *exact deployment ID*, validates the bundle offline
+with the ordinary validator, and checks only that adapter's prerequisites:
+
+[cols="1,2",options="header"]
+|===
+| Manifest | Prerequisites checked
+| `DOCKER_IMAGE` | Docker CLI and daemon
+| `DOCKER_COMPOSE` | Docker CLI/daemon and Compose plugin
+| `KUBERNETES_MANIFEST` | kubectl and selected cluster
+| `HELM_CHART` | kubectl/cluster and Helm cluster access
+| `VAGRANTFILE` | Existing Vagrant/libvirt/KVM readiness checks
+| `WASM_MODULE` | Wasmtime installation
+|===
+
+Expected Compose output includes `Definition: validated offline`,
+`docker: ready=true` and `compose: ready=true`. Every applicable tool is checked
+even when another fails. During the tool check, cached payloads are verified. No downloads, installation, cluster startup or
+workload changes occur. Missing or tampered local Contracts fail before tool
+checks. Warm a bundle's verified Contract assets through the ordinary online
+validation path separately if necessary; do not bypass a digest mismatch.
+
+Add `--json` to the tool check for machine-readable output. JSON has `formatVersion: 1`, `ready`, `validated`, selected `deployment` and
+`manifestType`, ordered `checks`, shared validator `diagnostics` and an explicit
+`evidence` scope. Check exit status as well as the report: 0 means checks passed,
+1 means validation/tool failure, 2 means usage error. Ordinary JSON failures
+leave stderr empty; raw subprocess output and configuration values are withheld.
+
+`ready` applies *only to these checks*. Instance inputs and permissions,
+available images, free ports, artifact reachability, storage and live API
+behavior still need their own checks. This is neither deployment authorization
+nor production certification. Continue with the
+xref:getting-started.adoc[first DOT] or xref:guided-demo.adoc[composition demo]
+using that walkthrough's compatible artifact set.
+
+== Integrate without duplicating the model
+
+All portable inputs are owned by DOT-Domain: consume its generated
+`Schema/schema.json`, `Schema/composition-v1.schema.json` and
+`Schema/models/*.schema.json`. Do not maintain a competing schema, struct model
+or copied Contract operation catalogue. Executor resolved compositions, locks and runtime state
+are CLI concerns rather than portable domain inputs.
+
+DOT, Skill and Contract identities are case-sensitive textual IDs; legacy
+UUID-shaped strings remain accepted. Catalogue DOT IDs use `<name>@<tool-release>`;
+Contract IDs use `<origin-DOT.id>::<standard>::<name>` with canonical standard spelling.
+Every DOT must reference at least one meaningful Skill. Connectors use exact DOT-local
+kebab-case IDs (explicit legacy UUID strings remain readable); Composition
+ownership identities remain UUIDs. A DOT name or version change therefore changes its
+catalogue identity; update composition pins and regenerate reviewed locks.
+IDs are not a replacement for the raw Contract URL plus SHA-256.
+The xref:integration-handoff.adoc[integration handoff] and
+xref:verification-and-examples.adoc[executable acceptance profiles] document
+cross-reference, conservative compatibility and runtime boundaries.
+
+== Independent onboarding trial
+
+Use this checklist with three developers who did not implement DOT. The targets
+below are proposed usability goals, not measured results or acceptance claims.
+
+Download the xref:attachment$onboarding-trial-template.md[unfilled trial record]
+for each participant. Keep release and current-source attempts separate; record
+pre-cached assets, maintainer setup, cold-download time, every intervention and
+cleanup. The template deliberately contains no enrolled participants or measured
+results. A maintainer's automated rehearsal does not fill these blanks.
+
+. Give each participant repository access, a supported Ubuntu amd64 host with
+Docker, and the xref:quick-start.adoc[Quick Start] link. Record exact revisions
+and whether images or Contracts were already cached.
+. Ask them to install dotx, run Hello World and follow
+xref:first-composition.adoc[Run your first composition] through the successful
+scrape and verified cleanup. Target: ten minutes of hands-on work. Record
+downloads separately.
+. Using the current-source route, ask them to inspect another deployment,
+explain one Contract/Connector/edge, introduce an invalid reference, interpret the
+diagnostic and repair it. Record every undocumented intervention.
+. Check cleanup removed only their test-owned resources. Never remove another
+participant's workloads, volumes or forwards.
+. Keep redacted receipts, timings, failed commands and documentation gaps.
+Turn reproducible defects into regression tests; do not count coaching as
+independent success. No participants have been enrolled or trials performed
+by adding this checklist.
+
+An independent implementation/conformance exercise is a separate next step:
+internal test coverage and a successful CLI demo do not establish adoption by
+another team. Licensing, governance and security-response decisions also need
+the project owners' approval; this guide does not grant new reuse rights.

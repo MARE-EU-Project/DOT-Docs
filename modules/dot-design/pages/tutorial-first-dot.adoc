@@ -1,0 +1,266 @@
+= 1. Run your first DOT
+:page-pagination!:
+:page-book-pdf: dots-in-action
+:page-book-title: DOTs in Action
+:description: Install one matching binary and catalogue, run Prometheus, verify its official API and clean up.
+
+Your first result is a running Prometheus service whose API reports the expected
+version. Start with reuse; you will author your own definition in Lesson 2.
+
+ifndef::loader-assembler[]
+Keep xref:dots-for-dummies.adoc[DOTs for Dummies] nearby for explanations of
+the models introduced in these lessons.
+endif::[]
+
+*Goal:* deploy one existing DOT, verify its real API and remove only your instance.
+*You will learn:* tool identity, explicit deployment selection and the difference
+between a preview and a running service.
+
+You need the prerequisites and isolated development host described in
+xref:dots-in-action.adoc[DOTs in Action]. Run each Bash block only after the previous
+one succeeds. Keep the same terminal throughout the lessons.
+Parenthesized command blocks stop on errors inside their own shell; they do not
+close your terminal. A failed block is a stopping point, not permission to
+continue to deployment.
+
+[#tutorial-entry]
+== Choose your entry point
+
+*Already completed a deployment exercise?* First verify its cleanup with its
+original CLI and catalogue. These lessons use the CLI and catalogue from the selected release.
+Keep any earlier setup intact for recovery.
+
+*Starting here, or coming from Hello World?* Use a new setup directory below.
+The catalogue checkout is for authoring local drafts; ordinary `dotx run` and
+named composition commands do not require this manual clone.
+
+:tutorial-quick-start-cli:
+include::page$getting-started.adoc[tag=tutorial-install]
+:tutorial-quick-start-cli!:
+
+[#tutorial-workspace]
+== Make a private learning workspace
+
+[[_make_a_private_learning_workspace]]
+You are now in the *matching DOT-Repository checkout root*. The catalogue stays
+unchanged: exercises go in a new directory under your home directory. Save the
+printed path. If ports `18909`, `19041` or `13000` are occupied, stop and select
+unused ports before the corresponding live lesson.
+To use different ports throughout, set `DOTX_HTTP_PORT`, `TUTORIAL_PORT` and
+`DASHBOARD_PORT` to unused values before the workspace block; it saves your choices.
+Use those chosen ports in browser links instead of the displayed defaults.
+
+.Optional: inspect the default ports
+[%collapsible]
+====
+If `ss` is available (the distribution's `iproute2` package), run:
+
+[source,bash]
+----
+ss -ltn '( sport = :18909 or sport = :19041 or sport = :13000 )'
+----
+
+Rows below the header identify TCP listeners on those ports. No rows means none
+were listed only when there was no permission or connection error. This is a
+check at that moment, not a reservation. If unavailable, ask the administrator
+for the intended listener check. Use the port-conflict recovery if binding fails.
+====
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=workspace]
+----
+
+`repository resolve` finds an exact tool release. `LAB` holds your private drafts;
+it is not another catalogue root. `DOT_NAME` distinguishes this first deployment
+from someone else's instance. The saved `session.bash` contains paths and names,
+not credentials. After closing the terminal, source *your own* saved file to
+restore these variables before cleanup; do not create a new workspace instead.
+
+== Inspect before running
+
+[source,bash,options="unbreakable"]
+----
+include::attachment$tutorial/commands.sh[tag=first-check]
+----
+
+Expected: validation succeeds, inspection lists deployment choices, and dry-run
+shows a Docker Compose command. Nothing has started yet.
+
+The tool is Prometheus; `docker-compose` is the exact deployment ID. Choosing a
+different deployment does not create a different tool identity. Its definition
+already contains the pinned Compose document and image references; a random
+Compose file beside `dot.json` is not a deployment source.
+
+Here is what Docker will do in this example. An *image* is the downloaded
+package containing Prometheus and what it needs to run. A *container* is a
+running instance of that image. The *Compose document* describes the services,
+network and storage to create together. This deployment stores its metrics in a
+*named volume*, separately from the container. Publishing a port connects
+Prometheus's service port `9090` to your chosen host port (`18909` by default),
+so a browser or `curl` on your machine can reach it. The cleanup step deletes
+this lab's metrics volume; the downloaded image stays cached.
+
+== Get a real response
+
+If deployment or verification fails, use the cleanup block below before retrying.
+Keep the original binary, instance name and cache until cleanup is verified.
+Before the first live deployment, record and save the original Docker daemon:
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=docker-target]
+----
+
+The saved ID checks which daemon actually receives lifecycle commands, even if
+Docker context/environment selection changes. Repeat capture only for this
+fresh unstarted workspace; an existing recorded ID must match and is never
+replaced. A failed check requires restoring the original connection.
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=first-run]
+----
+
+Wait for readiness, then check the official build-information operation:
+
+[source,bash]
+----
+include::attachment$quickstart/prometheus.sh[tag=verify]
+----
+
+Expected: `Prometheus Server is Ready.`, `true`, then a `Verified:` message
+confirming Prometheus `3.15.1` and printing its browser URL. The loop is bounded: up to
+60 attempts, each with a two-second HTTP timeout and a one-second pause.
+Open the printed URL (http://127.0.0.1:18909[Prometheus] with the default port).
+For a browser on another computer, use <<browser-over-ssh>>.
+
+You have verified an actual service response, not just a valid definition.
+The selected Connector names an operation; its Contract describes that operation;
+the service binding identifies the listening port.
+
+== Stop and verify cleanup
+
+[WARNING]
+====
+This Compose deployment's destroy operation removes its named metrics volume.
+The data is disposable. Do not use another person's instance name.
+====
+
+[source,bash,options="unbreakable"]
+----
+include::attachment$tutorial/commands.sh[tag=first-stop]
+----
+
+Expected: the instance stops and the three successful leftover queries print
+`Cleanup verified: Prometheus containers, network and volumes are absent.`
+Images remain cached. Keep `LAB` and the same terminal for the next lesson.
+
+[#resume-tutorial]
+== Resume or retry without losing your work
+
+Paste the exact `source .../session.bash` command printed by the workspace block.
+Source only your own saved file. Then verify the original binary and restore its
+PATH before continuing:
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=resume]
+----
+
+The saved session restores the repository, ports, instance name and cache
+location. A recorded Docker ID must also match the current daemon. A fresh
+session without a recorded runtime target can resume declaration work only;
+its live blocks require the target-recording step first. A missing ID field is
+an incomplete older receipt, not permission to adopt the current daemon.
+If the binary or Docker check fails, stop and recover the original
+CLI before managing existing resources. Passwords are never saved: for a running
+Grafana instance, repeat Lesson 4's
+xref:tutorial-dashboard.adoc#tutorial-grafana-password[password prompt] with the
+original lab password. Choose a new value only after that instance is cleaned up.
+
+[#tutorial-change-ports]
+=== Change a port after cleanup
+
+Keep an existing run's actual ports until its cleanup is verified. After
+cleanup, source your own session and run the resume check. Set the replacement
+port, then save that choice before deploying again. Do not rerun workspace
+creation or change the instance name, binary, catalogue or cache.
+
+For example, choose the replacement port in the current shell:
+
+[source,bash]
+----
+DOTX_HTTP_PORT=18919
+----
+
+Then save the current choices atomically in the existing session:
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=save-session]
+----
+
+Expected: `Saved the current ports in your existing session.` The same step
+preserves later `TUTORIAL_PORT` and `DASHBOARD_PORT` changes when applicable.
+After resuming, print the chosen port and confirm it matches the retry. Do not
+save passwords, change the original binary/cache or recapture a Docker ID to
+bypass a mismatch.
+
+[cols="2,4",options="header"]
+|===
+|What already exists |Safe next action
+|`base/dot.json` or `prometheus/dot.json`
+|Validate and inspect the existing file. Do not rerun its creation block over
+your edits. Complete missing edits in your editor, then validate again.
+|`prometheus.yml`, Grafana inputs or a candidate
+|Open and review the existing file. Creation blocks refuse replacement; they
+do not reset an exercise for you. An incomplete, empty directory may be removed
+with `rmdir` before retrying; never delete a directory containing your work.
+|`composition.yaml` or `dashboard.yaml`, with its reviewed lock
+|Use the original file and `dotx compose status` with the restored repository.
+After an interrupted apply, use that lesson's destroy command before retrying.
+Do not create another UUID or regenerate a lock to adopt leftover resources.
+|A successful destroy and verified cleanup
+|Runtime state is gone; `COMPOSITION_STATE_MISSING` is expected. That missing
+record alone does not prove resource absence. Keep the learning files rather
+than rerunning creation blocks. For compositions, require the
+xref:dots-in-action.adoc#composition-completion-gate[native cleanup verification]
+before starting another live graph.
+|===
+
+If cleanup fails or Docker cannot be queried, cleanup is *unverified*. Keep the
+original files, cache and binary, restore Docker access, and retry the same
+cleanup command. Do not prune unrelated resources.
+
+If a command failed, use the troubleshooting table and instance-scoped log
+instructions below. Never change a digest just to get past a validation error.
+
+[#tutorial-troubleshooting]
+=== Troubleshoot this lab
+
+The log block below is for this lesson's standalone Prometheus instance, using
+its original `DOT_NAME`. For a composition, retain that graph's draft, lock and
+cache and follow its lesson's recovery instructions instead.
+
+include::page$getting-started.adoc[tag=tutorial-troubleshooting,leveloffset=+1]
+
+== Checkpoint
+
+Continue when you have:
+
+* Seen the official API report Prometheus `3.15.1`.
+* Seen the explicit cleanup-verification message.
+* Saved your private workspace path and kept the original CLI and cache.
+
+.Explain it back: what did the dry-run prove?
+[%collapsible%unbreakable]
+====
+It checked and previewed the selected deployment without starting the service.
+The later API call established the running service's response and version.
+Successful cleanup established that this standalone run's resources were gone.
+These are three separate observations.
+====
+
+*xref:dots-for-dummies.adoc[Previous: DOTs for Dummies]* · *xref:dots-in-action.adoc[All lessons]* ·
+*Next: xref:tutorial-authoring.adoc[create a real DOT and understand its model].*

@@ -1,0 +1,596 @@
+= Verification and examples
+:page-nav_order: 5
+:page-toclevels: 3
+:description: Test layers, evidence levels, conformance commands, and MARE PoC-derived DOT composition scenarios.
+
+DOT-Design keeps model correctness, composition resolution, deployment dry-runs, and
+live behavioral acceptance as separate evidence levels. A passing lower level
+never implies a higher one.
+
+== Evidence model
+
+[cols="1,3,3",options="header"]
+|===
+| Level | Demonstrates | Does not demonstrate
+
+| Model and schema conformance
+| `dot.json` shape, Bean Validation constraints, stable references, selectors,
+  service-port bindings, and generated-model compatibility
+| Contract payload resolution or multi-DOT topology
+
+| Contract resolution and compatibility
+| Selected operations exist and normalized semantic, interaction, protocol,
+  media, schema, and security facts can be evaluated conservatively
+| Runtime reachability or valid credentials
+
+| Composition validation and resolved composition
+| Pinned DOTs, edges, endpoints, materializers, parameters, grants, and
+  readiness ordering resolve deterministically
+| Successful deployment
+
+| Lifecycle dry-run
+| The reference executor accepts the supported profile and renders runtime
+  actions without writing composition state
+| Workload startup or traffic
+
+| Source-adapted E2E
+| Pinned upstream logic or artifacts execute behind explicit test adapters and
+  satisfy the assertions documented by that scenario
+| Unmodified partner runtime, production infrastructure, or full PoC acceptance
+
+| Live production acceptance
+| The intended workloads, network, identity, policy, and Contract operations
+  work in the target environment
+| Nothing beyond the probes and acceptance criteria actually executed
+|===
+
+[#catalogue-readiness]
+== Read catalogue readiness correctly
+
+Catalogue validity, interface completeness and live acceptance are separate
+results. A green repository workflow validates declarations and renders locked
+compositions; it does not deploy every DOT or certify production readiness.
+
+[cols="2,3",options="header"]
+|===
+| Result | Interpretation
+| Base/reusable validation
+| Checks definition structure, exact references, verified Contract bytes and
+applicable bindings. It permits explicitly lower-evidence runtime-only entries.
+| `INTERFACE_PROFILE_PASSED`
+| Passes `--profile interoperable` for declared Connectors and exposed ports. This
+is not live producer acceptance or proof of complete API coverage.
+| `INTERFACE_GAP`
+| Lacks machine-readable coverage required by that strict profile. It is not
+automatically a broken deployment or proof that no upstream specification exists.
+| Live receipt
+| Records only the tested workloads, revisions, assertions and cleanup outcome.
+It does not qualify other deployments or the whole catalogue.
+|===
+
+Also distinguish *official Contracts*, *source-derived Contracts*, *runtime-only
+components and brokers*, *planning definitions and stubs*, and *test fixtures,
+adapters and producer doubles*. Official provenance does not establish runtime
+behavior; source-derived documents need producer review; a broker's protocol
+does not define application message semantics. Do not fabricate a Contract for
+a client-only worker or planning API just to turn a profile result green.
+An ownership folder is not an evidence level.
+
+Every current catalogue DOT README includes an expandable interface inventory:
+owned Contracts, provided and required Integration Points, exact operation
+selectors and service-port bindings. The
+https://github.com/MARE-EU-Project/DOT-Repository/blob/main/CONTRACT-INTERFACES.md[complete interface inventory]
+links all bundles, including entries with missing Contracts. It is generated
+from `dot.json`; it is not a second catalogue index or a qualification result.
+Required dependencies do not document a component's exposed APIs. An explicitly
+implemented external interface retains its original Contract ID and origin.
+
+Grafana now includes its release-matched official HTTP OpenAPI declaration,
+with health and data-source-list Integration Points bound to port 3000. Its
+browser UI and consumed Prometheus/Elasticsearch APIs remain separate boundaries.
+The vendor's global security declarations are preserved; selecting a documented
+operation does not establish live authorization or full API coverage.
+
+SPARQL 1.1 query interfaces use the canonical `SPARQL` Contract standard and
+`N_TRIPLES` Service Descriptions. The bounded profile resolves exact endpoint
+selectors and supports a read-only ASK probe. Updates, arbitrary dataset
+semantics and other RDF encodings remain outside this profile.
+
+OpenMetrics is an HTTP response representation, not another Contract standard.
+Existing OpenAPI operations can describe and probe Prometheus text 0.0.4 and
+OpenMetrics 1.0.0 exposition. A metrics sample or an HTML documentation URL alone
+does not describe a tool's complete interface. HTTP/WebSocket AsyncAPI flows
+and imported Protobuf graphs remain separate implementation gaps.
+
+From the *DOT-Design checkout*, warm the verified cache and regenerate the
+report. If `dotx` on your `PATH` is a different release, set `DOTX_BIN` to the
+verified executable's absolute path for both Tasks.
+
+[source,bash]
+----
+task testing:contracts:warm
+task testing:contracts:readiness
+jq '.dots | group_by(.status) | map({status: .[0].status, count: length})' \
+  DOT-Testing/e2e/target/catalogue-contract-readiness.json
+----
+
+The report records `liveProducerAcceptance: false`, the CLI and schema SHA-256
+values, each definition's SHA-256 and its strict-profile diagnostic.
+Regenerate it after catalogue changes. The counts describe that exact snapshot,
+not a permanent readiness percentage.
+The report also includes each diagnostic code and `review.category` with a
+concrete next action. These context categories do not change strict outcomes:
+planning entries, clients and runtime fixtures are not automatically exempt or
+interoperability-ready. A download/cache/execution failure aborts report
+publication instead of being counted as an interface gap. The previous complete
+report is retained when generation fails.
+
+[source,bash]
+----
+jq '.dots | group_by(.review.category) | map({review: .[0].review.category, count: length})' \
+  DOT-Testing/e2e/target/catalogue-contract-readiness.json
+----
+
+The post-0.4.0 Loki update adds a source-derived HTTP subset and real log
+ingestion/query assertions for the same selected release on Helm and Compose.
+Its native gRPC port and OTLP/import coverage remain explicit gaps; HTTP
+acceptance does not turn those gaps into passes.
+These reporting Tasks do not belong to the standalone catalogue checkout.
+There, use `dotx validate .` and inspect the per-bundle README and
+https://github.com/MARE-EU-Project/DOT-Repository/blob/main/CONTRACT-AUDIT.md[Contract audit]
+at the selected catalogue revision. For historical evidence, replace `main`
+in that link with the recorded commit; do not attribute today's audit to an old run.
+
+== Primary verification commands
+
+[cols="2,3,2",options="header"]
+|===
+| Command | Scope | External requirements
+
+| `mvn -pl DOT-Domain test`
+| Domain value objects, manifests, Connectors, and aggregate validation
+| Java and Maven only
+
+| `go -C DOT-CLI test ./...`
+| CLI parsing, validation, resolution, deployment adapters, and lifecycle behavior
+| Go; individual tests use doubles where appropriate
+
+| `task testing:dots:repository`
+| Every `dot.json` discovered recursively below `DOT-Repository/DOTs/`, with the
+  reusable profile for external/internal bundles declaring owned Contracts or
+  explicitly providing an external Contract-backed interface, ownership-path
+  isolation, mandatory per-bundle README files, schema
+  validity, CLI cross-references, and identity uniqueness
+| Go and the checked-out `DOT-CLI` and `DOT-Repository` revisions; repository
+validation uses its co-versioned `Schema/`, validates the authoritative
+`Skills/` catalogue, and resolves every DOT Skill ID to one categorized
+capability
+
+| `task testing:dots:external:dry-run`
+| Reusable Keycloak/Prometheus DOTs plus the partial HTTP Loki and remote-desktop Wireshark definitions: profile-
+  appropriate validation, inspection, deployment dry-run, exact-version Helm
+  rendering, expected service/workload shape, and pinned OCI image metadata
+| `dotx`, Helm, Python/PyYAML, Docker, and network access to the pinned public artifacts
+
+| `task testing:quickstart:dry-run`
+| Execute the command blocks included by Getting started: validate and render
+  Prometheus, then check the locked gateway resolved composition and dry-run
+| `dotx`, `jq`, initialized catalogue, and network access for official Contracts
+
+| `task testing:quickstart:live`
+| Run Prometheus at the default and overridden port, assert the build-information
+  API/version, and verify container/network/volume cleanup on success and injected failure
+| Docker Compose, `dotx`, `curl`, `jq`, network access, and free host ports
+  `18909`, `18919`, and `18929`; all example metrics are deleted
+
+| `task testing:dots:external:stress`
+| Repeated Linux deployment, readiness, HTTP/HTTPS access, destroy, and cleanup
+  across two mechanisms per external product: three Helm/Compose pairs plus the
+  Wireshark Docker-image/Compose pair; Keycloak and Prometheus call
+  selected official Contract operations. Loki verifies its actual selected
+  build, fresh correlated JSON log push/query and invalid-timestamp rejection
+  against the explicitly source-derived HTTP subset
+| Docker, Minikube/Kubernetes, Helm, network access, and enough resources for
+  Keycloak, Loki, Prometheus, and Wireshark; emits revision-pinned evidence
+
+| `task testing:compose:keycloak-prometheus-openapi-validation`
+| Reusable-profile validation and a locked three-DOT resolved composition proving the stable
+  Keycloak and Prometheus Connectors resolve against exact official OpenAPI payloads,
+  compose compatibly, bind the Keycloak realm parameter, and materialize the
+  expected consumer operation URLs
+| `dotx`, `jq`, and the checked-out repository/schema revisions; no live runtime
+
+| `task testing:compose:contract-standards`
+| Two canonical test DOT definitions connected through OpenAPI 3.0/3.1/3.2 and AsyncAPI
+  3.0/3.1 YAML/JSON, Protocol Buffers (including gRPC service declarations), and GraphQL SDL; asserts selectors, participant
+  interactions, endpoints, probe fixtures, and materializers across twenty-one edges
+| `dotx`, `jq`, and the checked-out repository/schema revisions
+
+| `task testing:compose:contract-probes:live`
+| A standards-native test producer and four real brokers prove GraphQL query, mutation verification/cleanup,
+  GraphQL-over-SSE delivery, all four finite side-effect-free gRPC shapes through
+  reflection, correlated non-retained AsyncAPI MQTT/NATS delivery,
+  correlation-scoped Kafka delivery under broker retention, and acknowledged
+  AMQP 0-9-1 delivery through an exclusive probe queue; rejects existing resources
+  and emits redacted success evidence only after verified cleanup
+| Docker, network access for pinned images, and the checked-out `dotx`
+
+| `task testing:compose:acceptance`
+| Authoritative `v1` command/schema parity, every committed lock, twenty-one
+  Contract edges, contractless compatibility, all six runtime dry-runs,
+  service-scoped configuration, recovery/status/destroy, and focused
+  fail-closed controls; emits revision-pinned JSON evidence
+| A globally installed `dotx` from the checked-out CLI revision, Go, Task, and
+  fixture-specific dry-run CLIs
+
+| `task testing:contracts:standards`
+| Extracts the twelve distinct Contract payloads and validates them with dated official OAI
+  schemas, the official AsyncAPI CLI, `protoc`, and GraphQL.js; each family also
+  has an invalid control which must be rejected
+| Python with PyYAML/jsonschema, Node.js, network access for pinned validators,
+  and `protoc`
+
+| `task testing:compose:runtime-configuration`
+| The same catalogued DOT receives declared environment and configuration-file
+  inputs through Docker image, Docker Compose, Kubernetes manifest, Helm chart,
+  Vagrantfile, and Wasmtime/WASI dry-run adapters
+| `dotx`, `jq`, and runtime CLIs in dry-run rendering mode
+
+| `task testing:compose:service-workloads`
+| A two-service DOT receives isolated defaults, overrides, configuration files,
+  and secret references through exact Compose, Kubernetes, and Helm workload
+  bindings
+| `dotx`, `jq`, and runtime CLIs in dry-run rendering mode
+
+| `task testing:compose:service-workloads:live`
+| Two concurrent copies of the same multi-service workload prove exact
+  environment, secret, config-file, and volume isolation plus readiness,
+  status, resume, selective destroy, surviving-peer health, and cleanup across
+  Docker Compose, Kubernetes, and Helm
+| Docker Compose, Minikube/Kubernetes, Helm, and network access for runtime
+  images; emits redacted revision-pinned evidence
+
+| `task testing:compose:runtime-isolation:live`
+| Two locked instances of one Vagrant DOT and one WASI CLI DOT prove distinct
+  runtime identities, concurrent state, status, selective destroy, peer
+  survival, and cleanup. Repeated fixed-port WASI HTTP fails before mutation.
+| Vagrant 2.4.9 with libvirt/KVM and Wasmtime 49.0.2; emits redacted,
+  revision-pinned evidence
+
+| `task testing:cli:coverage`
+| Complete DOT-CLI test suite plus machine-readable total and high-value package
+  statement-coverage profiles
+| Go; writes reports below `DOT-Testing/e2e/target/`
+
+| `cd DOT-CLI && task ci:security`
+| Scans the Go module dependency graph and reachable code against the current
+  OSV vulnerability database with the exact pinned scanner used by CI
+| Go and network access; intentionally separate from deterministic `task ci`
+
+| `task testing:runtime:kubernetes-helm:live`
+| Real Kubernetes-manifest and Helm-chart deploy, rollout readiness, status,
+  service-scoped environment materialization, and destroy lifecycle
+| Docker, Minikube, Kubernetes, Helm, and network access for runtime images
+
+| `bash DOT-Testing/runtime/wasm/live.sh`
+| Real Wasmtime lifecycle for WASI CLI; CI additionally builds the pinned
+  Bytecode Alliance `wasi:http/proxy` sample and proves an HTTP response
+| `dotx`, Wasmtime, and the optional prebuilt HTTP component path
+
+| `task testing:conformance`
+| Cross-language Connector and composition gate, including all deterministic PoC
+  fixtures and lifecycle dry-runs
+| Java, Maven, Go, Task, and fixture-specific local tools
+
+| `mvn clean install`
+| Full Java domain build, schema generation, coverage gates, and SBOMs
+| Java and Maven only
+
+| `task testing:e2e:<scenario>`
+| Scenario-specific live behavior
+| Read that scenario's README first; commonly Docker and network access
+|===
+
+[#opt-in-maintainer-checks]
+== Opt-in maintainer checks
+
+Run these focused checks from the *DOT-Design checkout root*.
+
+* `task testing:compose:performance` records wall-clock times for locked
+  validation, JSON inspection and deployment previews of the canonical
+  monitoring and secure-API graphs. Use a matching `dotx` on `PATH` and warm
+  the verified payload cache with `task testing:contracts:warm`. Validation
+  and inspection run offline. The preview can fetch missing pinned documents
+  into the verified cache. The report
+  includes the executable, composition and lock hashes. Compare runs with fixed
+  inputs on an otherwise idle host. The task measures elapsed time and starts no
+  workloads.
+* `task testing:contracts:protobuf-imports` compares descriptor sets and
+  source bundles with a synthetic transitive import. It uses cached Go
+  dependencies from the pinned CLI module and compares operation selection and
+  rejection of malformed import graphs. Production Protobuf support remains
+  defined by the CLI's xref:dot-cli:authoring.adoc[Contract authoring guide].
+* `task testing:recovery:prometheus:checks` runs the recovery harness regressions
+  with Python and fixture data. To exercise a native snapshot and restore on a
+  Linux amd64 host, obtain the verified upstream Prometheus 3.15.1 executable
+  described in `DOT-Testing/stateful-recovery/README.md`, then run:
++
+[source,bash]
+----
+DOT_PROMETHEUS_BIN=/absolute/path/to/prometheus task testing:recovery:prometheus
+----
++
+The rehearsal starts temporary loopback processes, restores one synthetic
+sample and timestamp into a separate TSDB, and verifies cleanup. The README
+also shows the SIGTERM control after snapshot verification. Recovery timings
+describe the exercised fixture and host.
+
+== Test asset layout
+
+[source,text]
+----
+DOT-Testing/
+├── acceptance/        versioned, implementation-neutral consumer profiles
+├── conformance/       deterministic valid and invalid DOT fixtures
+├── composition/       read-only validate, inspect, and dry-run scenarios
+├── coverage/          executable code-coverage ratchets
+├── e2e/               opt-in deployable behavioral scenarios
+├── interoperability/  revision-pinned evidence and remaining-gap ledger
+└── runtime/           isolated native-runtime lifecycle harnesses
+----
+
+`testing` is repository-level infrastructure, not a Maven module and not a
+deployable DOT. Authoritative test-only definitions live under
+`DOT-Repository/DOTs/testing/` and are selected from compositions with
+`repository://<dot-id>@<version>`. Intentionally invalid conformance inputs stay
+under `DOT-Testing/conformance/`; they must never be admitted to the repository
+catalogue. Generated secrets, logs, reports, coverage profiles, and materialized
+configuration belong under scenario-local `target/` directories and must not be
+committed.
+
+The focused `task testing:connectors:acceptance` gate verifies the versioned
+xref:integration-handoff.adoc[DOT Connector consumer profile]. It resolves pinned
+test definitions from `DOT-Repository`, verifies the composition lock, and
+asserts the complete cross-standard resolved composition without a deployed workload.
+
+The separate `task testing:compose:acceptance` gate freezes the complete
+`dot.mare6g.eu/v1` production profile. Its machine-readable source is
+`DOT-Testing/acceptance/composition/v1/profile.json`; the gate binds that
+source to CLI help, the tracked schema, repository locks, positive evidence, and
+negative fail-closed behavior. Runtime rows distinguish underlying single-DOT
+live lifecycle proof from multi-DOT composition lifecycle proof.
+
+The focused `task testing:compose:contract-standards` gate complements that API
+profile with an executable composition matrix. It proves all six supported
+standard/format representations between the same provider and consumer DOTs;
+it does not promote resolution evidence to live protocol or application
+acceptance.
+
+The separate `task testing:contracts:standards` gate validates those payloads
+outside the DOT resolvers with standards-native tooling. The positive fixtures
+must pass and deliberately malformed OpenAPI, AsyncAPI, Protobuf, and GraphQL
+controls must fail. This catches both invalid examples and accidentally
+permissive validator invocations.
+
+The runtime-configuration gate separately proves that selecting another
+executable deployment does not discard a service's declared environment or
+configuration-file surface. Each adapter is exercised first with its declared
+`defaultValue` and `payload`, then with explicit composition overrides;
+the gate validates the cached default document, resolved service id, override
+values, and runtime-specific dry-run. Runtime-native storage, secret,
+privilege, and device semantics retain dedicated tests rather than being
+flattened into a misleading universal volume abstraction.
+
+The multi-service live profile is the higher evidence layer for the exact
+workload bindings. Compose projects and their named volumes are keyed by the
+composition runtime identity; Kubernetes repetitions use separate namespaces;
+Helm repetitions use identity-derived release names in one namespace. The
+profile verifies that destroying one copy leaves the other healthy and that
+dotx-created ConfigMaps/Secrets are cleaned without deleting referenced
+operator-owned Secrets. The tracked Helm chart is packaged from the pinned
+checkout, and its SHA-256 is included in the redacted evidence artifact.
+
+The Kubernetes and Helm profiles also cover separate service containers in one
+Pod, same-filename configuration paths and service IDs that would collide after
+sanitization. A private test-only definition and verified payload cache keep
+these stress cases outside the catalogue. Service mappings must identify
+distinct actual workload/container pairs; selector spelling alone is not an
+isolation guarantee. See xref:architecture.adoc#multi-service-dots[One DOT,
+several services] for configuration scopes and supported execution boundaries.
+
+== Coverage claims and gates
+
+Coverage is reported by evidence dimension; the project does not collapse
+different meanings of “covered” into one percentage:
+
+[cols="2,3,3",options="header"]
+|===
+| Dimension | Gate | Interpretation
+
+| Repository inventory
+| `dotx validate DOT-Repository`, `dotx repository audit`, and the DOT
+  repository conformance workflow
+| Must be 100%: every filesystem definition is discovered, parsed, schema-valid,
+  cross-reference-valid, uniquely identified, and stored in a supported category;
+  no deployable copy may remain outside `DOT-Repository`.
+
+| CLI statements
+| `task testing:cli:coverage`
+| The whole CLI and every package containing executable statements must retain
+  100% statement coverage. The constant-only `feature/sources` package has no
+  testable statements. This is a code-execution metric, not proof that a
+  workload or security control works.
+
+| Java instructions and branches
+| `mvn verify` through JaCoCo 0.8.15
+| The Java domain module must retain 100% instruction and branch coverage.
+  JaCoCo HTML/XML/CSV reports are uploaded with the Java build evidence.
+
+| Native runtime lifecycle
+| WebAssembly and Kubernetes/Helm runtime E2E workflows
+| Proves real Wasmtime CLI and HTTP behavior plus Minikube manifest/Helm
+  lifecycle. It does not imply that every external DOT workload is accepted.
+
+| Composition scenarios
+| `task testing:e2e:all:dry-run`
+| Every listed deterministic scenario must validate, inspect, and complete its
+  supported lifecycle dry-run.
+
+| PoC interoperability
+| `DOT-Testing/interoperability/pocs.yaml` plus scenario-specific live workflows
+| Each of the eleven PoCs has traceable evidence, while remaining adapters,
+  unavailable partner components, and unproved production behavior stay explicit.
+|===
+
+The repository validation gate fails on duplicate identities, mis-scoped
+definitions, invalid DOTs, invalid Skill/category assets, or unresolved DOT
+Skill references. The workspace audit separately
+classifies uncatalogued, identical, divergent, and malformed definitions and
+fails on every deployable `dot.json` outside `DOT-Repository`.
+`DOT-Testing/conformance/` fixtures are reported but exempt because invalid
+definitions are their purpose. During the staged migration, run:
+
+[source,bash]
+----
+dotx repository audit --repository DOT-Repository --workspace . --json
+----
+
+The coverage gates enforce 100% Java instruction/branch coverage and exact 100%
+Go statement coverage overall and for every package containing executable statements.
+Those thresholds do not replace negative tests, lifecycle checks, live probes,
+or partner acceptance.
+
+== Canonical Connector scenario
+
+`DOT-Testing/e2e/api-gateway-oidc/` is the primary tutorial and lifecycle fixture.
+Its composition resolves three independently valid, test-scoped definitions
+from `DOT-Repository`:
+
+* Keycloak provides OpenID Connect discovery and token operations;
+* APISIX requires discovery information and provides a protected operation; and
+* an OAuth client requires the token and protected operations.
+
+The composition uses three OpenAPI Contracts, three edges, explicit security
+configuration, Kubernetes Secret references, configuration-file and environment
+materializers, readiness dependencies, and explicit Connector forwarding.
+
+[source,bash]
+----
+task testing:compose:keycloak-apisix-oauth
+task testing:demo:keycloak-apisix-oauth:dry-run
+
+# Opt-in live execution
+task testing:demo:keycloak-apisix-oauth:live
+----
+
+Read xref:anchors-and-composition.adoc[Connecting the DOTs] alongside
+`DOT-Repository/Compositions/keycloak-apisix-oauth/composition.yaml`.
+
+== MARE PoC-derived coverage
+
+The interoperability ledger pins the source revision used for every analysis,
+records the modeled interactions, identifies the executable fixtures, and keeps
+remaining acceptance gaps explicit. The current repository contains
+source-adapted evidence for all eleven PoCs; this is not a claim of unmodified
+partner-runtime acceptance.
+
+[cols="1,3,3",options="header"]
+|===
+| PoC | Composition focus | Fixture
+
+| 1
+| OIDC identity, OPA authorization, RIC forwarding, metrics feedback, and deny-list update
+| `DOT-Testing/composition/poc1-ric-aaa/`
+
+| 2
+| Repeated Flower trainers over gRPC/Protobuf and exposed BentoML inference
+| `DOT-Testing/composition/poc2-federated-inference/`
+
+| 3
+| Five-stage contractless JSON insider-threat analytics dataflow
+| `DOT-Testing/composition/poc3-insider-threat-pipeline/`
+
+| 4
+| Prometheus metrics, Elasticsearch logs, Grafana, and Kibana configuration
+| `DOT-Testing/composition/poc4-continuous-monitoring/`
+
+| 5
+| Monitoring-to-analysis-to-assessment-to-mitigation security pipeline
+| `DOT-Testing/composition/poc5-security-pipeline/`
+
+| 6
+| OpenAPI plus brokered AsyncAPI/MQTT, CACAO, OpenC2, and NWDAF remediation
+| `DOT-Testing/composition/poc6-closed-loop/`
+
+| 7
+| Least-privilege packet capture, explicit CloudEvents mediation, and trust scoring
+| `DOT-Testing/composition/poc7-trust-scoring/`
+
+| 8
+| cAdvisor/Prometheus observability and physical/twin integrity checks
+| `DOT-Testing/composition/poc8-ndt-observability/` and `poc8-twin-integrity/`
+
+| 9
+| Amarisoft/Open5GS collection, InfluxDB storage, and data export
+| `DOT-Testing/composition/poc9-edge-ddos-collection/`
+
+| 10
+| OIDC-protected capability exposure, SPARQL, OPA policy decisions, and observability
+| `DOT-Testing/composition/poc10-secure-capability-exposure/`
+
+| 11
+| Reciprocal federation peers and local-core adapters with separate readiness edges
+| `DOT-Testing/composition/federation-peers/`
+|===
+
+The authoritative coverage and gap list is
+`DOT-Testing/interoperability/pocs.yaml`. The official project descriptions are
+available from https://mare6g.eu/pocs/[the MARE PoC catalogue].
+
+== Negative evidence is intentional
+
+Rejected fixtures are part of the design evidence. They demonstrate that the
+model does not invent connectivity where the pinned source lacks a declared
+consumer input, does not treat stdout or a host path as a portable connection,
+and does not silently grant privileged runtime access.
+
+Examples include:
+
+* PoC7 rejects a collector-to-scorer edge when the collector declares no such
+  Connector or configuration input;
+* PoC8 rejects an undeclared Prometheus-to-NDT handoff; and
+* invalid conformance fixtures cover missing Contracts, selectors, ports,
+  duplicate bindings, and incompatible Connector pairs.
+
+Failing closed is a successful test outcome when the available evidence cannot
+support the proposed composition.
+
+== Adding or promoting a scenario
+
+. Pin the exact external source revision used as evidence.
+. Document what the source actually produces and consumes.
+. Add deployable definitions according to ownership: third-party software under
+  `DOT-Repository/DOTs/external/`, MARE-owned software under
+  `DOT-Repository/DOTs/internal/`, and only synthetic fixtures under
+  `DOT-Repository/DOTs/testing/`. Record their evidence and purpose in the
+  applicable test evidence ledger and select them by exact
+  `repository://<name>@<tool-release>` identity.
+. Define Contracts only for supported, observable interactions.
+. Use contractless Connectors only when no supported Contract standard applies.
+. Declare all service ports, configuration targets, privileges, and devices.
+. Add negative fixtures for tempting but unsupported connections.
+. Start under `DOT-Testing/composition/` with validate and resolved composition assertions.
+. Add a lifecycle dry-run before any live execution.
+. Promote to `DOT-Testing/e2e/` only with isolated resources, explicit prerequisites,
+  reliable cleanup, and externally observable assertions.
+. Record what remains unproved in the interoperability ledger.
+
+== Interpreting results
+
+[IMPORTANT]
+====
+A successful resolved composition proves model consistency. A successful apply proves that the
+supported deployment adapters completed. Only an active scenario probe can
+prove that traffic, authentication, authorization, policy, or security behavior
+worked as intended.
+====

@@ -1,0 +1,114 @@
+= Quick Start
+:page-pagination!:
+:description: Install dotx and run your first DOT with one command.
+
+On Ubuntu 26.04 LTS (amd64), have Git, https://cli.github.com/[GitHub CLI (`gh`)] and
+https://docs.docker.com/engine/install/ubuntu/[Docker Engine] installed.
+Open a Bash terminal as your normal user on the Docker host. Run `docker info`
+before continuing. For a permission error, follow the
+https://docs.docker.com/engine/install/linux-postinstall/[Docker Linux post-installation instructions].
+If you change group membership, sign out and back in, then retry `docker info`.
+For a remote shell, reconnect. See xref:setup.adoc#requirements[Requirements]
+for the other installation links.
+
+Your GitHub account needs read access to DOT-CLI and DOT-Repository.
+
+== Sign in once
+
+[source,bash]
+----
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git --hostname github.com
+----
+
+If you're already signed in with your project account, skip the login command.
+Check that your account can read both repositories before installing:
+
+[source,bash]
+----
+gh repo view MARE-EU-Project/DOT-CLI --json name --jq .name &&
+gh repo view MARE-EU-Project/DOT-Repository --json name --jq .name
+----
+
+Expect `DOT-CLI` and `DOT-Repository`. If either check fails, run
+`gh auth status` and ask your MARE project contact to confirm your access.
+
+== Install
+
+This guide uses the published Linux amd64 binary. You need `sha256sum` to verify
+the download. If you already have active deployments, keep their original binary,
+catalogue and runtime context through cleanup before running this block.
+
+[source,bash,subs="+attributes"]
+----
+(
+  CLI_VERSION={dot-cli-release-version}
+  binary="dotx-$CLI_VERSION-linux-amd64"
+  downloads="$(mktemp -d)" || exit
+  trap 'rm -rf -- "$downloads"' EXIT
+  gh release download "v$CLI_VERSION" --repo MARE-EU-Project/DOT-CLI \
+    --pattern "$binary" --pattern SHA256SUMS --dir "$downloads" &&
+  cd "$downloads" &&
+  sha256sum --ignore-missing --check SHA256SUMS &&
+  mkdir -p "$HOME/.local/bin" &&
+  install -m 0755 "$binary" "$HOME/.local/bin/dotx"
+) &&
+export PATH="$HOME/.local/bin:$PATH" &&
+dotx version
+----
+
+Continue when the checksum reports `OK` and the command prints
+`dotx {dot-cli-release-version}`. If the download fails, check your GitHub
+access above and retry. A second terminal may need the `PATH` line again.
+
+== Run Hello World
+
+[source,bash]
+----
+dotx run hello-world
+----
+
+Expect Docker's `Hello from Docker!` greeting followed by:
+
+[source,text]
+----
+DOT completed successfully. Container removed; setup is ready.
+----
+
+The first run may download the official Hello World image. If no local
+catalogue provides the definition, `dotx` uses `gh` to fetch it from the current
+DOT-Repository default branch. The first-composition guide pins an exact
+catalogue commit. The container is removed automatically.
+
+If you see `unknown command "run"`, check which executable your shell is using.
+Put the installed build first on `PATH`, clear Bash's command cache, and check
+the selected executable and version before retrying:
+
+[source,bash]
+----
+export PATH="$HOME/.local/bin:$PATH"
+hash -r
+command -v dotx
+dotx version
+----
+
+Expect the path to end in `/.local/bin/dotx` and the version to be
+`dotx {dot-cli-release-version}`. Then retry `dotx run hello-world`.
+
+If `dotx` reports `cannot access DOT-Repository through GitHub`, repeat the
+repository access checks above. For Docker errors, repeat the `docker info` check
+from the prerequisites.
+If you explicitly selected a repository that lacks Hello World, update that
+checkout. A `dotx run --dry-run` preview uses a local or cached catalogue.
+Preview may fetch verified deployment payloads.
+
+Next: xref:first-composition.adoc[Run your first composition] with Node Exporter
+and Prometheus. For manual installation and reproducible version pins, see
+xref:dot-cli:installation.adoc#install-with-go[Install with Go].
+
+[[beta-feedback]]
+If you're participating in the partner beta, send any problem to your
+MARE project contact using the
+xref:attachment$onboarding-trial-template.md[trial record].
+Include the failing step, the output of `dotx version` if installed,
+the catalogue revision if printed, and the error with credentials removed.

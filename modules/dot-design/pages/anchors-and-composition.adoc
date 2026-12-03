@@ -1,0 +1,8 @@
+= Connecting the DOTs: Connectors and Compositions
+:page-nav_order: 2
+:page-toclevels: 3
+:description: Understand the ownership boundaries, supported profile, and resolution model for composing independently authored DOTs.
+:idprefix:
+:idseparator: -
+
+include::partial$anchors-and-composition-content.adoc[tag=overview]

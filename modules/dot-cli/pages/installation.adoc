@@ -1,0 +1,95 @@
+= Install dotx manually
+:page-pagination!:
+:description: Install a released or source-built CLI with Go, configure private repository access and select a matching catalogue.
+
+For the shortest first-run route, follow xref:dot-design:quick-start.adoc[Quick Start].
+Use this page when you want to choose a version or manage installation yourself.
+Git and Go are required for manual installation. The default `@latest` installs
+the latest release. For Hello World and the named first composition, use the
+release and GitHub CLI authentication in Quick Start.
+
+[#install-with-go]
+== Install directly from GitHub with Go
+
+Use Go 1.27.2 or newer and Git with read access to the private DOT-CLI
+repository. With automatic toolchain selection enabled, Go can fetch a
+compatible version. For official tool installation links, see
+xref:dot-design:setup.adoc#requirements[Ubuntu 26.04 LTS requirements].
+
+`GOPRIVATE` routes private module requests. Git handles authentication.
+Use your existing Git credentials. If you need to set up HTTPS access, see the
+https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git[GitHub credential guide].
+If you use SSH for GitHub, configure Git to rewrite the MARE HTTPS repository
+URLs to SSH, then run the same access check.
+
+[source,bash]
+----
+GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/MARE-EU-Project/DOT-CLI.git HEAD
+----
+
+The last command checks that Git can read the private repository. If it fails,
+check the active account and its MARE repository access before installing.
+
+Choose the version before installing. Leave `CLI_VERSION` unset for the latest
+tagged release (`unset CLI_VERSION` clears an earlier selection). For the
+release used by the Prometheus walkthrough, set:
+
+[source,bash,subs="+attributes"]
+----
+CLI_VERSION=v{dot-cli-release-version}
+----
+
+Run the installation block in the same terminal.
+If you need to keep an existing build for active deployments, substitute a
+separate absolute directory for each occurrence of `$HOME/.local/bin` in the
+block. That shell will select the new build. Keep the original binary and
+catalogue available through cleanup.
+
+[source,bash]
+----
+mkdir -p "$HOME/.local/bin" &&
+GOBIN="$HOME/.local/bin" GOPRIVATE='github.com/MARE-EU-Project/*' \
+  go install "github.com/MARE-EU-Project/DOT-CLI/cmd/dotx@${CLI_VERSION:-latest}" &&
+export PATH="$HOME/.local/bin:$PATH" &&
+dotx version
+----
+
+Add `$HOME/.local/bin` to your shell's `PATH` for future sessions if needed.
+Use `command -v dotx` to check which executable your shell selects and
+`go version -m "$(command -v dotx)"` to check the installed module version. The
+command-scoped `GOPRIVATE` tells Go to fetch private MARE modules directly
+under its default settings. The
+https://go.dev/ref/mod#go-install[Go Modules Reference]
+explains version suffixes and install locations.
+
+For managed catalogue runs, complete the GitHub CLI
+sign-in and Git setup in xref:dot-design:quick-start.adoc#_sign_in_once[Sign in once].
+
+[#matching-catalogue-commit]
+=== Find the matching DOT-Repository commit
+
+Run `dotx version` to identify a downloaded release binary. For an installation
+made with `go install`, use the version on the `mod` line from
+`go version -m "$(command -v dotx)"`. For a tagged release, open https://github.com/MARE-EU-Project/DOT-CLI/releases[DOT-CLI releases] in your browser, select that version's tag,
+and open `release-manifest.json` from its assets. Check that `tag` matches
+the installed version and copy the commit under `acceptance.dotRepository`.
+
+For the selected release, the
+xref:dot-design:first-composition.adoc[first-composition guide] uses catalogue
+commit `{dot-cli-catalogue-ref}`. That walkthrough retrieves
+its catalogue automatically.
+
+For a local checkout, set `REPOSITORY_VERSION` to the matching commit, then run
+this block from the directory where you want the checkout. Use `origin/main`
+explicitly when developing against the latest catalogue with a compatible
+source CLI.
+
+[source,bash]
+----
+: "${REPOSITORY_VERSION:?Set REPOSITORY_VERSION to the matching catalogue commit}" &&
+git clone https://github.com/MARE-EU-Project/DOT-Repository.git &&
+git -C DOT-Repository checkout --detach "$REPOSITORY_VERSION"
+----
+
+Record the selected commit with `git -C DOT-Repository rev-parse HEAD`.
+Install the local tools required by your selected runtime before deploying.

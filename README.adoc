@@ -1,0 +1,125 @@
+= DOT-Docs
+
+The published site is available at
+https://mare-eu-project.github.io/DOT-Docs/[mare-eu-project.github.io/DOT-Docs/].
+
+`DOT-Docs` contains the complete DOT-Design documentation site: Antora content,
+site configuration, supplemental UI files, Mermaid sources and rendering
+configuration, and the HTML/PDF build workflow.
+
+== First step
+
+* https://mare-eu-project.github.io/DOT-Docs/DOT-Design/next/dot-design/quick-start.html[Quick Start] installs the tested source CLI and runs Hello World.
+* https://mare-eu-project.github.io/DOT-Docs/DOT-Design/next/dot-design/first-composition.html[Run your first composition] connects Node Exporter and Prometheus.
+* https://mare-eu-project.github.io/DOT-Docs/DOT-Design/next/dot-design/adopting-dot.html[Adopting DOT] explains how to select compatible artifacts and use the schema.
+
+The site defaults to *Next*. Choose the matching documentation version when
+using a released binary.
+
+To contribute, use the toolchain in
+link:modules/dot-design/pages/contributor-guide.adoc[the contributor guide].
+The full build uses the sibling DOT-Design modules. From the *DOT-Design
+checkout root*, initialize the pinned docs and verify and build:
+
+[source,bash]
+----
+git submodule update --init -- DOT-Docs
+task docs:check
+task docs:build
+----
+
+Serve the generated site locally with:
+
+[source,bash]
+----
+task docs:run
+----
+
+Generated output is written to `DOT-Docs/build/` and is not committed. Edit
+AsciiDoc pages under `modules/`, Mermaid sources under module `attachments/`,
+and supplemental Antora UI files under `ui-supplemental/`.
+
+*Success looks like:* HTML and PDF generation succeeds and the changed pages,
+navigation and diagrams render correctly at `http://127.0.0.1:8000/`. Serving
+docs starts no DOT workloads; Ctrl-C stops the local documentation server.
+Use `task ci:docs` for the complete documentation guards and public-site audit.
+
+The site playbook (`antora-playbook.yaml`) and PDF assembler configuration
+(`antora-assembler-pdf.yaml`) live at this directory's root. Stable versions are selected by DOT-Design release tags. The current docs
+worktree supplies the *Next* documentation. At a new stable DOT-Design tag,
+the pinned docs commit must carry the matching version in `antora.yml`.
+Merge the docs commit to DOT-Docs `main` before pinning and tagging it in
+DOT-Design. Pre-migration tags still supply their in-tree docs.
+
+== Two learning books
+
+* *DOTs for Dummies* explains the concepts and relationships first.
+* *DOTs in Action* assumes that introduction and contains the practical
+  lessons, including installation, commands, checks and recovery.
+
+Each has its own PDF, contents and page numbering. The concepts are not copied
+into the practical book. Pages and their book PDFs share the same AsciiDoc
+sources; the separate outline is `modules/dot-design/partials/books-nav.adoc`.
+`antora-assembler-books.yaml` uses the existing Antora PDF extension, with a
+version-qualified profile in `antora.yml`. Historical versions without that
+profile keep their existing exports.
+
+`task docs:build` generates and checks both downloads under
+`DOT-Docs/build/site/DOT-Design/<version>/_exports/dots-for-dummies.pdf` and
+`dots-in-action.pdf`. Each book's pages offer its PDF in the header;
+the complete component PDF remains available elsewhere. The old
+`dot-design-101.html` URL redirects to `dots-for-dummies.html`.
+The old `zero-to-hero.html` URL redirects to `dots-in-action.html`.
+
+Book content checks use Poppler's `pdftotext` (`poppler-utils` on Debian/Ubuntu).
+Install it through the operating system package manager before running the
+documentation build. Publishing runners require the same tool; `docs:check`
+reports a missing dependency before the build starts.
+
+== Color theme
+
+Use *Theme* in the header to choose *Light* or *Dark*, including on mobile.
+Without a saved preference, the selector shows the actual operating-system
+theme and follows system changes automatically. Changing the selection saves
+a manual override for this site and synchronizes it across tabs. There is no
+separate System entry. When browser storage is blocked, the selector
+still works on the current page. With JavaScript disabled, the site stays light
+and hides the unavailable selector.
+
+Technical images keep their authored colors on a light canvas. Browser printing
+and the generated PDFs remain light. Theme code is a supplemental UI addition;
+it adds no third-party runtime dependency.
+
+`task docs:build` includes unit and real-browser theme checks. To rerun them
+against an already built site, use `task docs:theme:check`. These checks cover
+preference persistence, system changes, keyboard/mobile use, text contrast,
+storage restrictions and printing. Local screenshots are saved under
+`DOT-Docs/build/theme-check/`, outside the published site.
+
+== Publication
+
+Submit source changes to
+https://github.com/MARE-EU-Project/DOT-Docs[MARE-EU-Project/DOT-Docs]
+(`main`). Once merged, update and commit the `DOT-Docs` submodule pin in
+DOT-Design. Editing the source branch alone does not deploy the site.
+
+The DOT-Design workflow builds the pinned source and publishes generated files
+to `gh-pages` after the pin reaches DOT-Design `main`. It can also be started
+manually from GitHub Actions.
+
+Site, coverage, and workflow-badge publishers use independent Actions
+concurrency groups so a burst of badge events cannot evict a pending Antora
+build. Because those jobs update distinct paths on the same `gh-pages` branch,
+each publisher rebases and retries if another writer advances the branch. Run
+`task docs:publication:test` to verify both the queue declarations and the
+conflict-safe push behavior locally.
+
+The workflow requires the `DOT_DOCS_PUBLISH_TOKEN` Actions secret. Use a
+fine-grained personal access token restricted to the public `DOT-Docs`
+repository with *Contents: Read and write*, or replace it later with a
+repository-scoped GitHub App installation token. The source repository's
+`GITHUB_TOKEN` cannot write to a different repository.
+
+Before deployment, the generated site is checked for common credential formats,
+private-key material, environment files, and local workstation paths. This is a
+safety net, not a substitute for reviewing content intended for public release.

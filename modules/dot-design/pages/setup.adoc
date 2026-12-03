@@ -1,0 +1,70 @@
+= Requirements
+:page-pagination!:
+:description: Prerequisites and official installation links for dotx and the Docker quickstarts.
+
+Use Ubuntu 26.04 LTS on amd64 for the documented walkthroughs. The table shows
+which tools each route needs and links to their official installation guides.
+Install them on the machine where you will run the commands.
+
+[#requirements]
+== Tools
+
+[[prerequisites]]
+Install the tools your walkthrough uses.
+
+[cols="1,3,2",options="header"]
+|===
+| Tool | When you need it | Official installation
+
+| CA certificates
+| For verified HTTPS downloads during installation.
+| https://packages.ubuntu.com/resolute/ca-certificates[Ubuntu CA certificates package]
+
+| [[git]][[git-ubuntu]]Git
+| To fetch DOT-CLI and DOT-Repository. Your GitHub account needs read access to both private repositories.
+| https://git-scm.com/install/linux[Git on Linux]
+
+| GitHub CLI (`gh`)
+| For authenticated release downloads in Quick Start and reusable Git credentials. Optional when installing directly with Go and existing Git credentials.
+| https://github.com/cli/cli/blob/trunk/docs/install_linux.md[GitHub CLI on Linux]
+
+| [[go]][[go-ubuntu]]Go
+| To build `dotx` from GitHub. Requires Go 1.27.2 or newer. An older installation can fetch the required toolchain with https://go.dev/doc/toolchain#switch[automatic toolchain selection].
+| https://go.dev/doc/install[Install Go]
+
+| [[docker-engine]][[docker-engine-ubuntu]]Docker Engine
+| For Hello World and the deployment tutorials. The first composition requires access to Docker Engine 28 or later.
+| https://docs.docker.com/engine/install/ubuntu/[Docker Engine on Ubuntu]
+
+| [[docker-compose]][[docker-compose-ubuntu]]Docker Compose plugin
+| For the Prometheus Compose tutorial and practical book lessons.
+| https://docs.docker.com/compose/install/linux/[Docker Compose plugin on Linux]
+
+| [[quickstart-tools]]Bash
+| To run the terminal walkthroughs.
+| https://packages.ubuntu.com/resolute/bash[Ubuntu Bash package]
+
+| GNU Coreutils
+| For file and checksum commands in the reproducible walkthroughs.
+| https://packages.ubuntu.com/resolute/coreutils[Ubuntu Coreutils package]
+
+| `curl`
+| To query deployed service APIs.
+| https://curl.se/download.html[Get curl]
+
+| `jq`
+| To inspect JSON responses in the first composition and Prometheus Compose tutorials.
+| https://jqlang.org/download/[Get jq]
+
+| iproute2
+| Provides `ss` for checking the forwarded port in the first-composition guide.
+| https://packages.ubuntu.com/resolute/iproute2[Ubuntu iproute2 package]
+|===
+
+[#install-dotx]
+== Continue with dotx
+
+[[dotx-ubuntu]]
+Once your tools are ready, follow xref:quick-start.adoc[Quick Start] to install
+`dotx` and run Hello World. For Git credentials, `GOPRIVATE`, version selection
+and catalogue pins, use xref:dot-cli:installation.adoc[Manual installation].

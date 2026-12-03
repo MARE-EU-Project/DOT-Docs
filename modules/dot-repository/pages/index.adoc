@@ -1,0 +1,134 @@
+= DOT-Repository
+:page-pagination!:
+:description: Find exact tool releases, inspect their deployments and interfaces, validate catalogue definitions and reuse reviewed compositions.
+
+*Find a tool, choose its deployment and connect it to others.* DOT-Repository
+is the version-controlled catalogue used by `dotx`. It holds reusable DOT
+definitions, capability references, generated schemas and reviewed compositions.
+The CLI acquires and caches it automatically. Running catalogue
+DOTs or named compositions needs no user-managed checkout. Clone it only when
+you want to edit or contribute catalogue definitions.
+
+New to DOT-Design? Complete xref:dot-design:quick-start.adoc[Quick Start], then
+xref:dot-design:first-composition.adoc[Run your first composition]. This page
+explains how to browse and reuse the catalogue once that workflow is familiar.
+For manual version selection and repository access, see
+xref:dot-cli:installation.adoc[Install dotx manually].
+
+== Find and inspect a DOT
+
+Use the CLI from Quick Start for automatic catalogue access. The walkthroughs
+use the catalogue revision recorded in the release manifest. For an explicit
+selection, set `REPOSITORY_VERSION` to a compatible commit before the first
+catalogue command. See xref:dot-design:adopting-dot.adoc[compatibility guidance].
+
+Browse from any working directory:
+[source,bash]
+----
+dotx repository list
+dotx repository inspect Prometheus@3.15.1
+dotx repository resolve Prometheus@3.15.1
+----
+
+Expected: the discovered catalogue, details of that exact Prometheus release
+and the path to its `dot.json`. Inspection helps you choose an explicit
+deployment ID; it does not start a service. These commands create no workloads,
+so no runtime cleanup is needed.
+
+Read the selected release's adjacent README for prerequisites, supported
+deployment choices, interface limitations and the kind of evidence available.
+Use xref:dot-design:getting-started.adoc[the Prometheus quickstart] for an actual
+deployment, API check and cleanup. Many catalogue examples are previews rather
+than complete live walkthroughs.
+
+== Understand the layout
+
+[source,text]
+----
+DOT-Repository/
+  DOTs/
+    external/Hello-World/dot.json
+    external/<product>/<tool-release>/dot.json
+    internal/<product>/<tool-release>/dot.json
+    testing/...
+  Skills/
+  Compositions/
+  Schema/
+----
+
+[cols="2,4",options="header"]
+|===
+|Directory |What belongs there
+|`DOTs/external/`
+|Tools owned outside MARE. External ownership does not establish readiness.
+|`DOTs/internal/`
+|Components owned or developed within MARE.
+|`DOTs/testing/`
+|Clearly identified synthetic, source-adapted, planning or runtime-test definitions.
+|`Skills/`
+|Capability definitions referenced by the DOTs' textual Skill IDs.
+|`Compositions/`
+|Reusable use-case graphs with reviewed locks, README guidance and non-secret inputs.
+|`Schema/`
+|JSON Schemas generated from DOT-Domain. Catalogue authors do not define a second model here.
+|===
+
+The `DOTs/` filesystem is the index: definitions are discovered recursively.
+Current catalogue publication uses one product folder with exact release
+leaves. Each release has one canonical `dot.json` containing all its supported
+runtime/deployment alternatives. There is no mutable `latest` copy.
+The released tutorial's pinned catalogue may retain the historical layout;
+identity-based CLI lookups avoid depending on either directory spelling.
+See xref:dot-design:catalogue-versioning.adoc[products and supported releases].
+
+== Validate declarations as a catalogue author
+
+Cloning remains useful when editing or reviewing catalogue changes. From your
+caller-owned *DOT-Repository checkout root*:
+
+[source,bash]
+----
+dotx validate .
+----
+
+This discovers the DOT definitions and reusable compositions, checks their
+applicable declaration rules and references, verifies declared URL/hash
+documents, and validates the required reviewed composition locks. Downloads
+may be needed. `--offline` requires an already verified cache; missing or corrupt
+bytes fail rather than silently changing the selected inputs.
+
+Validation starts no workloads. It is separate from a successful deployment,
+live API acceptance and production readiness:
+
+[cols="2,4",options="header"]
+|===
+|Evidence |Meaning
+|Base/reusable validation
+|The selected declaration rules and applicable interface bindings pass.
+|Strict interface profile
+|`--profile interoperable` checks declared Contract coverage for Connectors and
+exposed service ports. Catalogue entries can still have explicit interface gaps.
+|Live acceptance
+|The recorded producer, deployment and operations passed the exercised runtime
+assertions, with a recorded cleanup result. It does not qualify every alternative or API.
+|===
+
+Do not add placeholder Contracts to make a readiness result green. Prefer
+release-matched official specifications. Keep source-derived Contracts,
+explicit interface gaps, runtime-only components and test fixtures clearly
+identified. See xref:dot-design:production-readiness.adoc[readiness and integration limits].
+
+== Reuse and contribute
+
+* *Use a DOT:* inspect its exact release and follow its supported quickstart.
+* *Improve a definition:* keep the product identity, interfaces and deployment
+  alternatives together. Follow xref:dot-cli:authoring.adoc[safe DOT authoring and editing].
+* *Add a use case:* keep scenario-specific configuration outside product
+  definitions. Use xref:dot-cli:composition-authoring.adoc[composition authoring],
+  then review its topology and lock before any deployment.
+* *Operate a composition:* follow its own prerequisites, live assertions and
+  ownership-safe cleanup. The
+  xref:dot-design:mare-poc-compositions.adoc[composition walkthroughs] explain the
+  qualified paths and remaining boundaries.
+
+https://github.com/MARE-EU-Project/DOT-Repository[Open the catalogue on GitHub].

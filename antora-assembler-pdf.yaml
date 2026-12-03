@@ -1,0 +1,8 @@
+component_version_filter:
+  names: ['*', 'next@DOT-Design']
+
+build:
+  dir: ./build/assembler/pdf
+  publish: true
+  qualify_exports: true
+

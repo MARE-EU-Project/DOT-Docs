@@ -1,0 +1,787 @@
+= Contributor guide
+:page-nav_order: 2
+:page-toclevels: 3
+:description: Build DOT-Design, validate repository DOTs, inspect a resolved composition, and generate the documentation.
+
+This page covers building DOT-Design and running its shared local/GitHub gates.
+To use an existing DOT without installing development toolchains, start with
+xref:getting-started.adoc[the Prometheus Compose tutorial].
+
+== Prerequisites
+
+[cols="2,3,2",options="header"]
+|===
+| Tool | Required for | Project baseline
+
+| Java and Maven
+| `DOT-Domain`, schema generation, and Java tests
+| Java 27 (`27.0.0+35-open` in `.sdkmanrc`); Maven 3.10.0 from `PATH`
+
+| Go
+| Building and testing `dotx`
+| Go 1.27.2
+
+| Graphviz and fonts
+| Explicit diagram rendering and export refresh, not ordinary Maven builds or running services
+| Local baseline: Graphviz 14.1.2 and Ubuntu `fonts-noto-core` /
+  `fonts-croscore` 20201225-2build1. Missing tools or different font fallbacks
+  can change the SVG even when the generated model source is identical.
+
+| Task
+| Repository command aliases
+| Optional but recommended
+
+| ShellCheck, Python 3, jq, Bash, and Git
+| Deterministic authoring, conformance, and demo-harness checks
+| Commands must be available on `PATH`, including to the self-hosted runner
+  service user. ShellCheck is required; lint checks are not silently skipped.
+
+| Docker, Kubernetes tools, Helm, or Vagrant with libvirt/KVM
+| Only the matching deployment adapters and live scenarios
+| Install only what you intend to execute. The Vagrant workflow uses the runner
+  service user's existing KVM/libvirt permissions, without `sg` or `sudo`.
+
+| Linux process-group pidfds
+| Matching Next-source managed Kubernetes/Helm port forwards, WASM processes and their live tests
+| Kernel support introduced in Linux 6.9. Unsupported kernels or unverifiable
+  process receipts fail closed; a cached integer PID does not authorize cleanup.
+  Non-root users select local ports of 1024 or greater; dotx does not elevate
+  background forwarding processes.
+
+| Antora, the Antora PDF extension, Asciidoctor PDF, and Mermaid CLI
+| Building the HTML/PDF documentation site, Mermaid diagrams and Ruby script syntax checks
+| CI uses Node.js 26 and Ruby 4.0; `task docs:check` reports the locally
+  installed tool versions; see <<build-the-documentation>>
+|===
+
+=== Temporary storage
+
+Keep the checkout and generated build outputs on a disk with sufficient free
+space. Full Go race/coverage builds and Contract-tool installation can exhaust
+a small memory-backed `/tmp`, even when individual tests need no deployment.
+
+If a gate reports `disk quota exceeded` or `no space left on device`, check both
+the checkout filesystem and temporary storage. Set `TMPDIR` to a private,
+disk-backed directory *outside every Git checkout*, then rerun the failed gate.
+Negative Git-discovery tests deliberately remove fixture metadata; a parent
+checkout must not become an accidental fallback. Changing `TMPDIR` alone does
+not relocate generated files under the checkout's `target` directories.
+
+Retain failed logs and verify the rerun; a storage failure is not a passed test.
+Do not delete shared temporary files, other runs' resources or user caches.
+
+== Check out the repository
+
+[source,bash]
+----
+git clone https://github.com/MARE-EU-Project/DOT-Design.git
+cd DOT-Design
+git submodule update --init --recursive
+----
+
+`DOT-Design`, `DOT-CLI`, and `DOT-Repository` may require organization access.
+The https://github.com/MARE-EU-Project/DOT-Docs[DOT-Docs source] is public.
+The generated Schema and high-level Skill classifications are tracked inside
+`DOT-Repository` and require no additional checkout.
+
+When updating submodules, commit and push the child repositories first, then
+push the parent branch with a missing-submodule-commit check:
+
+[source,bash]
+----
+git -c push.recurseSubmodules=check -c push.followTags=false push
+----
+
+This refuses to publish a parent whose child commits are unavailable remotely.
+Release tags are published separately after qualification; a branch push must
+not publish prepared tags implicitly.
+
+== Verify the domain model
+
+The domain module uses plain JUnit tests and does not start a service:
+
+[source,bash]
+----
+mvn -pl DOT-Domain test
+----
+
+Run the complete Java build with:
+
+[source,bash]
+----
+mvn clean install
+# equivalent Task alias
+task mci
+----
+
+The build generates CycloneDX JSON and XML software bills of materials during
+the Maven `verify` phase.
+
+Ordinary Maven builds generate PlantUML source under `DOT-Domain/target`; they
+leave committed diagram images unchanged. To render and refresh the tracked
+exports explicitly, run `task docs:domain:generate` (which enables the
+`publish-domain-diagram` profile). Release packaging requires clean committed
+sources, including those exports. If rendering changes a tracked SVG, diagnose
+the source, renderer and fonts; do not discard the difference blindly or weaken
+the provenance guard to make packaging pass.
+
+For a stable release, set the Antora descriptor to the exact release version
+and stage the selected catalogue gitlink before regenerating the reference.
+The HTML and PDF link Java sources to the release tag and generated schemas
+to that catalogue commit. Return to the Next descriptor before regenerating
+development exports.
+
+== Install and test dotx
+
+`DOT-CLI` is an independent Go module and is not part of the Maven reactor:
+
+DOT-Design `VERSION`, its Maven artifacts and the pinned `DOT-CLI/VERSION`
+share the same version number. Run `task testing:version:alignment` to verify
+the checkout. Independent repositories and publication jobs do not imply
+independent version numbers; source revisions still identify unreleased changes.
+Antora keeps current development content under `Next`, preserving stable tags.
+
+Install the standalone release with Go 1.27 or later. For the private module,
+authenticate Git first as described in xref:getting-started.adoc[the Prometheus Compose tutorial]
+and bypass the public Go proxy for this organization in this command only:
+
+[source,bash,subs="+attributes"]
+----
+GOPRIVATE='github.com/MARE-EU-Project/*' go install github.com/MARE-EU-Project/DOT-CLI/cmd/dotx@v{dot-cli-release-version}
+dotx version
+----
+
+The GitHub release also provides a checksummed Linux-amd64 binary, build
+metadata, and a manifest that pins the exact DOT-CLI source plus the
+DOT-Design and DOT-Repository acceptance revisions. For source development or
+the complete cross-repository suite, build the checked-out submodule instead:
+
+[source,bash]
+----
+task cli:build
+task cli:test
+task cli:install
+dotx --version
+----
+
+`task cli:install` installs the pinned checkout into `GOBIN` or `GOPATH/bin`
+and installs Bash completion. Keep that directory on `PATH`; project tasks,
+test harnesses, examples, and CI all invoke the same `dotx` command rather than
+a repository-local binary.
+
+== Run GitHub workflow gates locally
+
+For quick feedback while editing, from the *DOT-Design checkout root*:
+
+[source,bash]
+----
+task check
+----
+
+This source-read-only check uses existing authorities for version alignment,
+generated Go/schema drift, Go formatting and `go vet`, and syntax-checks
+maintained Python, Bash, Node and Ruby scripts without executing their bodies.
+It includes staged, unstaged and untracked sources, but excludes generated
+outputs, negative fixture sources and user presentation files. Have the
+documented toolchains and pinned quicktype/dependency caches prepared first:
+offline mode fails on a cold cache instead of downloading or installing tools.
+Temporary files and compiler caches may be used; tracked files are not repaired.
+This is *not* Java/Go test acceptance, full CI, live rehearsal or release proof.
+
+For focused model/code iterations, start with the deployment-free gate:
+
+[source,bash]
+----
+task testing:models
+----
+
+It checks Java validation/serialization and coverage, all public-model corpus
+examples against generated schemas, Go bindings, CLI race tests and coverage,
+offline catalogue validation and reviewed locks. It starts no workloads or
+GitHub workflows. First-use setup may download pinned test tools. A coding-only
+push does not qualify a release or necessarily publish Antora; `[skip ci]`
+remains an explicit option for an authorized, locally tested batch, not a
+replacement for required release checks.
+
+GitHub Actions and local pre-push validation share the root Taskfile test
+bodies. Actions still provisions clean toolchains and publishes artifacts, but
+the build, validation, conformance, coverage, runtime, and documentation
+commands are not CI-only shell fragments.
+
+Ordinary test/report archives are best-effort. If an optional upload fails
+(including exhausted GitHub storage quota), the workflow emits a warning and
+job summary; tests, security checks and cleanup retain their original results.
+This covers any optional upload failure, not just quota errors. A green test
+run does not guarantee a downloadable archive or release qualification.
+Release evidence and artifacts consumed by another job or Pages remain
+mandatory. The optional `dot-docs-site` archive is not used for publication:
+the documentation workflow publishes the locally verified site directly to
+the publication branch, and publication failures still fail the job.
+Run `task testing:ci:artifacts` to check this boundary, including negative
+regressions. The check also runs in the deterministic workflow gate.
+
+After the Contract-tool bootstrap, inspect the one source/acceptance pin report:
+
+[source,bash]
+----
+task testing:acceptance:pins
+# Before pushing repositories that depend on unpublished acceptance commits:
+task testing:acceptance:pins -- --remote
+----
+
+The report checks bootstrap copies against `DOT-CLI/release/acceptance.json`
+and the catalogue workflow's CLI authority. It distinguishes current source
+revisions and dirty state from acceptance snapshot revisions. The optional
+read-only `gh` check requires repository access and fails if any dependency
+commit is unavailable on GitHub; it does not publish it. Publish acceptance
+foundation commits on explicit branches first when necessary, then CLI,
+catalogue and Design. Before each dependent push, rerun the remote check and
+retain the missing-submodule-commit push guard above. Equal version labels,
+available commits and successful declaration checks do not qualify live APIs.
+
+`task testing:ci:tools` audits existing workflow action pins and tool-version
+authorities, including missing/late Node setup regressions. It uses the pinned
+Contract-tool Python environment; bootstrap it through the ordinary conformance
+gate, not an implicit runner-global package. These checks are included in
+`task ci:contract-conformance` and the full deterministic gate.
+
+[source,bash]
+----
+task ci:prepare
+task ci:deterministic
+task ci:compatibility-matrix
+----
+
+`ci:prepare` installs the pinned DOT-CLI checkout and verifies that `dotx
+version` matches the root `VERSION`. `ci:deterministic` runs every deterministic
+non-live release workflow gate, including Java and Go tests, schema drift, official
+Contract validation, repository and Connector conformance, Composition v1,
+lifecycle recovery, upgrade, all PoC dry-runs, external-DOT rendering,
+coverage, Antora, and PDF generation. Individual equivalents are available as
+`ci:build`, `ci:contract-conformance`, `ci:repository-conformance`,
+`ci:coverage`, and `ci:docs`.
+
+Release package checks require the complete expected set of regular files and
+exactly one checksum per asset. Extra entries, symlinks, missing or duplicate
+digests, and changed bytes fail before execution. The Design and CLI checkers
+share this guard; downloaded Design releases use the same package checker before
+installation. `task testing:release:channel` exercises the Design package and
+download-step regressions without network access or deployment; CLI `task ci`
+also exercises the shared guard. Checksums establish integrity, not publisher trust.
+The documentation guard also requires a versioned component's installation
+commands to select that same CLI release. Only Next may retain the selected
+stable binary while documenting unreleased source features.
+
+Publication regressions can also run alone:
+
+[source,bash]
+----
+task docs:publication:test
+----
+
+These tests create their own release-history fixtures and verify a shallow,
+tag-free checkout, including concurrent site/badge updates against disposable
+local Git remotes. Actual versioned-site publication still requires complete
+release-tag history; its audit rejects missing history rather than silently
+omitting stable documentation. No runner reconfiguration is needed for these
+tests.
+
+On push and pull-request events, the live workflows compare the exact Design
+and pinned child-repository Git trees. Only allowlisted, non-executable
+documentation changes can deliberately skip their live suites; these are
+reported as *skipped*, never as successful runtime acceptance. Documentation
+and conformance remain required. Missing history, changed definitions, schemas,
+locks, code, workflows, tool configuration, or unknown paths keep full live
+gates. Manual and scheduled executions always keep those gates. The classifier
+does not change which local checks you must run for a code change.
+
+Run its deployment-free regressions with:
+
+[source,bash]
+----
+python3 scripts/test-ci-change-scope.py
+ruby DOT-Docs/scripts/test-workflow-impact.rb
+----
+
+For a complete live gate, prepare the PoC source access and Docker Buildx
+requirements in the
+https://github.com/MARE-EU-Project/DOT-Design/tree/main/DOT-Testing/e2e[end-to-end test guide]
+as well as the runtime prerequisites below. Then choose one command:
+
+[source,bash]
+----
+task ci:live  # live workflows
+# Or run the deterministic and live workflows together:
+# task ci:all
+----
+
+The live gate requires Docker, Minikube, Kubernetes, Helm, Wasmtime,
+Vagrant/libvirt, writable KVM access, Rust 1.98.1 with the `wasm32-wasip2`
+target, and network access for the first official WASI HTTP sample build. The
+shared task fetches the exact pinned `sample-wasi-http-rust` revision into an
+ignored test cache, builds it with Cargo, and passes it to the runtime test, so
+local and GitHub executions cannot silently omit the WASI HTTP assertions.
+Set `WASI_HTTP_COMPONENT` only to reuse an already built component. The live
+gate performs runtime mutation and cleanup;
+`ci:deterministic` is the normal pre-push default.
+
+Each self-hosted runner account needs its own working local Minikube profile and
+tool permissions. The multi-service rehearsal can initialize/select Minikube
+when no context is selected; it rejects a foreign context or unreadable
+configuration before starting anything. Missing tools and unavailable profiles
+remain failures, not skipped acceptance. Use the documented runner-selection
+variables to route runtime jobs to a properly provisioned account; do not copy
+another user's kubeconfig or silently adopt its workloads.
+
+For a Vagrant runtime on Ubuntu, install or reconcile the complete provider
+boundary and then open a new login session so the `libvirt` and `kvm` groups
+are active:
+
+[source,bash]
+----
+dotx tool install vagrant
+dotx tool check vagrant
+----
+
+The installer selects `qemu-kvm` when the distribution provides it and falls
+back to `qemu-system-x86` on releases such as Ubuntu 26.04. The readiness check
+also verifies the pinned `vagrant-libvirt` plugin, the `qemu:///system`
+connection, the default libvirt network, and `/dev/kvm` access.
+
+=== Select GitHub Actions runners
+
+The repository variable `DOT_DESIGN_RUNNER` defaults to `self-hosted` for build,
+validation, documentation and WebAssembly jobs. Set it to `ubuntu-latest` to
+use GitHub-hosted runners for those jobs.
+
+* `DOT_DESIGN_CONTAINER_RUNNER` optionally selects a Docker/Compose/Minikube
+  runner; otherwise these jobs inherit `DOT_DESIGN_RUNNER`.
+* `DOT_DESIGN_VM_RUNNER` selects the Vagrant/libvirt runner. Configure it only
+  for a label with verified KVM/libvirt access. When unset, the Vagrant job is
+  skipped, not passed; required release acceptance still needs a qualified run.
+
+Restrict access to self-hosted runners, keep their software current, and never
+expose privileged runners to untrusted forks. Runner administration and service
+permissions are infrastructure concerns, not a reason to weaken test assertions.
+
+=== Maintain dependencies
+
+Dependency versions are managed by the root `pom.xml`. GitHub Actions use
+immutable commit pins with release comments. Dependabot proposes Maven/Actions
+updates weekly; updates retain the applicable build, conformance and live gates.
+
+[source,bash]
+----
+task mci       # complete Maven build
+task update    # propose latest non-prerelease dependencies
+----
+
+Use `task --list` for the available aliases. Dependency updates are intentional
+source changes, not prerequisites for running an existing DOT.
+
+[[clean-code-boundaries]]
+== Clean-code boundaries
+
+Prefer small, behavior-preserving refactorings over a new framework or a
+repository-wide rewrite. Split by responsibility, not by arbitrary file length.
+Create a package or interface only when it establishes a real dependency
+boundary; cohesive files in an existing package are often enough.
+
+[cols="2,4",options="header"]
+|===
+| Responsibility | Authority and boundary
+
+| Portable models
+| DOT-Domain Java classes, generated JSON Schemas and generated Go inputs.
+  No hand-maintained input-model copies, persistence annotations or runtime adapters.
+
+| Portable policy
+| `DOT-CLI/domain/policy`: in-memory invariants only. Pure domain packages
+  cannot import feature adapters, filesystem/process APIs or network clients.
+
+| Input and resolution
+| Validate raw documents before generated-model decoding. Reuse the existing
+  Contract parsers and verified-payload authority. Resolution may read verified
+  inputs, but must not deploy or adopt runtime state.
+
+| Execution
+| Explicit preparation, runtime mutation, recorded ownership and cleanup.
+  Keep adapter differences visible; preserve the order of preflight, state
+  recording and mutations. A rendering success is not runtime acceptance.
+
+| Presentation
+| Format existing results and diagnostics. Do not resolve compatibility,
+  read Secrets or mutate state inside renderers.
+
+| Test fixtures
+| `internal/testsupport` is test-only. Production dependency checks reject
+  even an indirect import through another production package.
+|===
+
+The CLI's composition files separate command dispatch/options, document
+decoding, DOT/Contract loading, resolution, deployment-input validation,
+materialization, state/locking, recovery and rendering. Runtime files separately
+handle selection, forwarding, Helm/Kubernetes configuration and execution.
+This is source organization, not a new portable model or a user-facing change.
+
+=== Review a change
+
+* Use meaningful names: declaration, resolved composition, deployment
+  selection, verified payload and recorded state are different things.
+* Prefer guard clauses and one clear responsibility per function. Share a
+  rule only when it has the same meaning, not merely similar syntax.
+* Pass external dependencies explicitly where they improve isolation.
+  Materialization accepts invocation-scoped environment lookups and temporary
+  file factories; new tests need not replace a process-wide hook.
+* Preserve absent-versus-empty values, native Secret references, error causes
+  and secret-safe command diagnostics. Never print resolved credentials.
+* Check write counts as well as errors before publishing a generated file.
+  Failed materialization must preserve the input and clean its partial output.
+* Keep characterization, negative and ownership/cleanup regressions. Coverage
+  is a gate, not proof of correct behavior. Existing shared OS hooks still
+  require serial tests; do not add `t.Parallel` around their replacement.
+* Put whole-suite scratch storage outside Git and Go module trees: repository
+  discovery tests need genuinely unrelated ancestors. For focused Git-negative
+  controls, bound discovery at the fixture's parent with
+  `GIT_CEILING_DIRECTORIES` and exercise an ignored ancestor repository too.
+* Use existing parser/resolver benchmarks before optimizing. Do not introduce
+  caching that bypasses digest re-verification or hides corrupt-cache failures.
+* Record a durable architecture decision when a boundary, compatibility promise
+  or ownership policy changes. A routine function move needs no new ADR.
+
+The CLI dependency regressions run in ordinary `go test ./...` and `task ci`.
+Java architecture tests reuse the existing test-only JavaParser dependency to
+check production imports, qualified types and annotations; they do not add a
+production dependency or change model serialization. Generated-artifact drift,
+shared model corpora and reviewed locks remain separate checks.
+Dependency allowlists require review when adding a domain dependency; they are
+architecture guards, not a runtime sandbox or a replacement for behavior tests.
+
+For current-source diagnostic parser/resolver baselines, from the *DOT-Design checkout root*:
+
+[source,bash]
+----
+task cli:bench
+----
+
+From a *DOT-CLI checkout root* with the matching Design fixtures and catalogue,
+use `task bench`. Both routes run the existing operation-resolution and
+monitoring benchmarks with allocation reporting and three samples; the Taskfile
+owns the benchmark options.
+
+Use the same source fixtures, verified cache, toolchain and otherwise idle host
+for comparisons. These benchmarks have no machine-dependent pass threshold.
+Use xref:verification-and-examples.adoc#opt-in-maintainer-checks[the composition
+performance task] to measure complete CLI commands on the canonical graphs.
+Fuzz targets in `authoring_fuzz_test.go` exercise the real four-standard
+selector and composition parser; seed execution is part of ordinary tests.
+Longer fuzz campaigns supplement, rather than replace, regression tests.
+The recorded
+https://github.com/MARE-EU-Project/DOT-Design/blob/main/DOT-Testing/performance/clean-code-baseline.md[clean-code baseline]
+retains all three measured samples and their concurrent-load limitations; it
+does not claim a speedup from moving declarations between files.
+
+== Editor assistance from the domain schemas
+
+After changing DOT-Domain, generate schemas with the Java build, then run these
+from the DOT-Design checkout:
+
+[source,bash]
+----
+task cli:domain:generate
+task cli:domain:check
+task cli:domain:generation:test
+----
+
+The read-only check covers all generated Go domain bindings, embedded validation
+schemas, the authoring output projection and Composition artifacts. It reports
+changed, missing or orphaned generated files without repairing the checkout.
+Fix drift by regenerating and reviewing it, not by editing generated Go files.
+The authoring projection derives field names, types and order from the domain
+schemas/generated bindings; frozen outputs protect readable JSON and existing
+omission behavior. Node and quicktype remain build-time tools, not dependencies
+of the installed CLI.
+
+Core model and field descriptions are generated from DOT-Domain's Jackson
+annotations. Editors can show these descriptions alongside the same types,
+required fields and exact enum spellings used by validation. Do not edit
+generated schemas to change model documentation.
+
+For a DOT-Design workspace, a VS Code JSON association can be configured in your
+local user/workspace settings (not in `dot.json`):
+
+[source,json]
+----
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["**/dot.json"],
+      "url": "./DOT-Repository/Schema/schema.json"
+    }
+  ],
+  "yaml.schemas": {
+    "./DOT-Repository/Schema/composition-v1.schema.json": "**/composition.yaml"
+  }
+}
+----
+
+The YAML association requires an editor YAML language extension. In a standalone
+DOT-Repository checkout, use `./Schema/` instead. Keep associations editor-side:
+adding `$schema` to a portable Composition is not supported. Editor hints do not
+replace `dotx validate`, semantic validation, reviewed locks or live acceptance.
+
+== Validate a DOT
+
+`dotx validate` reads `dot.json` at the project root, falling back to
+`dot/dot.json`. The selected file is the unique DOT deployment definition;
+unreferenced Dockerfiles, Compose files, Kubernetes manifests, Helm charts, and
+scripts are not inferred.
+
+[source,bash]
+----
+dotx validate DOT-Repository/DOTs/testing/contract-standards/provider/1.3.0 \
+  --schema DOT-Repository/Schema/schema.json
+dotx validate DOT-Repository/DOTs/external/Keycloak/26.8.1 \
+  --schema DOT-Repository/Schema/schema.json --profile reusable
+dotx inspect DOT-Repository/DOTs/testing/contract-standards/provider/1.3.0 --json
+----
+
+Base validation checks the JSON Schema and DOT-level Connector, Contract,
+service-port, CDI, and sensitive-default relationships. Every declared Contract
+must be a complete URL/SHA-256 declaration in the owning `dot.json`. The validator never searches repository-level Contract
+directories or sibling DOTs as implicit fallbacks. A provider containing only
+owned declarations can be copied and validated with an explicit schema path
+and access to its verified payloads. A consumer's external owner-qualified `contractId`
+references still need their exact originating DOTs: pass the matching catalogue
+with `--repository DOT-Repository`. An explicit schema alone cannot supply those
+definitions; a detached consumer must fail rather than guess an origin.
+A URL-backed definition declares one structured payload:
+
+[source,json]
+----
+"payload": {
+  "url": "https://raw.githubusercontent.com/vendor/project/v1.2.3/openapi.yaml",
+  "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}
+----
+
+Raw Contract text and the former flat `payloadUrl`/`payloadSha256` shape are
+rejected. Validation downloads the exact bytes, rejects non-HTTPS or mutable raw-GitHub branch URLs,
+verifies the digest, parses the declared standard/format, and resolves Connector
+selectors. Missing IDs, incomplete declarations, digest mismatches, and
+unresolved selectors always fail validation. Use `--profile
+reusable` before publishing a stable reusable DOT. That profile additionally
+requires at least one pinned Contract, rejects unused Contracts, and requires
+every deployment to bind each Contract-backed provided Connector exactly once
+through a service that declares the same Contract. Explicit contractless
+Connectors retain base-validation evidence only; they are never silently promoted
+to Contract-backed interoperability.
+
+For an external product, prefer a complete root Contract declaration pointing
+to an official versioned vendor raw file. A full Git commit or release-version
+tag is accepted for `raw.githubusercontent.com`; `main`, `master`, and other
+mutable branch names are rejected. When no official usable raw machine-readable
+Contract exists, catalogue declarations may point to a clearly attributed
+derived/adapter document hosted in a secret GitHub Gist. Use the HTTPS host
+`gist.githubusercontent.com` with path
+`owner/gist-id/raw/40-character-revision/filename` and the SHA-256 of the exact
+raw bytes. Unversioned Gist URLs, HTML Gist pages
+and Gist query parameters are rejected. A secret Gist is unlisted, not private;
+anyone with its URL can read it without authentication. The CLI does not send
+GitHub tokens to Gist downloads. Keep the original source, license and authority
+in the Gist's `PROVENANCE.json`; hosting does not make a derived document official
+or prove live acceptance. Existing unresolved license notices remain unresolved.
+
+All current catalogue declarations now include their URL-backed metadata.
+No local Contract directory is required or used. Compositions select the exact
+owning DOT with `source: repository://name@release`, retaining the originating
+Contract ID. Run `dotx validate DOT-Repository` online once, then use
+`dotx validate DOT-Repository --offline`. The shared digest cache lives under
+`$XDG_CACHE_HOME/dotx/contracts/sha256/` (normally `~/.cache/` on Linux).
+Every cache read rechecks SHA-256; a cold offline cache fails without downloads
+or writes, and corruption is never silently repaired. Payload availability is
+not producer acceptance. Shared Contract IDs still require identical metadata
+and bytes; root ID-only declarations cannot fall back to local or sibling files.
+For private raw GitHub URLs, `dotx` reads `MARE_READ_ONLY_TOKEN`, falling back
+to `GITHUB_TOKEN`, and sends it only to `raw.githubusercontent.com`; credentials
+must never appear in `payload.url`.
+Inspection provides a normalized, machine-readable view without deploying
+anything.
+
+[#_validate_and_inspect_a_composition]
+== Validate and inspect a composition
+
+Use the full checkout with initialized submodules and the source-built CLI
+from <<_install_and_test_dotx,Install and test dotx>>. Run these commands from
+the *DOT-Design root*, in order in the same Bash terminal, with that `dotx` on
+`PATH`. Stop if a block fails. Keep any earlier quickstart
+or evaluation-kit attempt separate and verify its cleanup before switching
+binaries or catalogues.
+
+The canonical example connects Keycloak, APISIX, and an OAuth client. First
+check the committed lock and validate the declaration:
+
+[source,bash]
+----
+composition=DOT-Repository/Compositions/keycloak-apisix-oauth/composition.yaml
+dotx compose lock "$composition" --check &&
+dotx compose validate "$composition"
+----
+
+Continue only after both commands succeed. Inspect the locked graph in the
+terminal or as JSON:
+
+[source,bash]
+----
+dotx compose inspect "$composition" --locked &&
+dotx compose inspect "$composition" --locked --json
+----
+
+The three Edges connect Keycloak discovery to APISIX, Keycloak's token endpoint
+to the OAuth client, and APISIX's protected operation to that client. Inspection
+shows the selected instances, endpoints, security requirements and configuration
+destinations. Preview the Kubernetes actions for that same locked graph:
+
+[source,bash]
+----
+dotx compose apply "$composition" --locked --dry-run
+----
+
+These commands start no workloads and write no lifecycle state. They may fetch
+and cache referenced documents. `lock --check` verifies the committed inputs;
+validation checks references and compatibility; the dry-run previews deployment
+commands. None of these checks establishes a live authenticated exchange.
+
+Read xref:composition-lifecycle.adoc#validation-resolution-and-lifecycle[Validation,
+resolution, and lifecycle] before a live apply. For a prepared Kubernetes
+scenario that checks anonymous rejection and authenticated access, follow
+xref:guided-demo.adoc[Guided demo] and
+xref:verification-and-examples.adoc[Verification and examples].
+
+== Verify the authoritative repository
+
+Recursively discover and validate every definition. External/internal paths
+record ownership; Contract-backed external/internal bundles receive the strict
+reusable profile:
+
+[source,bash]
+----
+dotx validate DOT-Repository
+dotx repository inspect \
+  contract-standards-provider@1.3.0 \
+  --repository DOT-Repository --json
+----
+
+The same command is the required DOT-Repository GitHub Actions gate for every
+change below `DOTs/` or `.gitmodules`. The filesystem is authoritative; no
+separate inventory or validation wrapper is maintained.
+
+Run `task testing:contracts:portability` to copy providers into isolated
+temporary directories and validate them offline against the explicit catalogue
+schema. For consumers, it first requires detached validation to fail with
+`CONTRACT_SOURCE_RESOLUTION`, then supplies an isolated catalogue containing
+only their explicitly declared origins. This is also part of
+`ci:repository-conformance`; it detects undeclared file fallbacks without
+pretending a dependency can resolve in isolation. Each owned Contract carries
+its complete URL/hash declaration. Offline verification uses the digest cache
+outside the bundle, never local Contract assets. See
+xref:authoring-anchors.adoc[external Contract ownership and source references].
+
+=== Check configuration coverage
+
+The configuration audit lists declared environment variables and files and
+maps each external deployment profile to the live checks that verify its
+effective settings. Use it to find the test for the profile you are changing
+and to see where upstream tools provide only one configuration method.
+https://github.com/MARE-EU-Project/DOT-Design/blob/main/DOT-Testing/CONFIGURATION-AUDIT.md[Catalogue configuration audit]
+
+== Run the composition conformance gate
+
+[source,bash]
+----
+task testing:conformance
+----
+
+This gate combines Java domain tests, Go tests, repository-wide schema
+validation, Contract checks, composition validation/resolution, and dry-run
+scenario checks. It does not claim that external partner systems or production
+networks were exercised.
+
+Run only the versioned composition production profile with:
+
+[source,bash]
+----
+task testing:compose:acceptance
+----
+
+This gate writes revision-pinned, secret-free JSON evidence below
+`DOT-Testing/e2e/target/`.
+
+[[build-the-documentation]]
+== Build the documentation
+
+Run these commands from the *DOT-Design checkout root*. Install the
+documentation toolchain once, then check availability:
+
+[source,bash]
+----
+task docs:setup
+task docs:check
+----
+
+For an editing pass, build the Antora HTML site and PDF exports:
+
+[source,bash]
+----
+task docs:build
+----
+
+Open the changed Next pages under `DOT-Docs/build/site` and check the rendered
+headings, links, code blocks and any affected PDFs. Complete release-tag
+history is required for the versioned site. The browser checks also require a
+host that permits local TCP sockets.
+
+Before handing off a docs change, run the workflow-equivalent check:
+
+[source,bash]
+----
+task ci:docs
+----
+
+It adds source and publication regressions, runs the same build, and audits the
+rendered public tree. For changes to the generated model reference or catalogue
+interface inventory, also run `task docs:domain:check` or
+`task docs:contracts:check` respectively.
+
+To rebuild and serve the site locally:
+
+[source,bash]
+----
+task docs:run
+----
+
+Open `http://localhost:8000`. Make corrections in the AsciiDoc sources and
+rebuild to refresh the ignored site output.
+
+Mermaid sources are stored as Antora attachments and rendered locally by
+`task docs:diagrams`. The renderer produces SVG for the HTML site and
+high-resolution PNG for PDF export; both outputs are committed so a clean
+checkout can resolve every Antora resource. Each source includes an accessible
+title and description, and each AsciiDoc image macro supplies alternative text.
+
+`task docs:build` regenerates the diagrams before building either output. The
+toolchain is version-pinned and does not send architecture content to an
+external rendering service. Edit the `.mmd` source, never the generated SVG or
+PNG, then run the full documentation build to verify both renderers.
+
+== Where to continue
+
+* xref:guided-demo.adoc[Guided demo] for a presentation-ready walkthrough from
+  catalogue validation to cross-standard resolution and optional live probes.
+* xref:architecture.adoc[Architecture] for system and ownership boundaries.
+* xref:anchors-and-composition.adoc[Connecting the DOTs] for the model
+  overview and task-oriented composition guides.
+* xref:verification-and-examples.adoc[Verification and examples] for evidence
+  levels and MARE PoC scenarios.
+* xref:dot-domain:index.adoc[DOT-Domain] for Java model details.
+* xref:integration-handoff.adoc[Integration handoff] for catalogue and composer implementers.
