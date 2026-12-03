@@ -105,7 +105,9 @@ DOT-Design. Editing the source branch alone does not deploy the site.
 
 The DOT-Design workflow builds the pinned source and publishes generated files
 to `gh-pages` after the pin reaches DOT-Design `main`. It can also be started
-manually from GitHub Actions.
+manually from GitHub Actions. The site links public source pages to the
+corresponding AsciiDoc on DOT-Docs `main`. Older versions built from the
+private DOT-Design history do not show an edit link.
 
 Site, coverage, and workflow-badge publishers use independent Actions
 concurrency groups so a burst of badge events cannot evict a pending Antora

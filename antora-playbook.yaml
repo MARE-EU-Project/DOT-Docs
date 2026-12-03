@@ -13,7 +13,8 @@ content:
   sources:
     - url: .
       branches: HEAD
-      edit_url: false
+      # GitHub edits target main even when CI builds a detached submodule pin.
+      edit_url: 'https://github.com/MARE-EU-Project/DOT-Docs/edit/main/{path}'
 output:
   dir: DOT-Docs/build/site
 ui:
