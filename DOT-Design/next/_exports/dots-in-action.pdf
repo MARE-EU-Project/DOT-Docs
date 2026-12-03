@@ -4,16 +4,16 @@
 << /Title (DOTs in Action)
 /Creator <feff>
 /Producer (Asciidoctor PDF 2.3.27, based on Prawn 2.4.0)
-/ModDate (D:20261127015819+01'00')
-/CreationDate (D:20261127015819+01'00')
+/ModDate (D:20261203184126+01'00')
+/CreationDate (D:20261203184126+01'00')
 >>
 endobj
 2 0 obj
 << /Type /Catalog
 /Pages 3 0 R
 /Names 12 0 R
-/Outlines 330 0 R
-/PageLabels 379 0 R
+/Outlines 331 0 R
+/PageLabels 380 0 R
 /PageMode /UseOutlines
 /OpenAction [7 0 R /FitH 841.89]
 /ViewerPreferences << /DisplayDocTitle true
@@ -23,7 +23,7 @@ endobj
 3 0 obj
 << /Type /Pages
 /Count 37
-/Kids [7 0 R 10 0 R 15 0 R 17 0 R 41 0 R 51 0 R 58 0 R 65 0 R 73 0 R 79 0 R 82 0 R 87 0 R 89 0 R 95 0 R 99 0 R 102 0 R 107 0 R 114 0 R 119 0 R 123 0 R 126 0 R 131 0 R 139 0 R 143 0 R 147 0 R 151 0 R 158 0 R 160 0 R 166 0 R 176 0 R 186 0 R 189 0 R 196 0 R 201 0 R 210 0 R 217 0 R 227 0 R]
+/Kids [7 0 R 10 0 R 15 0 R 17 0 R 41 0 R 51 0 R 58 0 R 65 0 R 73 0 R 79 0 R 82 0 R 87 0 R 89 0 R 95 0 R 99 0 R 102 0 R 107 0 R 114 0 R 119 0 R 123 0 R 126 0 R 132 0 R 140 0 R 144 0 R 148 0 R 152 0 R 159 0 R 161 0 R 167 0 R 177 0 R 187 0 R 190 0 R 197 0 R 202 0 R 211 0 R 218 0 R 228 0 R]
 >>
 endobj
 4 0 obj
@@ -71,7 +71,7 @@ ET
 BT
 424.19062 330.0735 Td
 /F1.0 10.5 Tf
-[<56> 60.05859 <657273696f6e204e6578742c20323032362d31312d3237>] TJ
+[<56> 60.05859 <657273696f6e204e6578742c20323032362d31322d3033>] TJ
 ET
 
 0.0 0.0 0.0 SCN
@@ -99,11 +99,11 @@ endobj
 << /Type /Font
 /BaseFont /eb1f02+NotoSerif
 /Subtype /TrueType
-/FontDescriptor 384 0 R
+/FontDescriptor 385 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 386 0 R
-/ToUnicode 385 0 R
+/Widths 387 0 R
+/ToUnicode 386 0 R
 >>
 endobj
 9 0 obj
@@ -2077,7 +2077,7 @@ endobj
 /F1.0 8 0 R
 >>
 >>
-/Annots [238 0 R 239 0 R 240 0 R 241 0 R 242 0 R 243 0 R 244 0 R 245 0 R 246 0 R 247 0 R 248 0 R 249 0 R 250 0 R 251 0 R 252 0 R 253 0 R 254 0 R 255 0 R 256 0 R 257 0 R 258 0 R 259 0 R 260 0 R 261 0 R 262 0 R 263 0 R 264 0 R 265 0 R 266 0 R 267 0 R 268 0 R 269 0 R 270 0 R 271 0 R 272 0 R 273 0 R 274 0 R 275 0 R 276 0 R 277 0 R 278 0 R 279 0 R 280 0 R 281 0 R 282 0 R 283 0 R 284 0 R 285 0 R 286 0 R 287 0 R 288 0 R 289 0 R 290 0 R 291 0 R 292 0 R 293 0 R 294 0 R 295 0 R 296 0 R 297 0 R 298 0 R 299 0 R 300 0 R 301 0 R 302 0 R 303 0 R 304 0 R 305 0 R 306 0 R 307 0 R 308 0 R 309 0 R 310 0 R 311 0 R 312 0 R 313 0 R 314 0 R 315 0 R 316 0 R 317 0 R 318 0 R 319 0 R 320 0 R 321 0 R 322 0 R 323 0 R]
+/Annots [239 0 R 240 0 R 241 0 R 242 0 R 243 0 R 244 0 R 245 0 R 246 0 R 247 0 R 248 0 R 249 0 R 250 0 R 251 0 R 252 0 R 253 0 R 254 0 R 255 0 R 256 0 R 257 0 R 258 0 R 259 0 R 260 0 R 261 0 R 262 0 R 263 0 R 264 0 R 265 0 R 266 0 R 267 0 R 268 0 R 269 0 R 270 0 R 271 0 R 272 0 R 273 0 R 274 0 R 275 0 R 276 0 R 277 0 R 278 0 R 279 0 R 280 0 R 281 0 R 282 0 R 283 0 R 284 0 R 285 0 R 286 0 R 287 0 R 288 0 R 289 0 R 290 0 R 291 0 R 292 0 R 293 0 R 294 0 R 295 0 R 296 0 R 297 0 R 298 0 R 299 0 R 300 0 R 301 0 R 302 0 R 303 0 R 304 0 R 305 0 R 306 0 R 307 0 R 308 0 R 309 0 R 310 0 R 311 0 R 312 0 R 313 0 R 314 0 R 315 0 R 316 0 R 317 0 R 318 0 R 319 0 R 320 0 R 321 0 R 322 0 R 323 0 R 324 0 R]
 >>
 endobj
 11 0 obj
@@ -2089,7 +2089,7 @@ endobj
 >>
 endobj
 13 0 obj
-<< /Kids [84 0 R 145 0 R 178 0 R 85 0 R 221 0 R]
+<< /Kids [84 0 R 146 0 R 179 0 R 85 0 R 222 0 R]
 >>
 endobj
 14 0 obj
@@ -2251,7 +2251,7 @@ endobj
 /Font << /F1.0 8 0 R
 >>
 >>
-/Annots [324 0 R 325 0 R 326 0 R 327 0 R 328 0 R 329 0 R]
+/Annots [325 0 R 326 0 R 327 0 R 328 0 R 329 0 R 330 0 R]
 >>
 endobj
 16 0 obj
@@ -3577,7 +3577,7 @@ endobj
 /F4.0 37 0 R
 >>
 /XObject << /I1 23 0 R
-/Stamp1 381 0 R
+/Stamp1 382 0 R
 >>
 >>
 /Annots [20 0 R 21 0 R 26 0 R 27 0 R 28 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 38 0 R 39 0 R]
@@ -3590,11 +3590,11 @@ endobj
 << /Type /Font
 /BaseFont /3561c5+NotoSerif-Bold
 /Subtype /TrueType
-/FontDescriptor 388 0 R
+/FontDescriptor 389 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 390 0 R
-/ToUnicode 389 0 R
+/Widths 391 0 R
+/ToUnicode 390 0 R
 >>
 endobj
 20 0 obj
@@ -3709,11 +3709,11 @@ endobj
 << /Type /Font
 /BaseFont /dfd718+NotoSerif-Italic
 /Subtype /TrueType
-/FontDescriptor 392 0 R
+/FontDescriptor 393 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 394 0 R
-/ToUnicode 393 0 R
+/Widths 395 0 R
+/ToUnicode 394 0 R
 >>
 endobj
 25 0 obj
@@ -3756,11 +3756,11 @@ endobj
 << /Type /Font
 /BaseFont /ea3175+NotoSerif
 /Subtype /TrueType
-/FontDescriptor 396 0 R
+/FontDescriptor 397 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 398 0 R
-/ToUnicode 397 0 R
+/Widths 399 0 R
+/ToUnicode 398 0 R
 >>
 endobj
 30 0 obj
@@ -3823,11 +3823,11 @@ endobj
 << /Type /Font
 /BaseFont /db2acb+mplus1mn-regular
 /Subtype /TrueType
-/FontDescriptor 400 0 R
+/FontDescriptor 401 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 402 0 R
-/ToUnicode 401 0 R
+/Widths 403 0 R
+/ToUnicode 402 0 R
 >>
 endobj
 38 0 obj
@@ -4914,7 +4914,7 @@ endobj
 /F4.0 37 0 R
 /F5.1 48 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 /Annots [42 0 R 43 0 R 44 0 R 45 0 R]
@@ -4968,11 +4968,11 @@ endobj
 << /Type /Font
 /BaseFont /3a806d+FontAwesome5Free-Solid
 /Subtype /TrueType
-/FontDescriptor 404 0 R
+/FontDescriptor 405 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 406 0 R
-/ToUnicode 405 0 R
+/Widths 407 0 R
+/ToUnicode 406 0 R
 >>
 endobj
 49 0 obj
@@ -6226,7 +6226,7 @@ endobj
 /F2.0 19 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 /Annots [52 0 R 54 0 R 56 0 R]
@@ -6924,7 +6924,7 @@ endobj
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 /Annots [62 0 R]
@@ -7695,7 +7695,7 @@ endobj
 /F1.0 8 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 /Annots [67 0 R 69 0 R 71 0 R]
@@ -8604,7 +8604,7 @@ endobj
 /F3.1 77 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 >>
@@ -8622,11 +8622,11 @@ endobj
 << /Type /Font
 /BaseFont /2e15b0+NotoSerif-Italic
 /Subtype /TrueType
-/FontDescriptor 408 0 R
+/FontDescriptor 409 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 410 0 R
-/ToUnicode 409 0 R
+/Widths 411 0 R
+/ToUnicode 410 0 R
 >>
 endobj
 78 0 obj
@@ -9497,7 +9497,7 @@ endobj
 /F1.0 8 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 >>
@@ -10230,7 +10230,7 @@ endobj
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 >>
@@ -10240,7 +10240,7 @@ endobj
 endobj
 84 0 obj
 << /Limits [(dot-design:dots-in-action) (dot-design:tutorial-authoring:::_checkpoint)]
-/Names [(dot-design:dots-in-action) 380 0 R (dot-design:dots-in-action:::_choose_this_learning_path) 18 0 R (dot-design:dots-in-action:::_follow_a_repeatable_rhythm) 49 0 R (dot-design:dots-in-action:::_know_where_your_work_lives) 53 0 R (dot-design:dots-in-action:::_requirements_and_versions) 46 0 R (dot-design:dots-in-action:::_the_system_you_will_build) 22 0 R (dot-design:dots-in-action:::_your_route) 25 0 R (dot-design:dots-in-action:::composition-completion-gate) 47 0 R (dot-design:tutorial-authoring) 112 0 R (dot-design:tutorial-authoring:::_author_the_provided_interfaces) 115 0 R (dot-design:tutorial-authoring:::_checkpoint) 132 0 R]
+/Names [(dot-design:dots-in-action) 381 0 R (dot-design:dots-in-action:::_choose_this_learning_path) 18 0 R (dot-design:dots-in-action:::_follow_a_repeatable_rhythm) 49 0 R (dot-design:dots-in-action:::_know_where_your_work_lives) 53 0 R (dot-design:dots-in-action:::_requirements_and_versions) 46 0 R (dot-design:dots-in-action:::_the_system_you_will_build) 22 0 R (dot-design:dots-in-action:::_your_route) 25 0 R (dot-design:dots-in-action:::composition-completion-gate) 47 0 R (dot-design:tutorial-authoring) 112 0 R (dot-design:tutorial-authoring:::_author_the_provided_interfaces) 115 0 R (dot-design:tutorial-authoring:::_checkpoint) 133 0 R]
 >>
 endobj
 85 0 obj
@@ -10873,7 +10873,7 @@ endobj
 /Font << /F4.0 37 0 R
 /F1.0 8 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 >>
@@ -11730,7 +11730,7 @@ endobj
 /F2.0 19 0 R
 /F5.1 48 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 /Annots [90 0 R 91 0 R]
@@ -12371,7 +12371,7 @@ endobj
 /F4.0 37 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 /Annots [96 0 R]
@@ -13495,7 +13495,7 @@ endobj
 /F1.0 8 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 /Annots [100 0 R]
@@ -14909,7 +14909,7 @@ endobj
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 /Annots [104 0 R]
@@ -15823,7 +15823,7 @@ endobj
 /F3.1 77 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 /Annots [109 0 R 110 0 R 111 0 R]
@@ -16481,7 +16481,7 @@ endobj
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 /Annots [117 0 R]
@@ -18010,7 +18010,7 @@ endobj
 /F3.1 77 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 /Annots [121 0 R]
@@ -18972,7 +18972,7 @@ endobj
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 >>
@@ -18981,7 +18981,7 @@ endobj
 [123 0 R /XYZ 0 841.89 null]
 endobj
 125 0 obj
-<< /Length 12205
+<< /Length 12651
 >>
 stream
 q
@@ -19522,12 +19522,27 @@ ET
 0.2 0.2 0.2 scn
 0.2 0.2 0.2 SCN
 
-0.58859 Tw
+0.89162 Tw
 
 BT
 48.24 429.286 Td
 /F1.0 10.5 Tf
-[<54686520656469746f722068616e646c657320696e746572666163657320616e6420536b696c6c733b206974206973206e6f742061206d616e69666573742f636f6e6669677572> 20.01953 <6174696f6e20656469746f722e20546865206578706c69636974204a534f4e>] TJ
+<5468652072656c656173656420656469746f722068616e646c657320696e746572666163657320616e6420536b696c6c732e204f6e204e6578742c20> Tj
+ET
+
+
+0.0 Tw
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+0.25882 0.5451 0.79216 scn
+0.25882 0.5451 0.79216 SCN
+
+0.89162 Tw
+
+BT
+349.46654 429.286 Td
+/F1.0 10.5 Tf
+[<41> 20.01953 <6464206465706c6f> 20.01953 <796d656e74>] TJ
 ET
 
 
@@ -19537,12 +19552,27 @@ ET
 0.2 0.2 0.2 scn
 0.2 0.2 0.2 SCN
 
-0.32684 Tw
+0.89162 Tw
+
+BT
+432.65674 429.286 Td
+/F1.0 10.5 Tf
+[<2063616e20617070656e64206120446f636b> 20.01953 <65722d>] TJ
+ET
+
+
+0.0 Tw
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
+
+5.16754 Tw
 
 BT
 48.24 413.506 Td
 /F1.0 10.5 Tf
-[<656e726963686d656e742061626f7665206973207468657265666f72652061207265766965776564206d6f64656c20656469742c20666f6c6c6f7765642062> 20.01953 <792076616c69646174696f6e2c206e6f7420616e20696d706c69656420656469746f72>] TJ
+<696d616765206f722048656c6d20616c7465726e617469766520776974686f7574206368616e67696e67206578697374696e67206d616e6966657374732e20497420646f6573206e6f742065646974206578697374696e67> Tj
 ET
 
 
@@ -19552,12 +19582,12 @@ ET
 0.2 0.2 0.2 scn
 0.2 0.2 0.2 SCN
 
-0.45627 Tw
+0.20814 Tw
 
 BT
 48.24 397.726 Td
 /F1.0 10.5 Tf
-[<666561747572652e2046> 40.03906 <6f7220612067656e75696e656c79206e657720746f6f6c2c2075736520697473206f776e2072656c656173652c20696d61676520616e6420696e74657266616365732072> 20.01953 <6174686572207468616e2072656c6162656c6c696e67>] TJ
+[<6465706c6f> 20.01953 <796d656e7420636f6e6669677572> 20.01953 <6174696f6e206f722067656e6572> 20.01953 <6174652074686520446f636b> 20.01953 <657220436f6d706f736520656e726963686d656e742061626f76652e2046> 40.03906 <6f7220612067656e75696e656c79206e6577>] TJ
 ET
 
 
@@ -19570,7 +19600,7 @@ ET
 BT
 48.24 381.946 Td
 /F1.0 10.5 Tf
-<7468657365206f6e65732e> Tj
+[<746f6f6c2c2075736520697473206f776e2072656c656173652c20696d61676520616e6420696e74657266616365732072> 20.01953 <6174686572207468616e2072656c6162656c6c696e67207468657365206f6e65732e>] TJ
 ET
 
 0.0 0.0 0.0 SCN
@@ -19779,10 +19809,10 @@ endobj
 /F3.1 77 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
-/Annots [127 0 R 129 0 R]
+/Annots [127 0 R 129 0 R 130 0 R]
 >>
 endobj
 127 0 obj
@@ -19801,13 +19831,24 @@ endobj
 endobj
 129 0 obj
 << /Border [0 0 0]
+/A << /Type /Action
+/S /URI
+/URI (https://mare-eu-project.github.io/DOT-Docs/DOT-Design/next/dot-cli/authoring.html#add-deployment)
+>>
+/Subtype /Link
+/Rect [349.46654 426.22 432.65674 440.5]
+/Type /Annot
+>>
+endobj
+130 0 obj
+<< /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::resume-tutorial)
 /Subtype /Link
 /Rect [149.68759 196.249 265.55424 210.529]
 /Type /Annot
 >>
 endobj
-130 0 obj
+131 0 obj
 << /Length 12316
 >>
 stream
@@ -20625,7 +20666,7 @@ Q
 
 endstream
 endobj
-131 0 obj
+132 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -20633,7 +20674,7 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 130 0 R
+/Contents 131 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F2.0 19 0 R
 /F1.0 8 0 R
@@ -20641,16 +20682,16 @@ endobj
 /F3.1 77 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
-/Annots [133 0 R 134 0 R 135 0 R]
+/Annots [134 0 R 135 0 R 136 0 R]
 >>
-endobj
-132 0 obj
-[131 0 R /XYZ 0 841.89 null]
 endobj
 133 0 obj
+[132 0 R /XYZ 0 841.89 null]
+endobj
+134 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot)
 /Subtype /Link
@@ -20658,7 +20699,7 @@ endobj
 /Type /Annot
 >>
 endobj
-134 0 obj
+135 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action)
 /Subtype /Link
@@ -20666,7 +20707,7 @@ endobj
 /Type /Annot
 >>
 endobj
-135 0 obj
+136 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition)
 /Subtype /Link
@@ -20674,13 +20715,13 @@ endobj
 /Type /Annot
 >>
 endobj
-136 0 obj
-[131 0 R /XYZ 0 596.179 null]
-endobj
 137 0 obj
-[131 0 R /XYZ 0 438.779 null]
+[132 0 R /XYZ 0 596.179 null]
 endobj
 138 0 obj
+[132 0 R /XYZ 0 438.779 null]
+endobj
+139 0 obj
 << /Length 17000
 >>
 stream
@@ -21838,7 +21879,7 @@ Q
 
 endstream
 endobj
-139 0 obj
+140 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -21846,22 +21887,22 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 138 0 R
+/Contents 139 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F1.0 8 0 R
 /F2.0 19 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
-/Annots [141 0 R]
+/Annots [142 0 R]
 >>
-endobj
-140 0 obj
-[139 0 R /XYZ 0 778.11 null]
 endobj
 141 0 obj
+[140 0 R /XYZ 0 778.11 null]
+endobj
+142 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::tutorial-editor)
 /Subtype /Link
@@ -21869,7 +21910,7 @@ endobj
 /Type /Annot
 >>
 endobj
-142 0 obj
+143 0 obj
 << /Length 15512
 >>
 stream
@@ -22984,7 +23025,7 @@ Q
 
 endstream
 endobj
-143 0 obj
+144 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -22992,26 +23033,26 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 142 0 R
+/Contents 143 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F4.0 37 0 R
 /F1.0 8 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
 >>
-endobj
-144 0 obj
-[143 0 R /XYZ 0 462.53 null]
 endobj
 145 0 obj
-<< /Limits [(dot-design:tutorial-authoring:::_describe_what_prometheus_needs) (dot-design:tutorial-composition:::_run_and_ask_a_meaningful_question)]
-/Names [(dot-design:tutorial-authoring:::_describe_what_prometheus_needs) 124 0 R (dot-design:tutorial-authoring:::_read_the_generated_fields) 120 0 R (dot-design:tutorial-authoring:::_try_the_guided_editor) 128 0 R (dot-design:tutorial-authoring:::tutorial-editor) 116 0 R (dot-design:tutorial-composition) 136 0 R (dot-design:tutorial-composition:::_checkpoint) 169 0 R (dot-design:tutorial-composition:::_create_a_fresh_graph_from_the_reviewed_example) 140 0 R (dot-design:tutorial-composition:::_create_the_use_case_configuration) 137 0 R (dot-design:tutorial-composition:::_if_the_result_differs) 167 0 R (dot-design:tutorial-composition:::_run_and_ask_a_meaningful_question) 155 0 R]
->>
+[144 0 R /XYZ 0 462.53 null]
 endobj
 146 0 obj
+<< /Limits [(dot-design:tutorial-authoring:::_describe_what_prometheus_needs) (dot-design:tutorial-composition:::_run_and_ask_a_meaningful_question)]
+/Names [(dot-design:tutorial-authoring:::_describe_what_prometheus_needs) 124 0 R (dot-design:tutorial-authoring:::_read_the_generated_fields) 120 0 R (dot-design:tutorial-authoring:::_try_the_guided_editor) 128 0 R (dot-design:tutorial-authoring:::tutorial-editor) 116 0 R (dot-design:tutorial-composition) 137 0 R (dot-design:tutorial-composition:::_checkpoint) 170 0 R (dot-design:tutorial-composition:::_create_a_fresh_graph_from_the_reviewed_example) 141 0 R (dot-design:tutorial-composition:::_create_the_use_case_configuration) 138 0 R (dot-design:tutorial-composition:::_if_the_result_differs) 168 0 R (dot-design:tutorial-composition:::_run_and_ask_a_meaningful_question) 156 0 R]
+>>
+endobj
+147 0 obj
 << /Length 18380
 >>
 stream
@@ -24218,7 +24259,7 @@ Q
 
 endstream
 endobj
-147 0 obj
+148 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -24226,25 +24267,25 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 146 0 R
+/Contents 147 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F1.0 8 0 R
 /F4.0 37 0 R
 /F2.0 19 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 >>
-endobj
-148 0 obj
-[147 0 R /XYZ 0 687.21 null]
 endobj
 149 0 obj
-[147 0 R /XYZ 0 279.11 null]
+[148 0 R /XYZ 0 687.21 null]
 endobj
 150 0 obj
+[148 0 R /XYZ 0 279.11 null]
+endobj
+151 0 obj
 << /Length 16032
 >>
 stream
@@ -25310,7 +25351,7 @@ Q
 
 endstream
 endobj
-151 0 obj
+152 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -25318,22 +25359,22 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 150 0 R
+/Contents 151 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F1.0 8 0 R
 /F2.0 19 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
-/Annots [153 0 R 156 0 R]
+/Annots [154 0 R 157 0 R]
 >>
-endobj
-152 0 obj
-[151 0 R /XYZ 0 762.33 null]
 endobj
 153 0 obj
+[152 0 R /XYZ 0 762.33 null]
+endobj
+154 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::lesson4-preview)
 /Subtype /Link
@@ -25341,13 +25382,13 @@ endobj
 /Type /Annot
 >>
 endobj
-154 0 obj
-[151 0 R /XYZ 0 660.73 null]
-endobj
 155 0 obj
-[151 0 R /XYZ 0 299.79 null]
+[152 0 R /XYZ 0 660.73 null]
 endobj
 156 0 obj
+[152 0 R /XYZ 0 299.79 null]
+endobj
+157 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -25358,7 +25399,7 @@ endobj
 /Type /Annot
 >>
 endobj
-157 0 obj
+158 0 obj
 << /Length 10156
 >>
 stream
@@ -26001,7 +26042,7 @@ Q
 
 endstream
 endobj
-158 0 obj
+159 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -26009,17 +26050,17 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 157 0 R
+/Contents 158 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F4.0 37 0 R
 /F1.0 8 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 >>
 endobj
-159 0 obj
+160 0 obj
 << /Length 12675
 >>
 stream
@@ -26818,7 +26859,7 @@ Q
 
 endstream
 endobj
-160 0 obj
+161 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -26826,19 +26867,19 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 159 0 R
+/Contents 160 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F4.0 37 0 R
 /F1.0 8 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
-/Annots [161 0 R 162 0 R 163 0 R]
+/Annots [162 0 R 163 0 R 164 0 R]
 >>
 endobj
-161 0 obj
+162 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -26849,7 +26890,7 @@ endobj
 /Type /Annot
 >>
 endobj
-162 0 obj
+163 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::browser-over-ssh)
 /Subtype /Link
@@ -26857,7 +26898,7 @@ endobj
 /Type /Annot
 >>
 endobj
-163 0 obj
+164 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::browser-over-ssh)
 /Subtype /Link
@@ -26865,10 +26906,10 @@ endobj
 /Type /Annot
 >>
 endobj
-164 0 obj
-[160 0 R /XYZ 0 480.73 null]
-endobj
 165 0 obj
+[161 0 R /XYZ 0 480.73 null]
+endobj
+166 0 obj
 << /Length 16625
 >>
 stream
@@ -27959,7 +28000,7 @@ Q
 
 endstream
 endobj
-166 0 obj
+167 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -27967,7 +28008,7 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 165 0 R
+/Contents 166 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F2.0 19 0 R
 /F4.0 37 0 R
@@ -27975,16 +28016,16 @@ endobj
 /F3.1 77 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
-/Annots [168 0 R 170 0 R 171 0 R 172 0 R 173 0 R]
+/Annots [169 0 R 171 0 R 172 0 R 173 0 R 174 0 R]
 >>
-endobj
-167 0 obj
-[166 0 R /XYZ 0 841.89 null]
 endobj
 168 0 obj
+[167 0 R /XYZ 0 841.89 null]
+endobj
+169 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::resume-tutorial)
 /Subtype /Link
@@ -27992,10 +28033,10 @@ endobj
 /Type /Annot
 >>
 endobj
-169 0 obj
-[166 0 R /XYZ 0 514.49 null]
-endobj
 170 0 obj
+[167 0 R /XYZ 0 514.49 null]
+endobj
+171 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::lesson3-preview-complete)
 /Subtype /Link
@@ -28003,7 +28044,7 @@ endobj
 /Type /Annot
 >>
 endobj
-171 0 obj
+172 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring)
 /Subtype /Link
@@ -28011,7 +28052,7 @@ endobj
 /Type /Annot
 >>
 endobj
-172 0 obj
+173 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action)
 /Subtype /Link
@@ -28019,7 +28060,7 @@ endobj
 /Type /Annot
 >>
 endobj
-173 0 obj
+174 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard)
 /Subtype /Link
@@ -28027,10 +28068,10 @@ endobj
 /Type /Annot
 >>
 endobj
-174 0 obj
-[166 0 R /XYZ 0 284.199 null]
-endobj
 175 0 obj
+[167 0 R /XYZ 0 284.199 null]
+endobj
+176 0 obj
 << /Length 14692
 >>
 stream
@@ -29020,7 +29061,7 @@ Q
 
 endstream
 endobj
-176 0 obj
+177 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -29028,31 +29069,31 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 175 0 R
+/Contents 176 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F2.0 19 0 R
 /F1.0 8 0 R
 /F4.0 37 0 R
-/F6.0 184 0 R
+/F6.0 185 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
-/Annots [180 0 R 182 0 R]
+/Annots [181 0 R 183 0 R]
 >>
-endobj
-177 0 obj
-[176 0 R /XYZ 0 841.89 null]
 endobj
 178 0 obj
-<< /Limits [(dot-design:tutorial-composition:::_stop_before_extending) (dot-design:tutorial-first-dot:::_check_git_access)]
-/Names [(dot-design:tutorial-composition:::_stop_before_extending) 164 0 R (dot-design:tutorial-composition:::_try_a_controlled_diagnostic) 154 0 R (dot-design:tutorial-composition:::_understand_the_connection) 144 0 R (dot-design:tutorial-composition:::_validate_lock_and_preview) 148 0 R (dot-design:tutorial-composition:::lesson3-preview-complete) 152 0 R (dot-design:tutorial-composition:::tutorial-lock-review) 149 0 R (dot-design:tutorial-dashboard) 174 0 R (dot-design:tutorial-dashboard:::_add_grafana_under_vertices) 183 0 R (dot-design:tutorial-dashboard:::_add_the_second_connection_under_edges) 187 0 R (dot-design:tutorial-dashboard:::_checkpoint) 204 0 R (dot-design:tutorial-dashboard:::_clean_up_the_complete_graph) 202 0 R (dot-design:tutorial-dashboard:::_extend_the_existing_graph) 181 0 R (dot-design:tutorial-dashboard:::_prepare_the_next_real_tool) 179 0 R (dot-design:tutorial-dashboard:::_verify_the_whole_chain) 197 0 R (dot-design:tutorial-dashboard:::lesson4-preview) 177 0 R (dot-design:tutorial-dashboard:::lesson4-preview-complete) 192 0 R (dot-design:tutorial-dashboard:::tutorial-grafana-password) 194 0 R (dot-design:tutorial-first-dot) 55 0 R (dot-design:tutorial-first-dot:::_check_before_installing) 61 0 R (dot-design:tutorial-first-dot:::_check_git_access) 68 0 R]
->>
+[177 0 R /XYZ 0 841.89 null]
 endobj
 179 0 obj
-[176 0 R /XYZ 0 777.41 null]
+<< /Limits [(dot-design:tutorial-composition:::_stop_before_extending) (dot-design:tutorial-first-dot:::_check_git_access)]
+/Names [(dot-design:tutorial-composition:::_stop_before_extending) 165 0 R (dot-design:tutorial-composition:::_try_a_controlled_diagnostic) 155 0 R (dot-design:tutorial-composition:::_understand_the_connection) 145 0 R (dot-design:tutorial-composition:::_validate_lock_and_preview) 149 0 R (dot-design:tutorial-composition:::lesson3-preview-complete) 153 0 R (dot-design:tutorial-composition:::tutorial-lock-review) 150 0 R (dot-design:tutorial-dashboard) 175 0 R (dot-design:tutorial-dashboard:::_add_grafana_under_vertices) 184 0 R (dot-design:tutorial-dashboard:::_add_the_second_connection_under_edges) 188 0 R (dot-design:tutorial-dashboard:::_checkpoint) 205 0 R (dot-design:tutorial-dashboard:::_clean_up_the_complete_graph) 203 0 R (dot-design:tutorial-dashboard:::_extend_the_existing_graph) 182 0 R (dot-design:tutorial-dashboard:::_prepare_the_next_real_tool) 180 0 R (dot-design:tutorial-dashboard:::_verify_the_whole_chain) 198 0 R (dot-design:tutorial-dashboard:::lesson4-preview) 178 0 R (dot-design:tutorial-dashboard:::lesson4-preview-complete) 193 0 R (dot-design:tutorial-dashboard:::tutorial-grafana-password) 195 0 R (dot-design:tutorial-first-dot) 55 0 R (dot-design:tutorial-first-dot:::_check_before_installing) 61 0 R (dot-design:tutorial-first-dot:::_check_git_access) 68 0 R]
+>>
 endobj
 180 0 obj
+[177 0 R /XYZ 0 777.41 null]
+endobj
+181 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -29063,10 +29104,10 @@ endobj
 /Type /Annot
 >>
 endobj
-181 0 obj
-[176 0 R /XYZ 0 431.97 null]
-endobj
 182 0 obj
+[177 0 R /XYZ 0 431.97 null]
+endobj
+183 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::tutorial-editor)
 /Subtype /Link
@@ -29074,21 +29115,21 @@ endobj
 /Type /Annot
 >>
 endobj
-183 0 obj
-[176 0 R /XYZ 0 187.71 null]
-endobj
 184 0 obj
+[177 0 R /XYZ 0 187.71 null]
+endobj
+185 0 obj
 << /Type /Font
 /BaseFont /0ef254+mplus1mn-bold
 /Subtype /TrueType
-/FontDescriptor 412 0 R
+/FontDescriptor 413 0 R
 /FirstChar 32
 /LastChar 255
-/Widths 414 0 R
-/ToUnicode 413 0 R
+/Widths 415 0 R
+/ToUnicode 414 0 R
 >>
 endobj
-185 0 obj
+186 0 obj
 << /Length 12448
 >>
 stream
@@ -29902,7 +29943,7 @@ Q
 
 endstream
 endobj
-186 0 obj
+187 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -29910,22 +29951,22 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 185 0 R
+/Contents 186 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F4.0 37 0 R
 /F2.0 19 0 R
-/F6.0 184 0 R
+/F6.0 185 0 R
 /F1.0 8 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
 >>
-endobj
-187 0 obj
-[186 0 R /XYZ 0 580.27 null]
 endobj
 188 0 obj
+[187 0 R /XYZ 0 580.27 null]
+endobj
+189 0 obj
 << /Length 14193
 >>
 stream
@@ -30897,7 +30938,7 @@ Q
 
 endstream
 endobj
-189 0 obj
+190 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -30905,19 +30946,19 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 188 0 R
+/Contents 189 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F1.0 8 0 R
 /F4.0 37 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
-/Annots [190 0 R 191 0 R 193 0 R]
+/Annots [191 0 R 192 0 R 194 0 R]
 >>
 endobj
-190 0 obj
+191 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::tutorial-lock-review)
 /Subtype /Link
@@ -30925,7 +30966,7 @@ endobj
 /Type /Annot
 >>
 endobj
-191 0 obj
+192 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::tutorial-lock-review)
 /Subtype /Link
@@ -30933,10 +30974,10 @@ endobj
 /Type /Annot
 >>
 endobj
-192 0 obj
-[189 0 R /XYZ 0 430.03 null]
-endobj
 193 0 obj
+[190 0 R /XYZ 0 430.03 null]
+endobj
+194 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps)
 /Subtype /Link
@@ -30944,10 +30985,10 @@ endobj
 /Type /Annot
 >>
 endobj
-194 0 obj
-[189 0 R /XYZ 0 312.65 null]
-endobj
 195 0 obj
+[190 0 R /XYZ 0 312.65 null]
+endobj
+196 0 obj
 << /Length 10308
 >>
 stream
@@ -31622,7 +31663,7 @@ Q
 
 endstream
 endobj
-196 0 obj
+197 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -31630,22 +31671,22 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 195 0 R
+/Contents 196 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F1.0 8 0 R
 /F4.0 37 0 R
 /F2.0 19 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
-/Annots [198 0 R 199 0 R]
+/Annots [199 0 R 200 0 R]
 >>
-endobj
-197 0 obj
-[196 0 R /XYZ 0 651.51 null]
 endobj
 198 0 obj
+[197 0 R /XYZ 0 651.51 null]
+endobj
+199 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::browser-over-ssh)
 /Subtype /Link
@@ -31653,7 +31694,7 @@ endobj
 /Type /Annot
 >>
 endobj
-199 0 obj
+200 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -31664,7 +31705,7 @@ endobj
 /Type /Annot
 >>
 endobj
-200 0 obj
+201 0 obj
 << /Length 11601
 >>
 stream
@@ -32363,7 +32404,7 @@ Q
 
 endstream
 endobj
-201 0 obj
+202 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -32371,7 +32412,7 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 200 0 R
+/Contents 201 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F2.0 19 0 R
 /F4.0 37 0 R
@@ -32379,16 +32420,16 @@ endobj
 /F3.1 77 0 R
 /F3.0 24 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
-/Annots [203 0 R 205 0 R 206 0 R 207 0 R 208 0 R]
+/Annots [204 0 R 206 0 R 207 0 R 208 0 R 209 0 R]
 >>
-endobj
-202 0 obj
-[201 0 R /XYZ 0 841.89 null]
 endobj
 203 0 obj
+[202 0 R /XYZ 0 841.89 null]
+endobj
+204 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::resume-tutorial)
 /Subtype /Link
@@ -32396,10 +32437,10 @@ endobj
 /Type /Annot
 >>
 endobj
-204 0 obj
-[201 0 R /XYZ 0 310.37 null]
-endobj
 205 0 obj
+[202 0 R /XYZ 0 310.37 null]
+endobj
+206 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::lesson4-preview-complete)
 /Subtype /Link
@@ -32407,7 +32448,7 @@ endobj
 /Type /Annot
 >>
 endobj
-206 0 obj
+207 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition)
 /Subtype /Link
@@ -32415,7 +32456,7 @@ endobj
 /Type /Annot
 >>
 endobj
-207 0 obj
+208 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action)
 /Subtype /Link
@@ -32423,7 +32464,7 @@ endobj
 /Type /Annot
 >>
 endobj
-208 0 obj
+209 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps)
 /Subtype /Link
@@ -32431,7 +32472,7 @@ endobj
 /Type /Annot
 >>
 endobj
-209 0 obj
+210 0 obj
 << /Length 14799
 >>
 stream
@@ -33445,7 +33486,7 @@ Q
 
 endstream
 endobj
-210 0 obj
+211 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -33453,25 +33494,25 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 209 0 R
+/Contents 210 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F2.0 19 0 R
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
-/Annots [213 0 R 215 0 R]
+/Annots [214 0 R 216 0 R]
 >>
-endobj
-211 0 obj
-[210 0 R /XYZ 0 841.89 null]
 endobj
 212 0 obj
-[210 0 R /XYZ 0 590.17 null]
+[211 0 R /XYZ 0 841.89 null]
 endobj
 213 0 obj
+[211 0 R /XYZ 0 590.17 null]
+endobj
+214 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -33482,10 +33523,10 @@ endobj
 /Type /Annot
 >>
 endobj
-214 0 obj
-[210 0 R /XYZ 0 354.87 null]
-endobj
 215 0 obj
+[211 0 R /XYZ 0 354.87 null]
+endobj
+216 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -33496,7 +33537,7 @@ endobj
 /Type /Annot
 >>
 endobj
-216 0 obj
+217 0 obj
 << /Length 18068
 >>
 stream
@@ -34770,7 +34811,7 @@ Q
 
 endstream
 endobj
-217 0 obj
+218 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -34778,19 +34819,19 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 216 0 R
+/Contents 217 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F2.0 19 0 R
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp1 381 0 R
+/XObject << /Stamp1 382 0 R
 >>
 >>
-/Annots [218 0 R 219 0 R 222 0 R 223 0 R 224 0 R 225 0 R]
+/Annots [219 0 R 220 0 R 223 0 R 224 0 R 225 0 R 226 0 R]
 >>
 endobj
-218 0 obj
+219 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -34801,7 +34842,7 @@ endobj
 /Type /Annot
 >>
 endobj
-219 0 obj
+220 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -34812,15 +34853,15 @@ endobj
 /Type /Annot
 >>
 endobj
-220 0 obj
-[217 0 R /XYZ 0 533.19 null]
-endobj
 221 0 obj
-<< /Limits [(dot-design:tutorial-first-dot:::browser-over-ssh) (toc)]
-/Names [(dot-design:tutorial-first-dot:::browser-over-ssh) 66 0 R (dot-design:tutorial-first-dot:::resume-tutorial) 93 0 R (dot-design:tutorial-first-dot:::tutorial-change-ports) 97 0 R (dot-design:tutorial-first-dot:::tutorial-entry) 59 0 R (dot-design:tutorial-first-dot:::tutorial-troubleshooting) 103 0 R (dot-design:tutorial-first-dot:::tutorial-workspace) 75 0 R (dot-design:tutorial-next-steps) 211 0 R (dot-design:tutorial-next-steps:::_grow_deliberately) 214 0 R (dot-design:tutorial-next-steps:::_operator_capstone_authentication_and_policy) 220 0 R (dot-design:tutorial-next-steps:::_turn_a_learning_result_into_a_contribution) 230 0 R (dot-design:tutorial-next-steps:::_what_you_can_now_do) 212 0 R (dot-design:tutorial-next-steps:::native-cleanup-audit) 228 0 R (toc) 11 0 R]
->>
+[218 0 R /XYZ 0 533.19 null]
 endobj
 222 0 obj
+<< /Limits [(dot-design:tutorial-first-dot:::browser-over-ssh) (toc)]
+/Names [(dot-design:tutorial-first-dot:::browser-over-ssh) 66 0 R (dot-design:tutorial-first-dot:::resume-tutorial) 93 0 R (dot-design:tutorial-first-dot:::tutorial-change-ports) 97 0 R (dot-design:tutorial-first-dot:::tutorial-entry) 59 0 R (dot-design:tutorial-first-dot:::tutorial-troubleshooting) 103 0 R (dot-design:tutorial-first-dot:::tutorial-workspace) 75 0 R (dot-design:tutorial-next-steps) 212 0 R (dot-design:tutorial-next-steps:::_grow_deliberately) 215 0 R (dot-design:tutorial-next-steps:::_operator_capstone_authentication_and_policy) 221 0 R (dot-design:tutorial-next-steps:::_turn_a_learning_result_into_a_contribution) 231 0 R (dot-design:tutorial-next-steps:::_what_you_can_now_do) 213 0 R (dot-design:tutorial-next-steps:::native-cleanup-audit) 229 0 R (toc) 11 0 R]
+>>
+endobj
+223 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -34831,7 +34872,7 @@ endobj
 /Type /Annot
 >>
 endobj
-223 0 obj
+224 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -34842,7 +34883,7 @@ endobj
 /Type /Annot
 >>
 endobj
-224 0 obj
+225 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -34853,7 +34894,7 @@ endobj
 /Type /Annot
 >>
 endobj
-225 0 obj
+226 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -34864,7 +34905,7 @@ endobj
 /Type /Annot
 >>
 endobj
-226 0 obj
+227 0 obj
 << /Length 11507
 >>
 stream
@@ -35680,7 +35721,7 @@ Q
 
 endstream
 endobj
-227 0 obj
+228 0 obj
 << /Type /Page
 /Parent 3 0 R
 /MediaBox [0 0 595.28 841.89]
@@ -35688,22 +35729,22 @@ endobj
 /BleedBox [0 0 595.28 841.89]
 /TrimBox [0 0 595.28 841.89]
 /ArtBox [0 0 595.28 841.89]
-/Contents 226 0 R
+/Contents 227 0 R
 /Resources << /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
 /Font << /F2.0 19 0 R
 /F1.0 8 0 R
 /F4.0 37 0 R
 >>
-/XObject << /Stamp2 382 0 R
+/XObject << /Stamp2 383 0 R
 >>
 >>
-/Annots [229 0 R 231 0 R 232 0 R 233 0 R 234 0 R 235 0 R 236 0 R 237 0 R]
+/Annots [230 0 R 232 0 R 233 0 R 234 0 R 235 0 R 236 0 R 237 0 R 238 0 R]
 >>
-endobj
-228 0 obj
-[227 0 R /XYZ 0 841.89 null]
 endobj
 229 0 obj
+[228 0 R /XYZ 0 841.89 null]
+endobj
+230 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -35714,10 +35755,10 @@ endobj
 /Type /Annot
 >>
 endobj
-230 0 obj
-[227 0 R /XYZ 0 642.95 null]
-endobj
 231 0 obj
+[228 0 R /XYZ 0 642.95 null]
+endobj
+232 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -35728,7 +35769,7 @@ endobj
 /Type /Annot
 >>
 endobj
-232 0 obj
+233 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -35739,7 +35780,7 @@ endobj
 /Type /Annot
 >>
 endobj
-233 0 obj
+234 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -35750,7 +35791,7 @@ endobj
 /Type /Annot
 >>
 endobj
-234 0 obj
+235 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -35761,7 +35802,7 @@ endobj
 /Type /Annot
 >>
 endobj
-235 0 obj
+236 0 obj
 << /Border [0 0 0]
 /A << /Type /Action
 /S /URI
@@ -35772,7 +35813,7 @@ endobj
 /Type /Annot
 >>
 endobj
-236 0 obj
+237 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard)
 /Subtype /Link
@@ -35780,7 +35821,7 @@ endobj
 /Type /Annot
 >>
 endobj
-237 0 obj
+238 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action)
 /Subtype /Link
@@ -35788,7 +35829,7 @@ endobj
 /Type /Annot
 >>
 endobj
-238 0 obj
+239 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_choose_this_learning_path)
 /Subtype /Link
@@ -35796,7 +35837,7 @@ endobj
 /Type /Annot
 >>
 endobj
-239 0 obj
+240 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_choose_this_learning_path)
 /Subtype /Link
@@ -35804,7 +35845,7 @@ endobj
 /Type /Annot
 >>
 endobj
-240 0 obj
+241 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_the_system_you_will_build)
 /Subtype /Link
@@ -35812,7 +35853,7 @@ endobj
 /Type /Annot
 >>
 endobj
-241 0 obj
+242 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_the_system_you_will_build)
 /Subtype /Link
@@ -35820,7 +35861,7 @@ endobj
 /Type /Annot
 >>
 endobj
-242 0 obj
+243 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_your_route)
 /Subtype /Link
@@ -35828,7 +35869,7 @@ endobj
 /Type /Annot
 >>
 endobj
-243 0 obj
+244 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_your_route)
 /Subtype /Link
@@ -35836,7 +35877,7 @@ endobj
 /Type /Annot
 >>
 endobj
-244 0 obj
+245 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_requirements_and_versions)
 /Subtype /Link
@@ -35844,7 +35885,7 @@ endobj
 /Type /Annot
 >>
 endobj
-245 0 obj
+246 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_requirements_and_versions)
 /Subtype /Link
@@ -35852,7 +35893,7 @@ endobj
 /Type /Annot
 >>
 endobj
-246 0 obj
+247 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_follow_a_repeatable_rhythm)
 /Subtype /Link
@@ -35860,7 +35901,7 @@ endobj
 /Type /Annot
 >>
 endobj
-247 0 obj
+248 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_follow_a_repeatable_rhythm)
 /Subtype /Link
@@ -35868,7 +35909,7 @@ endobj
 /Type /Annot
 >>
 endobj
-248 0 obj
+249 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_know_where_your_work_lives)
 /Subtype /Link
@@ -35876,7 +35917,7 @@ endobj
 /Type /Annot
 >>
 endobj
-249 0 obj
+250 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:dots-in-action:::_know_where_your_work_lives)
 /Subtype /Link
@@ -35884,7 +35925,7 @@ endobj
 /Type /Annot
 >>
 endobj
-250 0 obj
+251 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot)
 /Subtype /Link
@@ -35892,7 +35933,7 @@ endobj
 /Type /Annot
 >>
 endobj
-251 0 obj
+252 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot)
 /Subtype /Link
@@ -35900,7 +35941,7 @@ endobj
 /Type /Annot
 >>
 endobj
-252 0 obj
+253 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::tutorial-entry)
 /Subtype /Link
@@ -35908,7 +35949,7 @@ endobj
 /Type /Annot
 >>
 endobj
-253 0 obj
+254 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::tutorial-entry)
 /Subtype /Link
@@ -35916,7 +35957,7 @@ endobj
 /Type /Annot
 >>
 endobj
-254 0 obj
+255 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_open_a_bash_terminal)
 /Subtype /Link
@@ -35924,7 +35965,7 @@ endobj
 /Type /Annot
 >>
 endobj
-255 0 obj
+256 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_open_a_bash_terminal)
 /Subtype /Link
@@ -35932,7 +35973,7 @@ endobj
 /Type /Annot
 >>
 endobj
-256 0 obj
+257 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_check_before_installing)
 /Subtype /Link
@@ -35940,7 +35981,7 @@ endobj
 /Type /Annot
 >>
 endobj
-257 0 obj
+258 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_check_before_installing)
 /Subtype /Link
@@ -35948,7 +35989,7 @@ endobj
 /Type /Annot
 >>
 endobj
-258 0 obj
+259 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_check_git_access)
 /Subtype /Link
@@ -35956,7 +35997,7 @@ endobj
 /Type /Annot
 >>
 endobj
-259 0 obj
+260 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_check_git_access)
 /Subtype /Link
@@ -35964,7 +36005,7 @@ endobj
 /Type /Annot
 >>
 endobj
-260 0 obj
+261 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_use_the_quick_start_cli)
 /Subtype /Link
@@ -35972,7 +36013,7 @@ endobj
 /Type /Annot
 >>
 endobj
-261 0 obj
+262 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_use_the_quick_start_cli)
 /Subtype /Link
@@ -35980,7 +36021,7 @@ endobj
 /Type /Annot
 >>
 endobj
-262 0 obj
+263 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_check_out_the_catalogue_for_authoring)
 /Subtype /Link
@@ -35988,7 +36029,7 @@ endobj
 /Type /Annot
 >>
 endobj
-263 0 obj
+264 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_check_out_the_catalogue_for_authoring)
 /Subtype /Link
@@ -35996,7 +36037,7 @@ endobj
 /Type /Annot
 >>
 endobj
-264 0 obj
+265 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::tutorial-workspace)
 /Subtype /Link
@@ -36004,7 +36045,7 @@ endobj
 /Type /Annot
 >>
 endobj
-265 0 obj
+266 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::tutorial-workspace)
 /Subtype /Link
@@ -36012,7 +36053,7 @@ endobj
 /Type /Annot
 >>
 endobj
-266 0 obj
+267 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_inspect_before_running)
 /Subtype /Link
@@ -36020,7 +36061,7 @@ endobj
 /Type /Annot
 >>
 endobj
-267 0 obj
+268 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_inspect_before_running)
 /Subtype /Link
@@ -36028,7 +36069,7 @@ endobj
 /Type /Annot
 >>
 endobj
-268 0 obj
+269 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_get_a_real_response)
 /Subtype /Link
@@ -36036,7 +36077,7 @@ endobj
 /Type /Annot
 >>
 endobj
-269 0 obj
+270 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_get_a_real_response)
 /Subtype /Link
@@ -36044,7 +36085,7 @@ endobj
 /Type /Annot
 >>
 endobj
-270 0 obj
+271 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_stop_and_verify_cleanup)
 /Subtype /Link
@@ -36052,7 +36093,7 @@ endobj
 /Type /Annot
 >>
 endobj
-271 0 obj
+272 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_stop_and_verify_cleanup)
 /Subtype /Link
@@ -36060,7 +36101,7 @@ endobj
 /Type /Annot
 >>
 endobj
-272 0 obj
+273 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::resume-tutorial)
 /Subtype /Link
@@ -36068,7 +36109,7 @@ endobj
 /Type /Annot
 >>
 endobj
-273 0 obj
+274 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::resume-tutorial)
 /Subtype /Link
@@ -36076,7 +36117,7 @@ endobj
 /Type /Annot
 >>
 endobj
-274 0 obj
+275 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_checkpoint)
 /Subtype /Link
@@ -36084,7 +36125,7 @@ endobj
 /Type /Annot
 >>
 endobj
-275 0 obj
+276 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-first-dot:::_checkpoint)
 /Subtype /Link
@@ -36092,7 +36133,7 @@ endobj
 /Type /Annot
 >>
 endobj
-276 0 obj
+277 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring)
 /Subtype /Link
@@ -36100,7 +36141,7 @@ endobj
 /Type /Annot
 >>
 endobj
-277 0 obj
+278 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring)
 /Subtype /Link
@@ -36108,7 +36149,7 @@ endobj
 /Type /Annot
 >>
 endobj
-278 0 obj
+279 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_author_the_provided_interfaces)
 /Subtype /Link
@@ -36116,7 +36157,7 @@ endobj
 /Type /Annot
 >>
 endobj
-279 0 obj
+280 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_author_the_provided_interfaces)
 /Subtype /Link
@@ -36124,7 +36165,7 @@ endobj
 /Type /Annot
 >>
 endobj
-280 0 obj
+281 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_describe_what_prometheus_needs)
 /Subtype /Link
@@ -36132,7 +36173,7 @@ endobj
 /Type /Annot
 >>
 endobj
-281 0 obj
+282 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_describe_what_prometheus_needs)
 /Subtype /Link
@@ -36140,7 +36181,7 @@ endobj
 /Type /Annot
 >>
 endobj
-282 0 obj
+283 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_try_the_guided_editor)
 /Subtype /Link
@@ -36148,7 +36189,7 @@ endobj
 /Type /Annot
 >>
 endobj
-283 0 obj
+284 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_try_the_guided_editor)
 /Subtype /Link
@@ -36156,7 +36197,7 @@ endobj
 /Type /Annot
 >>
 endobj
-284 0 obj
+285 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_checkpoint)
 /Subtype /Link
@@ -36164,7 +36205,7 @@ endobj
 /Type /Annot
 >>
 endobj
-285 0 obj
+286 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-authoring:::_checkpoint)
 /Subtype /Link
@@ -36172,7 +36213,7 @@ endobj
 /Type /Annot
 >>
 endobj
-286 0 obj
+287 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition)
 /Subtype /Link
@@ -36180,7 +36221,7 @@ endobj
 /Type /Annot
 >>
 endobj
-287 0 obj
+288 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition)
 /Subtype /Link
@@ -36188,7 +36229,7 @@ endobj
 /Type /Annot
 >>
 endobj
-288 0 obj
+289 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_create_the_use_case_configuration)
 /Subtype /Link
@@ -36196,7 +36237,7 @@ endobj
 /Type /Annot
 >>
 endobj
-289 0 obj
+290 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_create_the_use_case_configuration)
 /Subtype /Link
@@ -36204,7 +36245,7 @@ endobj
 /Type /Annot
 >>
 endobj
-290 0 obj
+291 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_create_a_fresh_graph_from_the_reviewed_example)
 /Subtype /Link
@@ -36212,7 +36253,7 @@ endobj
 /Type /Annot
 >>
 endobj
-291 0 obj
+292 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_create_a_fresh_graph_from_the_reviewed_example)
 /Subtype /Link
@@ -36220,7 +36261,7 @@ endobj
 /Type /Annot
 >>
 endobj
-292 0 obj
+293 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_understand_the_connection)
 /Subtype /Link
@@ -36228,7 +36269,7 @@ endobj
 /Type /Annot
 >>
 endobj
-293 0 obj
+294 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_understand_the_connection)
 /Subtype /Link
@@ -36236,7 +36277,7 @@ endobj
 /Type /Annot
 >>
 endobj
-294 0 obj
+295 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_validate_lock_and_preview)
 /Subtype /Link
@@ -36244,7 +36285,7 @@ endobj
 /Type /Annot
 >>
 endobj
-295 0 obj
+296 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_validate_lock_and_preview)
 /Subtype /Link
@@ -36252,7 +36293,7 @@ endobj
 /Type /Annot
 >>
 endobj
-296 0 obj
+297 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_run_and_ask_a_meaningful_question)
 /Subtype /Link
@@ -36260,7 +36301,7 @@ endobj
 /Type /Annot
 >>
 endobj
-297 0 obj
+298 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_run_and_ask_a_meaningful_question)
 /Subtype /Link
@@ -36268,7 +36309,7 @@ endobj
 /Type /Annot
 >>
 endobj
-298 0 obj
+299 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_stop_before_extending)
 /Subtype /Link
@@ -36276,7 +36317,7 @@ endobj
 /Type /Annot
 >>
 endobj
-299 0 obj
+300 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_stop_before_extending)
 /Subtype /Link
@@ -36284,7 +36325,7 @@ endobj
 /Type /Annot
 >>
 endobj
-300 0 obj
+301 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_if_the_result_differs)
 /Subtype /Link
@@ -36292,7 +36333,7 @@ endobj
 /Type /Annot
 >>
 endobj
-301 0 obj
+302 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_if_the_result_differs)
 /Subtype /Link
@@ -36300,7 +36341,7 @@ endobj
 /Type /Annot
 >>
 endobj
-302 0 obj
+303 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_checkpoint)
 /Subtype /Link
@@ -36308,7 +36349,7 @@ endobj
 /Type /Annot
 >>
 endobj
-303 0 obj
+304 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-composition:::_checkpoint)
 /Subtype /Link
@@ -36316,7 +36357,7 @@ endobj
 /Type /Annot
 >>
 endobj
-304 0 obj
+305 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard)
 /Subtype /Link
@@ -36324,7 +36365,7 @@ endobj
 /Type /Annot
 >>
 endobj
-305 0 obj
+306 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard)
 /Subtype /Link
@@ -36332,7 +36373,7 @@ endobj
 /Type /Annot
 >>
 endobj
-306 0 obj
+307 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::lesson4-preview)
 /Subtype /Link
@@ -36340,7 +36381,7 @@ endobj
 /Type /Annot
 >>
 endobj
-307 0 obj
+308 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::lesson4-preview)
 /Subtype /Link
@@ -36348,7 +36389,7 @@ endobj
 /Type /Annot
 >>
 endobj
-308 0 obj
+309 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_extend_the_existing_graph)
 /Subtype /Link
@@ -36356,7 +36397,7 @@ endobj
 /Type /Annot
 >>
 endobj
-309 0 obj
+310 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_extend_the_existing_graph)
 /Subtype /Link
@@ -36364,7 +36405,7 @@ endobj
 /Type /Annot
 >>
 endobj
-310 0 obj
+311 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::tutorial-grafana-password)
 /Subtype /Link
@@ -36372,7 +36413,7 @@ endobj
 /Type /Annot
 >>
 endobj
-311 0 obj
+312 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::tutorial-grafana-password)
 /Subtype /Link
@@ -36380,7 +36421,7 @@ endobj
 /Type /Annot
 >>
 endobj
-312 0 obj
+313 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_verify_the_whole_chain)
 /Subtype /Link
@@ -36388,7 +36429,7 @@ endobj
 /Type /Annot
 >>
 endobj
-313 0 obj
+314 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_verify_the_whole_chain)
 /Subtype /Link
@@ -36396,7 +36437,7 @@ endobj
 /Type /Annot
 >>
 endobj
-314 0 obj
+315 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_clean_up_the_complete_graph)
 /Subtype /Link
@@ -36404,7 +36445,7 @@ endobj
 /Type /Annot
 >>
 endobj
-315 0 obj
+316 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_clean_up_the_complete_graph)
 /Subtype /Link
@@ -36412,7 +36453,7 @@ endobj
 /Type /Annot
 >>
 endobj
-316 0 obj
+317 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_checkpoint)
 /Subtype /Link
@@ -36420,7 +36461,7 @@ endobj
 /Type /Annot
 >>
 endobj
-317 0 obj
+318 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-dashboard:::_checkpoint)
 /Subtype /Link
@@ -36428,7 +36469,7 @@ endobj
 /Type /Annot
 >>
 endobj
-318 0 obj
+319 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps)
 /Subtype /Link
@@ -36436,7 +36477,7 @@ endobj
 /Type /Annot
 >>
 endobj
-319 0 obj
+320 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps)
 /Subtype /Link
@@ -36444,7 +36485,7 @@ endobj
 /Type /Annot
 >>
 endobj
-320 0 obj
+321 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_what_you_can_now_do)
 /Subtype /Link
@@ -36452,7 +36493,7 @@ endobj
 /Type /Annot
 >>
 endobj
-321 0 obj
+322 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_what_you_can_now_do)
 /Subtype /Link
@@ -36460,7 +36501,7 @@ endobj
 /Type /Annot
 >>
 endobj
-322 0 obj
+323 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_grow_deliberately)
 /Subtype /Link
@@ -36468,7 +36509,7 @@ endobj
 /Type /Annot
 >>
 endobj
-323 0 obj
+324 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_grow_deliberately)
 /Subtype /Link
@@ -36476,7 +36517,7 @@ endobj
 /Type /Annot
 >>
 endobj
-324 0 obj
+325 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_operator_capstone_authentication_and_policy)
 /Subtype /Link
@@ -36484,7 +36525,7 @@ endobj
 /Type /Annot
 >>
 endobj
-325 0 obj
+326 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_operator_capstone_authentication_and_policy)
 /Subtype /Link
@@ -36492,7 +36533,7 @@ endobj
 /Type /Annot
 >>
 endobj
-326 0 obj
+327 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::native-cleanup-audit)
 /Subtype /Link
@@ -36500,7 +36541,7 @@ endobj
 /Type /Annot
 >>
 endobj
-327 0 obj
+328 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::native-cleanup-audit)
 /Subtype /Link
@@ -36508,7 +36549,7 @@ endobj
 /Type /Annot
 >>
 endobj
-328 0 obj
+329 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_turn_a_learning_result_into_a_contribution)
 /Subtype /Link
@@ -36516,7 +36557,7 @@ endobj
 /Type /Annot
 >>
 endobj
-329 0 obj
+330 0 obj
 << /Border [0 0 0]
 /Dest (dot-design:tutorial-next-steps:::_turn_a_learning_result_into_a_contribution)
 /Subtype /Link
@@ -36524,444 +36565,444 @@ endobj
 /Type /Annot
 >>
 endobj
-330 0 obj
+331 0 obj
 << /Type /Outlines
 /Count 48
-/First 331 0 R
-/Last 373 0 R
->>
-endobj
-331 0 obj
-<< /Title <feff0044004f0054007300200069006e00200041006300740069006f006e>
-/Parent 330 0 R
-/Count 0
-/Next 332 0 R
-/Dest [7 0 R /XYZ 0 841.89 null]
+/First 332 0 R
+/Last 374 0 R
 >>
 endobj
 332 0 obj
-<< /Title <feff005400610062006c00650020006f006600200043006f006e00740065006e00740073>
-/Parent 330 0 R
+<< /Title <feff0044004f0054007300200069006e00200041006300740069006f006e>
+/Parent 331 0 R
 /Count 0
 /Next 333 0 R
-/Prev 331 0 R
-/Dest [10 0 R /XYZ 0 841.89 null]
+/Dest [7 0 R /XYZ 0 841.89 null]
 >>
 endobj
 333 0 obj
-<< /Title <feff00430068006f006f00730065002000740068006900730020006c006500610072006e0069006e006700200070006100740068>
-/Parent 330 0 R
+<< /Title <feff005400610062006c00650020006f006600200043006f006e00740065006e00740073>
+/Parent 331 0 R
 /Count 0
 /Next 334 0 R
 /Prev 332 0 R
-/Dest [17 0 R /XYZ 0 754.81571 null]
+/Dest [10 0 R /XYZ 0 841.89 null]
 >>
 endobj
 334 0 obj
-<< /Title <feff005400680065002000730079007300740065006d00200079006f0075002000770069006c006c0020006200750069006c0064>
-/Parent 330 0 R
+<< /Title <feff00430068006f006f00730065002000740068006900730020006c006500610072006e0069006e006700200070006100740068>
+/Parent 331 0 R
 /Count 0
 /Next 335 0 R
 /Prev 333 0 R
-/Dest [17 0 R /XYZ 0 656.75571 null]
+/Dest [17 0 R /XYZ 0 754.81571 null]
 >>
 endobj
 335 0 obj
-<< /Title <feff0059006f0075007200200072006f007500740065>
-/Parent 330 0 R
+<< /Title <feff005400680065002000730079007300740065006d00200079006f0075002000770069006c006c0020006200750069006c0064>
+/Parent 331 0 R
 /Count 0
 /Next 336 0 R
 /Prev 334 0 R
-/Dest [17 0 R /XYZ 0 394.68829 null]
+/Dest [17 0 R /XYZ 0 656.75571 null]
 >>
 endobj
 336 0 obj
-<< /Title <feff0052006500710075006900720065006d0065006e0074007300200061006e0064002000760065007200730069006f006e0073>
-/Parent 330 0 R
+<< /Title <feff0059006f0075007200200072006f007500740065>
+/Parent 331 0 R
 /Count 0
 /Next 337 0 R
 /Prev 335 0 R
-/Dest [41 0 R /XYZ 0 552.75 null]
+/Dest [17 0 R /XYZ 0 394.68829 null]
 >>
 endobj
 337 0 obj
-<< /Title <feff0046006f006c006c006f007700200061002000720065007000650061007400610062006c0065002000720068007900740068006d>
-/Parent 330 0 R
+<< /Title <feff0052006500710075006900720065006d0065006e0074007300200061006e0064002000760065007200730069006f006e0073>
+/Parent 331 0 R
 /Count 0
 /Next 338 0 R
 /Prev 336 0 R
-/Dest [41 0 R /XYZ 0 153.99 null]
+/Dest [41 0 R /XYZ 0 552.75 null]
 >>
 endobj
 338 0 obj
-<< /Title <feff004b006e006f007700200077006800650072006500200079006f0075007200200077006f0072006b0020006c0069007600650073>
-/Parent 330 0 R
+<< /Title <feff0046006f006c006c006f007700200061002000720065007000650061007400610062006c0065002000720068007900740068006d>
+/Parent 331 0 R
 /Count 0
 /Next 339 0 R
 /Prev 337 0 R
-/Dest [51 0 R /XYZ 0 671.43 null]
+/Dest [41 0 R /XYZ 0 153.99 null]
 >>
 endobj
 339 0 obj
-<< /Title <feff0031002e002000520075006e00200079006f0075007200200066006900720073007400200044004f0054>
-/Parent 330 0 R
-/Count 12
-/First 340 0 R
-/Last 351 0 R
-/Next 352 0 R
+<< /Title <feff004b006e006f007700200077006800650072006500200079006f0075007200200077006f0072006b0020006c0069007600650073>
+/Parent 331 0 R
+/Count 0
+/Next 340 0 R
 /Prev 338 0 R
-/Dest [51 0 R /XYZ 0 299.716 null]
+/Dest [51 0 R /XYZ 0 671.43 null]
 >>
 endobj
 340 0 obj
-<< /Title <feff00430068006f006f0073006500200079006f0075007200200065006e00740072007900200070006f0069006e0074>
-/Parent 339 0 R
-/Count 0
-/Next 341 0 R
-/Dest [58 0 R /XYZ 0 841.89 null]
+<< /Title <feff0031002e002000520075006e00200079006f0075007200200066006900720073007400200044004f0054>
+/Parent 331 0 R
+/Count 12
+/First 341 0 R
+/Last 352 0 R
+/Next 353 0 R
+/Prev 339 0 R
+/Dest [51 0 R /XYZ 0 299.716 null]
 >>
 endobj
 341 0 obj
-<< /Title <feff004f00700065006e00200061002000420061007300680020007400650072006d0069006e0061006c>
-/Parent 339 0 R
+<< /Title <feff00430068006f006f0073006500200079006f0075007200200065006e00740072007900200070006f0069006e0074>
+/Parent 340 0 R
 /Count 0
 /Next 342 0 R
-/Prev 340 0 R
-/Dest [58 0 R /XYZ 0 658.73 null]
+/Dest [58 0 R /XYZ 0 841.89 null]
 >>
 endobj
 342 0 obj
-<< /Title <feff0043006800650063006b0020006200650066006f0072006500200069006e007300740061006c006c0069006e0067>
-/Parent 339 0 R
+<< /Title <feff004f00700065006e00200061002000420061007300680020007400650072006d0069006e0061006c>
+/Parent 340 0 R
 /Count 0
 /Next 343 0 R
 /Prev 341 0 R
-/Dest [58 0 R /XYZ 0 581.89 null]
+/Dest [58 0 R /XYZ 0 658.73 null]
 >>
 endobj
 343 0 obj
-<< /Title <feff0043006800650063006b00200047006900740020006100630063006500730073>
-/Parent 339 0 R
+<< /Title <feff0043006800650063006b0020006200650066006f0072006500200069006e007300740061006c006c0069006e0067>
+/Parent 340 0 R
 /Count 0
 /Next 344 0 R
 /Prev 342 0 R
-/Dest [65 0 R /XYZ 0 428.13 null]
+/Dest [58 0 R /XYZ 0 581.89 null]
 >>
 endobj
 344 0 obj
-<< /Title <feff005500730065002000740068006500200051007500690063006b00200053007400610072007400200043004c0049>
-/Parent 339 0 R
+<< /Title <feff0043006800650063006b00200047006900740020006100630063006500730073>
+/Parent 340 0 R
 /Count 0
 /Next 345 0 R
 /Prev 343 0 R
-/Dest [65 0 R /XYZ 0 214.77 null]
+/Dest [65 0 R /XYZ 0 428.13 null]
 >>
 endobj
 345 0 obj
-<< /Title <feff0043006800650063006b0020006f00750074002000740068006500200063006100740061006c006f00670075006500200066006f007200200061007500740068006f00720069006e0067>
-/Parent 339 0 R
+<< /Title <feff005500730065002000740068006500200051007500690063006b00200053007400610072007400200043004c0049>
+/Parent 340 0 R
 /Count 0
 /Next 346 0 R
 /Prev 344 0 R
-/Dest [73 0 R /XYZ 0 778.11 null]
+/Dest [65 0 R /XYZ 0 214.77 null]
 >>
 endobj
 346 0 obj
-<< /Title <feff004d0061006b006500200061002000700072006900760061007400650020006c006500610072006e0069006e006700200077006f0072006b00730070006100630065>
-/Parent 339 0 R
+<< /Title <feff0043006800650063006b0020006f00750074002000740068006500200063006100740061006c006f00670075006500200066006f007200200061007500740068006f00720069006e0067>
+/Parent 340 0 R
 /Count 0
 /Next 347 0 R
 /Prev 345 0 R
-/Dest [73 0 R /XYZ 0 534.23 null]
+/Dest [73 0 R /XYZ 0 778.11 null]
 >>
 endobj
 347 0 obj
-<< /Title <feff0049006e007300700065006300740020006200650066006f00720065002000720075006e006e0069006e0067>
-/Parent 339 0 R
+<< /Title <feff004d0061006b006500200061002000700072006900760061007400650020006c006500610072006e0069006e006700200077006f0072006b00730070006100630065>
+/Parent 340 0 R
 /Count 0
 /Next 348 0 R
 /Prev 346 0 R
-/Dest [79 0 R /XYZ 0 471.93 null]
+/Dest [73 0 R /XYZ 0 534.23 null]
 >>
 endobj
 348 0 obj
-<< /Title <feff004700650074002000610020007200650061006c00200072006500730070006f006e00730065>
-/Parent 339 0 R
+<< /Title <feff0049006e007300700065006300740020006200650066006f00720065002000720075006e006e0069006e0067>
+/Parent 340 0 R
 /Count 0
 /Next 349 0 R
 /Prev 347 0 R
-/Dest [82 0 R /XYZ 0 714.99 null]
+/Dest [79 0 R /XYZ 0 471.93 null]
 >>
 endobj
 349 0 obj
-<< /Title <feff00530074006f007000200061006e0064002000760065007200690066007900200063006c00650061006e00750070>
-/Parent 339 0 R
+<< /Title <feff004700650074002000610020007200650061006c00200072006500730070006f006e00730065>
+/Parent 340 0 R
 /Count 0
 /Next 350 0 R
 /Prev 348 0 R
-/Dest [89 0 R /XYZ 0 633.69 null]
+/Dest [82 0 R /XYZ 0 714.99 null]
 >>
 endobj
 350 0 obj
-<< /Title <feff0052006500730075006d00650020006f007200200072006500740072007900200077006900740068006f007500740020006c006f00730069006e006700200079006f0075007200200077006f0072006b>
-/Parent 339 0 R
+<< /Title <feff00530074006f007000200061006e0064002000760065007200690066007900200063006c00650061006e00750070>
+/Parent 340 0 R
 /Count 0
 /Next 351 0 R
 /Prev 349 0 R
-/Dest [89 0 R /XYZ 0 101.75 null]
+/Dest [89 0 R /XYZ 0 633.69 null]
 >>
 endobj
 351 0 obj
-<< /Title <feff0043006800650063006b0070006f0069006e0074>
-/Parent 339 0 R
+<< /Title <feff0052006500730075006d00650020006f007200200072006500740072007900200077006900740068006f007500740020006c006f00730069006e006700200079006f0075007200200077006f0072006b>
+/Parent 340 0 R
 /Count 0
+/Next 352 0 R
 /Prev 350 0 R
-/Dest [107 0 R /XYZ 0 477.37 null]
+/Dest [89 0 R /XYZ 0 101.75 null]
 >>
 endobj
 352 0 obj
-<< /Title <feff0032002e002000430072006500610074006500200061006e00200069006e0074006500720066006100630065002d0061007700610072006500200044004f0054>
-/Parent 330 0 R
-/Count 4
-/First 353 0 R
-/Last 356 0 R
-/Next 357 0 R
-/Prev 339 0 R
-/Dest [107 0 R /XYZ 0 238.859 null]
+<< /Title <feff0043006800650063006b0070006f0069006e0074>
+/Parent 340 0 R
+/Count 0
+/Prev 351 0 R
+/Dest [107 0 R /XYZ 0 477.37 null]
 >>
 endobj
 353 0 obj
-<< /Title <feff0041007500740068006f00720020007400680065002000700072006f0076006900640065006400200069006e00740065007200660061006300650073>
-/Parent 352 0 R
-/Count 0
-/Next 354 0 R
-/Dest [114 0 R /XYZ 0 841.89 null]
+<< /Title <feff0032002e002000430072006500610074006500200061006e00200069006e0074006500720066006100630065002d0061007700610072006500200044004f0054>
+/Parent 331 0 R
+/Count 4
+/First 354 0 R
+/Last 357 0 R
+/Next 358 0 R
+/Prev 340 0 R
+/Dest [107 0 R /XYZ 0 238.859 null]
 >>
 endobj
 354 0 obj
-<< /Title <feff0044006500730063007200690062006500200077006800610074002000500072006f006d0065007400680065007500730020006e0065006500640073>
-/Parent 352 0 R
+<< /Title <feff0041007500740068006f00720020007400680065002000700072006f0076006900640065006400200069006e00740065007200660061006300650073>
+/Parent 353 0 R
 /Count 0
 /Next 355 0 R
-/Prev 353 0 R
-/Dest [123 0 R /XYZ 0 841.89 null]
+/Dest [114 0 R /XYZ 0 841.89 null]
 >>
 endobj
 355 0 obj
-<< /Title <feff0054007200790020007400680065002000670075006900640065006400200065006400690074006f0072>
-/Parent 352 0 R
+<< /Title <feff0044006500730063007200690062006500200077006800610074002000500072006f006d0065007400680065007500730020006e0065006500640073>
+/Parent 353 0 R
 /Count 0
 /Next 356 0 R
 /Prev 354 0 R
-/Dest [126 0 R /XYZ 0 746.55 null]
+/Dest [123 0 R /XYZ 0 841.89 null]
 >>
 endobj
 356 0 obj
-<< /Title <feff0043006800650063006b0070006f0069006e0074>
-/Parent 352 0 R
+<< /Title <feff0054007200790020007400680065002000670075006900640065006400200065006400690074006f0072>
+/Parent 353 0 R
 /Count 0
+/Next 357 0 R
 /Prev 355 0 R
-/Dest [131 0 R /XYZ 0 841.89 null]
+/Dest [126 0 R /XYZ 0 746.55 null]
 >>
 endobj
 357 0 obj
-<< /Title <feff0033002e00200043006f006e006e0065006300740069006e0067002000740068006500200044004f00540073>
-/Parent 330 0 R
-/Count 8
-/First 358 0 R
-/Last 365 0 R
-/Next 366 0 R
-/Prev 352 0 R
-/Dest [131 0 R /XYZ 0 596.179 null]
+<< /Title <feff0043006800650063006b0070006f0069006e0074>
+/Parent 353 0 R
+/Count 0
+/Prev 356 0 R
+/Dest [132 0 R /XYZ 0 841.89 null]
 >>
 endobj
 358 0 obj
-<< /Title <feff00430072006500610074006500200074006800650020007500730065002d006300610073006500200063006f006e00660069006700750072006100740069006f006e>
-/Parent 357 0 R
-/Count 0
-/Next 359 0 R
-/Dest [131 0 R /XYZ 0 438.779 null]
+<< /Title <feff0033002e00200043006f006e006e0065006300740069006e0067002000740068006500200044004f00540073>
+/Parent 331 0 R
+/Count 8
+/First 359 0 R
+/Last 366 0 R
+/Next 367 0 R
+/Prev 353 0 R
+/Dest [132 0 R /XYZ 0 596.179 null]
 >>
 endobj
 359 0 obj
-<< /Title <feff00430072006500610074006500200061002000660072006500730068002000670072006100700068002000660072006f006d00200074006800650020007200650076006900650077006500640020006500780061006d0070006c0065>
-/Parent 357 0 R
+<< /Title <feff00430072006500610074006500200074006800650020007500730065002d006300610073006500200063006f006e00660069006700750072006100740069006f006e>
+/Parent 358 0 R
 /Count 0
 /Next 360 0 R
-/Prev 358 0 R
-/Dest [139 0 R /XYZ 0 778.11 null]
+/Dest [132 0 R /XYZ 0 438.779 null]
 >>
 endobj
 360 0 obj
-<< /Title <feff0055006e006400650072007300740061006e0064002000740068006500200063006f006e006e0065006300740069006f006e>
-/Parent 357 0 R
+<< /Title <feff00430072006500610074006500200061002000660072006500730068002000670072006100700068002000660072006f006d00200074006800650020007200650076006900650077006500640020006500780061006d0070006c0065>
+/Parent 358 0 R
 /Count 0
 /Next 361 0 R
 /Prev 359 0 R
-/Dest [143 0 R /XYZ 0 462.53 null]
+/Dest [140 0 R /XYZ 0 778.11 null]
 >>
 endobj
 361 0 obj
-<< /Title <feff00560061006c00690064006100740065002c0020006c006f0063006b00200061006e006400200070007200650076006900650077>
-/Parent 357 0 R
+<< /Title <feff0055006e006400650072007300740061006e0064002000740068006500200063006f006e006e0065006300740069006f006e>
+/Parent 358 0 R
 /Count 0
 /Next 362 0 R
 /Prev 360 0 R
-/Dest [147 0 R /XYZ 0 687.21 null]
+/Dest [144 0 R /XYZ 0 462.53 null]
 >>
 endobj
 362 0 obj
-<< /Title <feff00520075006e00200061006e0064002000610073006b002000610020006d00650061006e0069006e006700660075006c0020007100750065007300740069006f006e>
-/Parent 357 0 R
+<< /Title <feff00560061006c00690064006100740065002c0020006c006f0063006b00200061006e006400200070007200650076006900650077>
+/Parent 358 0 R
 /Count 0
 /Next 363 0 R
 /Prev 361 0 R
-/Dest [151 0 R /XYZ 0 299.79 null]
+/Dest [148 0 R /XYZ 0 687.21 null]
 >>
 endobj
 363 0 obj
-<< /Title <feff00530074006f00700020006200650066006f0072006500200065007800740065006e00640069006e0067>
-/Parent 357 0 R
+<< /Title <feff00520075006e00200061006e0064002000610073006b002000610020006d00650061006e0069006e006700660075006c0020007100750065007300740069006f006e>
+/Parent 358 0 R
 /Count 0
 /Next 364 0 R
 /Prev 362 0 R
-/Dest [160 0 R /XYZ 0 480.73 null]
+/Dest [152 0 R /XYZ 0 299.79 null]
 >>
 endobj
 364 0 obj
-<< /Title <feff00490066002000740068006500200072006500730075006c007400200064006900660066006500720073>
-/Parent 357 0 R
+<< /Title <feff00530074006f00700020006200650066006f0072006500200065007800740065006e00640069006e0067>
+/Parent 358 0 R
 /Count 0
 /Next 365 0 R
 /Prev 363 0 R
-/Dest [166 0 R /XYZ 0 841.89 null]
+/Dest [161 0 R /XYZ 0 480.73 null]
 >>
 endobj
 365 0 obj
-<< /Title <feff0043006800650063006b0070006f0069006e0074>
-/Parent 357 0 R
+<< /Title <feff00490066002000740068006500200072006500730075006c007400200064006900660066006500720073>
+/Parent 358 0 R
 /Count 0
+/Next 366 0 R
 /Prev 364 0 R
-/Dest [166 0 R /XYZ 0 514.49 null]
+/Dest [167 0 R /XYZ 0 841.89 null]
 >>
 endobj
 366 0 obj
-<< /Title <feff0034002e002000470072006f00770020007400680065002000730079007300740065006d00200077006900740068002000470072006100660061006e0061>
-/Parent 330 0 R
-/Count 6
-/First 367 0 R
-/Last 372 0 R
-/Next 373 0 R
-/Prev 357 0 R
-/Dest [166 0 R /XYZ 0 284.199 null]
+<< /Title <feff0043006800650063006b0070006f0069006e0074>
+/Parent 358 0 R
+/Count 0
+/Prev 365 0 R
+/Dest [167 0 R /XYZ 0 514.49 null]
 >>
 endobj
 367 0 obj
-<< /Title <feff005000720065007000610072006500200074006800650020006e0065007800740020007200650061006c00200074006f006f006c>
-/Parent 366 0 R
-/Count 0
-/Next 368 0 R
-/Dest [176 0 R /XYZ 0 841.89 null]
+<< /Title <feff0034002e002000470072006f00770020007400680065002000730079007300740065006d00200077006900740068002000470072006100660061006e0061>
+/Parent 331 0 R
+/Count 6
+/First 368 0 R
+/Last 373 0 R
+/Next 374 0 R
+/Prev 358 0 R
+/Dest [167 0 R /XYZ 0 284.199 null]
 >>
 endobj
 368 0 obj
-<< /Title <feff0045007800740065006e006400200074006800650020006500780069007300740069006e0067002000670072006100700068>
-/Parent 366 0 R
+<< /Title <feff005000720065007000610072006500200074006800650020006e0065007800740020007200650061006c00200074006f006f006c>
+/Parent 367 0 R
 /Count 0
 /Next 369 0 R
-/Prev 367 0 R
-/Dest [176 0 R /XYZ 0 431.97 null]
+/Dest [177 0 R /XYZ 0 841.89 null]
 >>
 endobj
 369 0 obj
-<< /Title <feff00530065007400200061002000700061007300730077006f0072006400200061006e0064002000730074006100720074002000740068006500200065007800740065006e006400650064002000730079007300740065006d>
-/Parent 366 0 R
+<< /Title <feff0045007800740065006e006400200074006800650020006500780069007300740069006e0067002000670072006100700068>
+/Parent 367 0 R
 /Count 0
 /Next 370 0 R
 /Prev 368 0 R
-/Dest [189 0 R /XYZ 0 312.65 null]
+/Dest [177 0 R /XYZ 0 431.97 null]
 >>
 endobj
 370 0 obj
-<< /Title <feff0056006500720069006600790020007400680065002000770068006f006c006500200063006800610069006e>
-/Parent 366 0 R
+<< /Title <feff00530065007400200061002000700061007300730077006f0072006400200061006e0064002000730074006100720074002000740068006500200065007800740065006e006400650064002000730079007300740065006d>
+/Parent 367 0 R
 /Count 0
 /Next 371 0 R
 /Prev 369 0 R
-/Dest [196 0 R /XYZ 0 651.51 null]
+/Dest [190 0 R /XYZ 0 312.65 null]
 >>
 endobj
 371 0 obj
-<< /Title <feff0043006c00650061006e002000750070002000740068006500200063006f006d0070006c006500740065002000670072006100700068>
-/Parent 366 0 R
+<< /Title <feff0056006500720069006600790020007400680065002000770068006f006c006500200063006800610069006e>
+/Parent 367 0 R
 /Count 0
 /Next 372 0 R
 /Prev 370 0 R
-/Dest [201 0 R /XYZ 0 841.89 null]
+/Dest [197 0 R /XYZ 0 651.51 null]
 >>
 endobj
 372 0 obj
-<< /Title <feff0043006800650063006b0070006f0069006e0074>
-/Parent 366 0 R
+<< /Title <feff0043006c00650061006e002000750070002000740068006500200063006f006d0070006c006500740065002000670072006100700068>
+/Parent 367 0 R
 /Count 0
+/Next 373 0 R
 /Prev 371 0 R
-/Dest [201 0 R /XYZ 0 310.37 null]
+/Dest [202 0 R /XYZ 0 841.89 null]
 >>
 endobj
 373 0 obj
-<< /Title <feff0035002e002000540061006b006500200074006800650020007000610074007400650072006e00200066007500720074006800650072>
-/Parent 330 0 R
-/Count 5
-/First 374 0 R
-/Last 378 0 R
-/Prev 366 0 R
-/Dest [210 0 R /XYZ 0 841.89 null]
+<< /Title <feff0043006800650063006b0070006f0069006e0074>
+/Parent 367 0 R
+/Count 0
+/Prev 372 0 R
+/Dest [202 0 R /XYZ 0 310.37 null]
 >>
 endobj
 374 0 obj
-<< /Title <feff005700680061007400200079006f0075002000630061006e0020006e006f007700200064006f>
-/Parent 373 0 R
-/Count 0
-/Next 375 0 R
-/Dest [210 0 R /XYZ 0 590.17 null]
+<< /Title <feff0035002e002000540061006b006500200074006800650020007000610074007400650072006e00200066007500720074006800650072>
+/Parent 331 0 R
+/Count 5
+/First 375 0 R
+/Last 379 0 R
+/Prev 367 0 R
+/Dest [211 0 R /XYZ 0 841.89 null]
 >>
 endobj
 375 0 obj
-<< /Title <feff00470072006f0077002000640065006c0069006200650072006100740065006c0079>
-/Parent 373 0 R
+<< /Title <feff005700680061007400200079006f0075002000630061006e0020006e006f007700200064006f>
+/Parent 374 0 R
 /Count 0
 /Next 376 0 R
-/Prev 374 0 R
-/Dest [210 0 R /XYZ 0 354.87 null]
+/Dest [211 0 R /XYZ 0 590.17 null]
 >>
 endobj
 376 0 obj
-<< /Title <feff004f00700065007200610074006f0072002000630061007000730074006f006e0065003a002000610075007400680065006e007400690063006100740069006f006e00200061006e006400200070006f006c006900630079>
-/Parent 373 0 R
+<< /Title <feff00470072006f0077002000640065006c0069006200650072006100740065006c0079>
+/Parent 374 0 R
 /Count 0
 /Next 377 0 R
 /Prev 375 0 R
-/Dest [217 0 R /XYZ 0 533.19 null]
+/Dest [211 0 R /XYZ 0 354.87 null]
 >>
 endobj
 377 0 obj
-<< /Title <feff0043006f006e007400720069006200750074006f00720020006e006f00740065003a0020006e0061007400690076006500200063006c00650061006e00750070002000610075006400690074>
-/Parent 373 0 R
+<< /Title <feff004f00700065007200610074006f0072002000630061007000730074006f006e0065003a002000610075007400680065006e007400690063006100740069006f006e00200061006e006400200070006f006c006900630079>
+/Parent 374 0 R
 /Count 0
 /Next 378 0 R
 /Prev 376 0 R
-/Dest [227 0 R /XYZ 0 841.89 null]
+/Dest [218 0 R /XYZ 0 533.19 null]
 >>
 endobj
 378 0 obj
-<< /Title <feff005400750072006e002000610020006c006500610072006e0069006e006700200072006500730075006c007400200069006e0074006f0020006100200063006f006e0074007200690062007500740069006f006e>
-/Parent 373 0 R
+<< /Title <feff0043006f006e007400720069006200750074006f00720020006e006f00740065003a0020006e0061007400690076006500200063006c00650061006e00750070002000610075006400690074>
+/Parent 374 0 R
 /Count 0
+/Next 379 0 R
 /Prev 377 0 R
-/Dest [227 0 R /XYZ 0 642.95 null]
+/Dest [228 0 R /XYZ 0 841.89 null]
 >>
 endobj
 379 0 obj
+<< /Title <feff005400750072006e002000610020006c006500610072006e0069006e006700200072006500730075006c007400200069006e0074006f0020006100200063006f006e0074007200690062007500740069006f006e>
+/Parent 374 0 R
+/Count 0
+/Prev 378 0 R
+/Dest [228 0 R /XYZ 0 642.95 null]
+>>
+endobj
+380 0 obj
 << /Nums [0 << /P (i)
 >> 1 << /P (ii)
 >> 2 << /P (iii)
@@ -37002,36 +37043,8 @@ endobj
 >>]
 >>
 endobj
-380 0 obj
-[17 0 R /XYZ 0 841.89 null]
-endobj
 381 0 obj
-<< /Type /XObject
-/Subtype /Form
-/BBox [0 0 595.28 841.89]
-/Length 165
->>
-stream
-q
-/DeviceRGB cs
-0.0 0.0 0.0 scn
-/DeviceRGB CS
-0.0 0.0 0.0 SCN
-1 w
-0 J
-0 j
-[] 0 d
-q
-/DeviceRGB CS
-0.86667 0.86667 0.86667 SCN
-0.25 w
-48.24 30.0 m
-547.04 30.0 l
-S
-Q
-Q
-
-endstream
+[17 0 R /XYZ 0 841.89 null]
 endobj
 382 0 obj
 << /Type /XObject
@@ -37062,6 +37075,34 @@ Q
 endstream
 endobj
 383 0 obj
+<< /Type /XObject
+/Subtype /Form
+/BBox [0 0 595.28 841.89]
+/Length 165
+>>
+stream
+q
+/DeviceRGB cs
+0.0 0.0 0.0 scn
+/DeviceRGB CS
+0.0 0.0 0.0 SCN
+1 w
+0 J
+0 j
+[] 0 d
+q
+/DeviceRGB CS
+0.86667 0.86667 0.86667 SCN
+0.25 w
+48.24 30.0 m
+547.04 30.0 l
+S
+Q
+Q
+
+endstream
+endobj
+384 0 obj
 << /Length1 17112
 /Length 10658
 /Filter [/FlateDecode]
@@ -37111,10 +37152,10 @@ wÜØ¸ÄÍÙΩöY†éè†ú2Z∫˙ÃbäæBm]Ï§«g[≤ƒòs¨Ø{©CE~sµ5RÕ™--nÃŒn..≠œ¢~Èò∑)ï∂yá
 îÒí•# @Zîâ≤P6 ﬁË`6C¿Œíø35Éï*B≈gï¢2Tr∂u†?®dﬂ{øËjG†1]†'›†È=®t£mCâ≈=è^D?-ŒLçU∆@Ù&F‘⁄¢ˇ’`„Ù
 endstream
 endobj
-384 0 obj
+385 0 obj
 << /Type /FontDescriptor
 /FontName /eb1f02+NotoSerif
-/FontFile2 383 0 R
+/FontFile2 384 0 R
 /FontBBox [-518 -250 1246 1047]
 /Flags 6
 /StemV 0
@@ -37125,7 +37166,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-385 0 obj
+386 0 obj
 << /Length 1278
 /Filter [/FlateDecode]
 >>
@@ -37134,10 +37175,10 @@ xúe◊Àn€FÜ·ΩÆBÀtHs&√@ënºËu{st‘í +ﬂ}˘Ω§ik¿∆/âúyæ_√!}¯ÙÙ””˘tﬂ~ª]ÍsøÔ«È‹n˝Ì
 ø‚ÌJº‚ÌJº‚Ìäπ‚Ì‚¨xªØxªØxáê+ﬁ!√äwπ‚BÆxábÆxáê+ﬁÅÔr≈;‡‡2‰ÕkÁŒúÒJºY≥eºYÜå7+|ú∆xãoSäå7+[∆õe»õ◊öyﬁ¢oV˚ÚÊµñ-„≠åã∑ÈÄ"ØÂ˛R¶Wç*ñ”4XqîÍCô^J˙[(£‡Æ^É1¬¬ª¢y]ï°»kπ}ºYM-xe#êêeÆ Ÿ_y+Î°h‹ä7k∂:˚´/†‚ÂÊZÂ5´dU˝µlºuz5n•ø[Áæ€eB¯˜&Si|yª(Ù%q&%+S%Ò*A™æ€ BijPU√6\•h,û(∂+L•∫›,•Ç4G©5ﬁ<•ÙçÖ¬cDõ[Àß©Ò°*tõ[jjºaij¸ºIµŸx ™wπg∂F…õwûÿ∂•ßRÙ>∂ﬁÌs°h‚>Ω:≠OØVR«ÀÌæ≥P*#‡Ÿi|e0ºU˝Ì,Ï*oßøU·˚Ï/„Œ˛*[ßøUçÍ,î¶Nˆπ∞ïmÄlöx∞:ö&\}M≥çπª)¸“L2Ñ¥\%CHÀF7Ê’ßâ« ªBéL…Öí)ÊjÊÄ∆ªJ1:%¶HﬂØ:=SÎ©ˇ€≥z˝rªmèÈ¸k¿ÛπûÃOÁ˛ÌøáÎÂ™≥Ù˚7±Ÿ
 endstream
 endobj
-386 0 obj
+387 0 obj
 [259 500 500 500 500 500 500 500 346 346 500 500 250 310 250 288 559 559 559 559 559 559 559 559 559 559 286 286 500 500 500 500 500 705 653 613 727 623 589 713 792 367 356 700 623 937 763 742 604 742 655 543 612 716 674 1046 660 625 500 500 500 500 500 500 500 562 613 492 613 535 369 538 634 319 299 584 310 944 645 577 613 613 471 451 352 634 579 861 578 564 511 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 361 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 259 500 500 500 500 500 500 500 500 500 500 250 500 500 500 500 500 500 500 500 500 500 500 250 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500]
 endobj
-387 0 obj
+388 0 obj
 << /Length1 16056
 /Length 10185
 /Filter [/FlateDecode]
@@ -37178,10 +37219,10 @@ M†I¥M°Q4åF–¢!zµCïπ®ù ˙
 +8Y€99÷BÆ’Ç‘ùdÀ∞^⁄‡ﬁÂ:‰Â˙6ÖÜ5ŸT◊£éÀGÍ™πï◊Ñz‡Ÿ 5lñw §ä†3≈ïnd¶8KòÊdú‚Ê*ã¢U±+&·JF+t2Õı‡÷€í’•ü[≥‹öàËbíì0»aπ®ëÈ(~ÉQ˝ππ∞+a©ûµ”-\ﬂÒ´k–f9f£2EVÎÃü°’’Îa$f5;…˘1+'€<Ÿ9C=ã|#q◊¬pªŸU¡≈JqàëIQb¡ØÄà-•†4∞ätƒ˛_¨	e¿i5N#Ÿ0ä-ÍmŸˇDÀÔ‰By¡¡VQ˛ß4SoÑﬂ“¥†V∞ìv∞éN∞Ôµ®,bZèz—s(ÚK8baëˇ∫z÷«
 endstream
 endobj
-388 0 obj
+389 0 obj
 << /Type /FontDescriptor
 /FontName /3561c5+NotoSerif-Bold
-/FontFile2 387 0 R
+/FontFile2 388 0 R
 /FontBBox [-555 -250 1306 1058]
 /Flags 6
 /StemV 0
@@ -37192,7 +37233,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-389 0 obj
+390 0 obj
 << /Length 1278
 /Filter [/FlateDecode]
 >>
@@ -37201,10 +37242,10 @@ xúe◊Àn€FÜ·ΩÆBÀtHs&√@ënºËu{st‘í +ﬂ}˘Ω§ik¿∆/âúyæ_√!}¯ÙÙ””˘tﬂ~ª]ÍsøÔ«È‹n˝Ì
 ø‚ÌJº‚ÌJº‚Ìäπ‚Ì‚¨xªØxªØxáê+ﬁ!√äwπ‚BÆxábÆxáê+ﬁÅÔr≈;‡‡2‰ÕkÁŒúÒJºY≥eºYÜå7+|ú∆xãoSäå7+[∆õe»õ◊öyﬁ¢oV˚ÚÊµñ-„≠åã∑ÈÄ"ØÂ˛R¶Wç*ñ”4XqîÍCô^J˙[(£‡Æ^É1¬¬ª¢y]ï°»kπ}ºYM-xe#êêeÆ Ÿ_y+Î°h‹ä7k∂:˚´/†‚ÂÊZÂ5´dU˝µlºuz5n•ø[Áæ€eB¯˜&Si|yª(Ù%q&%+S%Ò*A™æ€ BijPU√6\•h,û(∂+L•∫›,•Ç4G©5ﬁ<•ÙçÖ¬cDõ[Àß©Ò°*tõ[jjºaij¸ºIµŸx ™wπg∂F…õwûÿ∂•ßRÙ>∂ﬁÌs°h‚>Ω:≠OØVR«ÀÌæ≥P*#‡Ÿi|e0ºU˝Ì,Ï*oßøU·˚Ï/„Œ˛*[ßøUçÍ,î¶Nˆπ∞ïmÄlöx∞:ö&\}M≥çπª)¸“L2Ñ¥\%CHÀF7Ê’ßâ« ªBéL…Öí)ÊjÊÄ∆ªJ1:%¶HﬂØ:=SÎ©ˇ€≥z˝rªmèÈ¸k¿ÛπûÃOÁ˛ÌøáÎÂ™≥Ù˚7±Ÿ
 endstream
 endobj
-390 0 obj
+391 0 obj
 [259 600 600 600 600 600 600 600 399 399 600 600 293 310 293 600 559 559 559 559 559 559 559 600 600 600 304 600 600 600 600 549 600 752 671 667 767 652 621 769 818 400 600 733 653 952 788 787 638 787 707 585 652 747 698 1066 600 692 600 600 600 600 600 600 600 599 648 526 648 570 407 560 666 352 345 636 352 985 666 612 645 647 522 487 404 666 605 855 645 579 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 279 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600]
 endobj
-391 0 obj
+392 0 obj
 << /Length1 10528
 /Length 6612
 /Filter [/FlateDecode]
@@ -37243,10 +37284,10 @@ FßábÎ!2=¥º‘∆ÍGPIÑ√UEfçÎWb‰ôê/”BÁ ·$πt–y–KÁD0›‘¬.ÀpFº°¯9C˘Ô¢æêôp•ü‘ÈZ:÷
 2XÉj—r»∫rmÖj]ÅÏêﬂtZI5*·∆@Ïgn
 endstream
 endobj
-392 0 obj
+393 0 obj
 << /Type /FontDescriptor
 /FontName /dfd718+NotoSerif-Italic
-/FontFile2 391 0 R
+/FontFile2 392 0 R
 /FontBBox [-421 -250 1238 1047]
 /Flags 70
 /StemV 0
@@ -37257,7 +37298,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-393 0 obj
+394 0 obj
 << /Length 1278
 /Filter [/FlateDecode]
 >>
@@ -37266,10 +37307,10 @@ xúe◊Àn€FÜ·ΩÆBÀtHs&√@ënºËu{st‘í +ﬂ}˘Ω§ik¿∆/âúyæ_√!}¯ÙÙ””˘tﬂ~ª]ÍsøÔ«È‹n˝Ì
 ø‚ÌJº‚ÌJº‚Ìäπ‚Ì‚¨xªØxªØxáê+ﬁ!√äwπ‚BÆxábÆxáê+ﬁÅÔr≈;‡‡2‰ÕkÁŒúÒJºY≥eºYÜå7+|ú∆xãoSäå7+[∆õe»õ◊öyﬁ¢oV˚ÚÊµñ-„≠åã∑ÈÄ"ØÂ˛R¶Wç*ñ”4XqîÍCô^J˙[(£‡Æ^É1¬¬ª¢y]ï°»kπ}ºYM-xe#êêeÆ Ÿ_y+Î°h‹ä7k∂:˚´/†‚ÂÊZÂ5´dU˝µlºuz5n•ø[Áæ€eB¯˜&Si|yª(Ù%q&%+S%Ò*A™æ€ BijPU√6\•h,û(∂+L•∫›,•Ç4G©5ﬁ<•ÙçÖ¬cDõ[Àß©Ò°*tõ[jjºaij¸ºIµŸx ™wπg∂F…õwûÿ∂•ßRÙ>∂ﬁÌs°h‚>Ω:≠OØVR«ÀÌæ≥P*#‡Ÿi|e0ºU˝Ì,Ï*oßøU·˚Ï/„Œ˛*[ßøUçÍ,î¶Nˆπ∞ïmÄlöx∞:ö&\}M≥çπª)¸“L2Ñ¥\%CHÀF7Ê’ßâ« ªBéL…Öí)ÊjÊÄ∆ªJ1:%¶HﬂØ:=SÎ©ˇ€≥z˝rªmèÈ¸k¿ÛπûÃOÁ˛ÌøáÎÂ™≥Ù˚7±Ÿ
 endstream
 endobj
-394 0 obj
+395 0 obj
 [259 600 600 600 600 600 600 600 600 600 600 600 600 310 250 600 600 559 600 600 600 600 600 600 600 600 286 600 600 600 600 500 600 600 600 600 600 623 589 600 792 367 356 600 600 600 600 742 620 600 600 600 612 600 600 600 600 600 600 600 600 600 600 600 600 579 562 486 579 493 317 556 599 304 600 568 304 895 599 574 577 560 467 463 368 599 538 818 545 527 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600]
 endobj
-395 0 obj
+396 0 obj
 << /Length1 6508
 /Length 3655
 /Filter [/FlateDecode]
@@ -37287,10 +37328,10 @@ n∑éz«Z«áéTûWReé2/V¡ ü*?Ç_8oôó˘l◊mü(O(€î+Ög
 jå˙‡uO¡waÌè¢ﬂO>©;ÑcıJç~I˚¸rØRœÙa€ÄW≈Ëd$˜,"ìë+!+}Ã»yL.≠*±OåˇU\9bîZëì¨‘ôêªNHrπüìrgÎrE	?”“√iÀRF≤V¸¢V˛ßÂ\ƒN∏◊/÷ÈI©õ\⁄]ßÅÕHf,üäª5˜[dı˛˝êÖ«"≥iyrµKﬂ¶så°_D˛pÈˇÖIÒˆÄ¢ääk™û…§N…w|Òk©úîBÅ‘ˇ&Ãïá
 endstream
 endobj
-396 0 obj
+397 0 obj
 << /Type /FontDescriptor
 /FontName /ea3175+NotoSerif
-/FontFile2 395 0 R
+/FontFile2 396 0 R
 /FontBBox [-518 -250 1246 1047]
 /Flags 6
 /StemV 0
@@ -37301,7 +37342,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-397 0 obj
+398 0 obj
 << /Length 226
 /Filter [/FlateDecode]
 >>
@@ -37310,10 +37351,10 @@ xú]êœjƒ ∆Ô>≈∑áE„≠ BŸ^rËöˆåé©–®s»€wtó-Ù0Éﬂ¸Üœ·óÒyå°/…NX¡áË
 ni/a∆%D6Hp¡÷õÍ›Æ&3Ntl◊1˙J1˛AÊVÀß'óf|`¸≠8,!.p˙∫L§ß=Á\1VLkpËi—ã…ØfE‡;èé¸Pè31üGFê]◊069‹≤±XL\ê)!¥Ú^3åÓü%Ø¿ÏÌ∑)LIÇ:=Mı(;uÛﬂ~xœe˜R(R?Cœ“RÑà˜KÂî’ÍnGo¸
 endstream
 endobj
-398 0 obj
+399 0 obj
 [259 1000 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500]
 endobj
-399 0 obj
+400 0 obj
 << /Length1 9660
 /Length 6612
 /Filter [/FlateDecode]
@@ -37340,10 +37381,10 @@ H•4fÔbÿ7‚∞úî‘¸õKÔÎÛfÁ∏kzÛbq–Œ®˜¸Å›öœÁå˙]hÅ÷	‡)-[,Tb’†Q§Z(üwáUï7‘;/˘|]D
 Ãºmz¬ÙîÈq”†©√DLN”]¶=¶ª˝¶‡`ƒÕ”M<n∫f;Mÿt´©∑µzhdÀ¶ÕÓ5SÈÄ„4ıõL∑õ0£yì…√ÊÒ]ä}PI≠?p_cèËﬁ|LÎ æht@Øòn64ˇv¶VZM]@•“‘k⁄$Aê,Z¯ù˘Ô!3˙{ü^ñ¬ À!c(°¶èÑ8±5™ì8à•ÒHıäÓ3:∏!≠Ä‹êàí–*®ßW√¶P;èR „Q8˚¥ò…7…∑°.G]0Y¡≠Ï(∞°b˙®9ŸAV£v‰ıp7Y¬4¡Òπ Kπ·P=pêmpåÌpxù®u£ç®∏ﬁ‚=É±b*8d2ïõhˆõüG‰ ≥4∑ú
 endstream
 endobj
-400 0 obj
+401 0 obj
 << /Type /FontDescriptor
 /FontName /db2acb+mplus1mn-regular
-/FontFile2 399 0 R
+/FontFile2 400 0 R
 /FontBBox [0 -270 1000 1025]
 /Flags 4
 /StemV 0
@@ -37354,7 +37395,7 @@ endobj
 /XHeight 0
 >>
 endobj
-401 0 obj
+402 0 obj
 << /Length 1278
 /Filter [/FlateDecode]
 >>
@@ -37363,10 +37404,10 @@ xúe◊Àn€FÜ·ΩÆBÀtHs&√@ënºËu{st‘í +ﬂ}˘Ω§ik¿∆/âúyæ_√!}¯ÙÙ””˘tﬂ~ª]ÍsøÔ«È‹n˝Ì
 ø‚ÌJº‚ÌJº‚Ìäπ‚Ì‚¨xªØxªØxáê+ﬁ!√äwπ‚BÆxábÆxáê+ﬁÅÔr≈;‡‡2‰ÕkÁŒúÒJºY≥eºYÜå7+|ú∆xãoSäå7+[∆õe»õ◊öyﬁ¢oV˚ÚÊµñ-„≠åã∑ÈÄ"ØÂ˛R¶Wç*ñ”4XqîÍCô^J˙[(£‡Æ^É1¬¬ª¢y]ï°»kπ}ºYM-xe#êêeÆ Ÿ_y+Î°h‹ä7k∂:˚´/†‚ÂÊZÂ5´dU˝µlºuz5n•ø[Áæ€eB¯˜&Si|yª(Ù%q&%+S%Ò*A™æ€ BijPU√6\•h,û(∂+L•∫›,•Ç4G©5ﬁ<•ÙçÖ¬cDõ[Àß©Ò°*tõ[jjºaij¸ºIµŸx ™wπg∂F…õwûÿ∂•ßRÙ>∂ﬁÌs°h‚>Ω:≠OØVR«ÀÌæ≥P*#‡Ÿi|e0ºU˝Ì,Ï*oßøU·˚Ï/„Œ˛*[ßøUçÍ,î¶Nˆπ∞ïmÄlöx∞:ö&\}M≥çπª)¸“L2Ñ¥\%CHÀF7Ê’ßâ« ªBéL…Öí)ÊjÊÄ∆ªJ1:%¶HﬂØ:=SÎ©ˇ€≥z˝rªmèÈ¸k¿ÛπûÃOÁ˛ÌøáÎÂ™≥Ù˚7±Ÿ
 endstream
 endobj
-402 0 obj
+403 0 obj
 [500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 364 500 500 500 364 500 364 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 1000 500 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364]
 endobj
-403 0 obj
+404 0 obj
 << /Length1 2228
 /Length 1001
 /Filter [/FlateDecode]
@@ -37379,10 +37420,10 @@ xú’VMlE˛f◊ÿIì&N‚ƒEöö‚$;ˆ:v#$GU√_%*%B¢"€ı˙Gız{€$EÍ°ó=p(ÙƒÅB=pƒ°™@
 ’’IÖìä·Îpäõ>C'´J£K~1øÀƒqI[ÏªKπ]™9Güöú°~`~Y_œ˙ó{_ˆ¸∞‰K»ªOœ¶^çﬁêå1eƒ\7Z∫•ªtØdåf«hôÒ˝.∑”‘€ıñ)ûÑÙˇC˘sJl•
 endstream
 endobj
-404 0 obj
+405 0 obj
 << /Type /FontDescriptor
 /FontName /3a806d+FontAwesome5Free-Solid
-/FontFile2 403 0 R
+/FontFile2 404 0 R
 /FontBBox [-39 -148 1291 900]
 /Flags 4
 /StemV 0
@@ -37393,7 +37434,7 @@ endobj
 /XHeight 314
 >>
 endobj
-405 0 obj
+406 0 obj
 << /Length 233
 /Filter [/FlateDecode]
 >>
@@ -37402,10 +37443,10 @@ xú]P=k√0›ı+nLÜ ŸÖv1Üí.öñ∫˝≤trµ$ŒÚ‡ﬂìRË†„ÔÉßìÁ·e>É|ßhFÃ‡|∞Ñk‹» L8˚ ö¨7˘Ü
 ˘F…á_ÁëÒ∏•ÙÉÜJÙ=XtÙ™”E/≤⁄NÉeﬁÁ˝ƒû?≈Áû⁄äõk-ÆI$fùR}Á\/0ÿ‘√’09Û≠It-ï‚…k√ı®À⁄ñı©©7iâ*üΩW4∑´©µJ!~¥Sqï˜˚4rº
 endstream
 endobj
-406 0 obj
+407 0 obj
 [1000 1000 1125 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000]
 endobj
-407 0 obj
+408 0 obj
 << /Length1 6340
 /Length 3496
 /Filter [/FlateDecode]
@@ -37428,10 +37469,10 @@ Còst˘o3£E=3XrVmW-è*5A7< @Do’t’¢πëpIKudêGôá™“p√zÄ˚uü-'mFùb9çéW≠π
 QÙb6cà@Pø\Òg3f¬îx*V/ÊDπVÚÀEæK(´˘©P´u0äôÇiÙô•æ|1’?ò§Qú√úòE ‡$Oc_s:Dt=ß1pÛ†/ë,H9ú}ÄÜAY¬8∑©eHL«®√÷YÙIHNA€D„íÙﬁAP–Œ¿÷IrRf^TÊ»Çõ7áûS/⁄ù¨mv>[‚î§Ä≈åÒı! #[432Üö	…¸◊•/Eº8$Ôöèœé‚Óí>ô3ëE·UX∫>Ù¶Ù%-mòv>∑À>Õaãﬂ¡rrõe”∂‹'´eBÊŒ¸~:'}ê∫Y|ÕC∂∏Ÿ~€r–ùµ≥∑Õ~ÀÇ⁄2|yÀhDñRﬁîıô5aEdZﬂ¨C•j:§;Œe¿IYEMZ ÜêŸIå”r÷‹6Àì€,ÙÄrß5pPfı‚YRé¶\eÛ ¥˝´ÿL»~/vHH÷=ò”àƒ&¸8(L„:ÇQ‡√ÿ;sËßÄ…/ußA·ÿü”†˙§FP¬^@Ó¬)äaú G»€:º™dß(±Û»LQÆC˙XîqdAÆÆ*±kÙˇU^9rîﬂVCÍ,»=($E-r,À=Q©EAzòïπ¨Vƒ∞Ûó¥Îüï±àùpã/÷ÈY©õ€‹]+†-Kñmü*ª’¸oTıˆ˝`¿cQŸÇ<”˙§oKEå)EÊ'Â=â ?E[§;ﬂ‘≈›Te¨ÔóD*ôìµ§îÀ§˛B	^√
 endstream
 endobj
-408 0 obj
+409 0 obj
 << /Type /FontDescriptor
 /FontName /2e15b0+NotoSerif-Italic
-/FontFile2 407 0 R
+/FontFile2 408 0 R
 /FontBBox [-421 -250 1238 1047]
 /Flags 70
 /StemV 0
@@ -37442,7 +37483,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-409 0 obj
+410 0 obj
 << /Length 227
 /Filter [/FlateDecode]
 >>
@@ -37451,10 +37492,10 @@ xú]êœjƒ ∆Ô>≈∑áE#Ù&BŸ^rËöˆåé©–®s»€wtó-Ù0√||Ûìœ·óÒyå°/…NX¡áË
 ni/a∆%D6Hp¡÷õÍ›Æ&3Ntl◊1˙J1˛AÊVÀß'óf|`¸≠8,!.p˙∫L§ß=Á\1VLkpËÈ°ì_Õä¿;v˘°gb˛6>èå ªÆalr∏ec±ò∏ SBhÂΩf›?K^ÅŸ€oSòí¥(u≠‰„l;uÛﬂ~xœe˜R(R?Cœ“RÑà˜KÂî’Íâ§pZ
 endstream
 endobj
-410 0 obj
+411 0 obj
 [259 990 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600]
 endobj
-411 0 obj
+412 0 obj
 << /Length1 3652
 /Length 2355
 /Filter [/FlateDecode]
@@ -37472,10 +37513,10 @@ xú≠Wkl[’ˇükÁE“6Nù4≠[8ˆ}Â⁄π±ÛhB;‹4MÛ MÍ8©›Ü&Æ}c;¯U€i	[c¿ä)õ¥iB”¶!ƒò–¶€¬¥ä1V!4
 ñiå¢¨ÜM‰ññ˛ügXFãCë¯e€"¥\fg‡]ÂÿÉÚæZÿ	õòÙ- Ω:€¢ÃFƒVß$ï %:˛9üïñ¢«Yâ∞Äf±íë5*∂ÜÙ±”rOÚ†ì∞M·∑ºäúë~ˇ…Jt#H√4"O ıS√+|˘‰ÃÄƒÈÑƒE{•FË]XÉ˛ËiPÚ{·¿,p¬‰—ßÙå˛;˝G˙_ı◊ı,®ÙøØ‘~˘É•N}q•Nˇ$ØÎœËœÍOÈq=¨+˙Ä˛®˛à˛ò—Æ”3Ò∫N˝ûo=•“#:”œËs”C…Ù…áÙ≈¿é•Ì–£˙Ç˛†Œ$Ê=zP Ÿ£5gØÍÏ–„ﬂ?fÓc»#°ﬂ˚q`ÑA±C	}·Ñs‚›“nh¶ı£@‘ÁÙ˘äÖ"Ôe˘¨|Á˙ﬂ=ıÚæ¢Ë¿(›ÖÃ†aqª„ˇ{ ? ª=Òà
 endstream
 endobj
-412 0 obj
+413 0 obj
 << /Type /FontDescriptor
 /FontName /0ef254+mplus1mn-bold
-/FontFile2 411 0 R
+/FontFile2 412 0 R
 /FontBBox [0 -275 1000 1042]
 /Flags 4
 /StemV 0
@@ -37486,7 +37527,7 @@ endobj
 /XHeight 0
 >>
 endobj
-413 0 obj
+414 0 obj
 << /Length 1278
 /Filter [/FlateDecode]
 >>
@@ -37495,11 +37536,11 @@ xúe◊Àn€FÜ·ΩÆBÀtHs&√@ënºËu{st‘í +ﬂ}˘Ω§ik¿∆/âúyæ_√!}¯ÙÙ””˘tﬂ~ª]ÍsøÔ«È‹n˝Ì
 ø‚ÌJº‚ÌJº‚Ìäπ‚Ì‚¨xªØxªØxáê+ﬁ!√äwπ‚BÆxábÆxáê+ﬁÅÔr≈;‡‡2‰ÕkÁŒúÒJºY≥eºYÜå7+|ú∆xãoSäå7+[∆õe»õ◊öyﬁ¢oV˚ÚÊµñ-„≠åã∑ÈÄ"ØÂ˛R¶Wç*ñ”4XqîÍCô^J˙[(£‡Æ^É1¬¬ª¢y]ï°»kπ}ºYM-xe#êêeÆ Ÿ_y+Î°h‹ä7k∂:˚´/†‚ÂÊZÂ5´dU˝µlºuz5n•ø[Áæ€eB¯˜&Si|yª(Ù%q&%+S%Ò*A™æ€ BijPU√6\•h,û(∂+L•∫›,•Ç4G©5ﬁ<•ÙçÖ¬cDõ[Àß©Ò°*tõ[jjºaij¸ºIµŸx ™wπg∂F…õwûÿ∂•ßRÙ>∂ﬁÌs°h‚>Ω:≠OØVR«ÀÌæ≥P*#‡Ÿi|e0ºU˝Ì,Ï*oßøU·˚Ï/„Œ˛*[ßøUçÍ,î¶Nˆπ∞ïmÄlöx∞:ö&\}M≥çπª)¸“L2Ñ¥\%CHÀF7Ê’ßâ« ªBéL…Öí)ÊjÊÄ∆ªJ1:%¶HﬂØ:=SÎ©ˇ€≥z˝rªmèÈ¸k¿ÛπûÃOÁ˛ÌøáÎÂ™≥Ù˚7±Ÿ
 endstream
 endobj
-414 0 obj
+415 0 obj
 [500 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 500 500 500 364 500 364 500 364 364 364 364 364 364 364 364 500 500 500 364 500 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364 364]
 endobj
 xref
-0 415
+0 416
 0000000000 65535 f 
 0000000015 00000 n 
 0000000208 00000 n 
@@ -37626,300 +37667,301 @@ xref
 0000329108 00000 n 
 0000329465 00000 n 
 0000329511 00000 n 
-0000341771 00000 n 
-0000342180 00000 n 
-0000342459 00000 n 
-0000342505 00000 n 
-0000342672 00000 n 
-0000355043 00000 n 
-0000355460 00000 n 
-0000355506 00000 n 
-0000355650 00000 n 
-0000355793 00000 n 
-0000355943 00000 n 
-0000355990 00000 n 
-0000356037 00000 n 
-0000373092 00000 n 
-0000373467 00000 n 
-0000373513 00000 n 
-0000373678 00000 n 
-0000389245 00000 n 
-0000389602 00000 n 
-0000389648 00000 n 
-0000390508 00000 n 
-0000408943 00000 n 
-0000409313 00000 n 
-0000409359 00000 n 
-0000409405 00000 n 
-0000425492 00000 n 
-0000425875 00000 n 
-0000425921 00000 n 
-0000426082 00000 n 
-0000426128 00000 n 
-0000426174 00000 n 
-0000426377 00000 n 
-0000436588 00000 n 
-0000436932 00000 n 
-0000449662 00000 n 
-0000450053 00000 n 
-0000450222 00000 n 
-0000450385 00000 n 
-0000450546 00000 n 
-0000450592 00000 n 
-0000467272 00000 n 
-0000467705 00000 n 
-0000467751 00000 n 
-0000467912 00000 n 
-0000467958 00000 n 
-0000468132 00000 n 
-0000468276 00000 n 
-0000468419 00000 n 
-0000468567 00000 n 
-0000468614 00000 n 
-0000483361 00000 n 
-0000483758 00000 n 
-0000483804 00000 n 
-0000485251 00000 n 
-0000485297 00000 n 
-0000485548 00000 n 
-0000485594 00000 n 
-0000485756 00000 n 
-0000485802 00000 n 
-0000485975 00000 n 
-0000498478 00000 n 
-0000498849 00000 n 
-0000498895 00000 n 
-0000513143 00000 n 
-0000513534 00000 n 
-0000513703 00000 n 
-0000513868 00000 n 
-0000513914 00000 n 
-0000514062 00000 n 
-0000514108 00000 n 
-0000524471 00000 n 
-0000524854 00000 n 
-0000524900 00000 n 
-0000525068 00000 n 
-0000525239 00000 n 
-0000536895 00000 n 
-0000537328 00000 n 
-0000537374 00000 n 
-0000537535 00000 n 
-0000537581 00000 n 
-0000537750 00000 n 
-0000537896 00000 n 
-0000538039 00000 n 
-0000538187 00000 n 
-0000553041 00000 n 
-0000553424 00000 n 
-0000553470 00000 n 
-0000553516 00000 n 
-0000553758 00000 n 
-0000553804 00000 n 
-0000554039 00000 n 
-0000572162 00000 n 
-0000572577 00000 n 
-0000572818 00000 n 
-0000573043 00000 n 
-0000573089 00000 n 
-0000573968 00000 n 
-0000574208 00000 n 
-0000574447 00000 n 
-0000574686 00000 n 
-0000574920 00000 n 
-0000586482 00000 n 
-0000586913 00000 n 
-0000586959 00000 n 
-0000587198 00000 n 
-0000587244 00000 n 
-0000587483 00000 n 
-0000587709 00000 n 
-0000587945 00000 n 
-0000588170 00000 n 
-0000588412 00000 n 
-0000588554 00000 n 
-0000588695 00000 n 
-0000588861 00000 n 
-0000589029 00000 n 
-0000589195 00000 n 
-0000589363 00000 n 
-0000589515 00000 n 
-0000589668 00000 n 
-0000589835 00000 n 
-0000590003 00000 n 
-0000590172 00000 n 
-0000590341 00000 n 
-0000590508 00000 n 
-0000590677 00000 n 
-0000590820 00000 n 
-0000590963 00000 n 
-0000591122 00000 n 
-0000591282 00000 n 
-0000591447 00000 n 
-0000591614 00000 n 
-0000591783 00000 n 
-0000591953 00000 n 
-0000592115 00000 n 
-0000592278 00000 n 
-0000592447 00000 n 
-0000592617 00000 n 
-0000592799 00000 n 
-0000592983 00000 n 
-0000593147 00000 n 
-0000593311 00000 n 
-0000593478 00000 n 
-0000593647 00000 n 
-0000593812 00000 n 
-0000593978 00000 n 
-0000594146 00000 n 
-0000594315 00000 n 
-0000594475 00000 n 
-0000594635 00000 n 
-0000594790 00000 n 
-0000594946 00000 n 
-0000595089 00000 n 
-0000595231 00000 n 
-0000595408 00000 n 
-0000595584 00000 n 
-0000595760 00000 n 
-0000595936 00000 n 
-0000596102 00000 n 
-0000596269 00000 n 
-0000596424 00000 n 
-0000596580 00000 n 
-0000596725 00000 n 
-0000596869 00000 n 
-0000597051 00000 n 
-0000597232 00000 n 
-0000597427 00000 n 
-0000597621 00000 n 
-0000597794 00000 n 
-0000597967 00000 n 
-0000598141 00000 n 
-0000598314 00000 n 
-0000598495 00000 n 
-0000598676 00000 n 
-0000598845 00000 n 
-0000599014 00000 n 
-0000599182 00000 n 
-0000599351 00000 n 
-0000599508 00000 n 
-0000599666 00000 n 
-0000599809 00000 n 
-0000599951 00000 n 
-0000600110 00000 n 
-0000600270 00000 n 
-0000600442 00000 n 
-0000600613 00000 n 
-0000600782 00000 n 
-0000600952 00000 n 
-0000601121 00000 n 
-0000601289 00000 n 
-0000601463 00000 n 
-0000601636 00000 n 
-0000601791 00000 n 
-0000601947 00000 n 
-0000602090 00000 n 
-0000602232 00000 n 
-0000602396 00000 n 
-0000602560 00000 n 
-0000602723 00000 n 
-0000602885 00000 n 
-0000603076 00000 n 
-0000603266 00000 n 
-0000603431 00000 n 
-0000603597 00000 n 
-0000603786 00000 n 
-0000603975 00000 n 
-0000604053 00000 n 
-0000604218 00000 n 
-0000604410 00000 n 
-0000604637 00000 n 
-0000604864 00000 n 
-0000605031 00000 n 
-0000605255 00000 n 
-0000605483 00000 n 
-0000605711 00000 n 
-0000605950 00000 n 
-0000606152 00000 n 
-0000606356 00000 n 
-0000606572 00000 n 
-0000606760 00000 n 
-0000606976 00000 n 
-0000607248 00000 n 
-0000607504 00000 n 
-0000607716 00000 n 
-0000607916 00000 n 
-0000608132 00000 n 
-0000608416 00000 n 
-0000608567 00000 n 
-0000608850 00000 n 
-0000609081 00000 n 
-0000609326 00000 n 
-0000609535 00000 n 
-0000609686 00000 n 
-0000609929 00000 n 
-0000610173 00000 n 
-0000610482 00000 n 
-0000610707 00000 n 
-0000610936 00000 n 
-0000611193 00000 n 
-0000611402 00000 n 
-0000611611 00000 n 
-0000611762 00000 n 
-0000612041 00000 n 
-0000612256 00000 n 
-0000612481 00000 n 
-0000612782 00000 n 
-0000612995 00000 n 
-0000613228 00000 n 
-0000613379 00000 n 
-0000613627 00000 n 
-0000613814 00000 n 
-0000614007 00000 n 
-0000614308 00000 n 
-0000614585 00000 n 
-0000614864 00000 n 
-0000615505 00000 n 
-0000615550 00000 n 
-0000615824 00000 n 
-0000616098 00000 n 
-0000626849 00000 n 
-0000627063 00000 n 
-0000628418 00000 n 
-0000629334 00000 n 
-0000639612 00000 n 
-0000639831 00000 n 
-0000641186 00000 n 
-0000642102 00000 n 
-0000648806 00000 n 
-0000649030 00000 n 
-0000650385 00000 n 
-0000651300 00000 n 
-0000655046 00000 n 
-0000655260 00000 n 
-0000655562 00000 n 
-0000656478 00000 n 
-0000663181 00000 n 
-0000663394 00000 n 
-0000664749 00000 n 
-0000665665 00000 n 
-0000666757 00000 n 
-0000666979 00000 n 
-0000667288 00000 n 
-0000668427 00000 n 
-0000672014 00000 n 
-0000672238 00000 n 
-0000672541 00000 n 
-0000673456 00000 n 
-0000675902 00000 n 
-0000676112 00000 n 
-0000677467 00000 n 
+0000342217 00000 n 
+0000342634 00000 n 
+0000342913 00000 n 
+0000342959 00000 n 
+0000343202 00000 n 
+0000343369 00000 n 
+0000355740 00000 n 
+0000356157 00000 n 
+0000356203 00000 n 
+0000356347 00000 n 
+0000356490 00000 n 
+0000356640 00000 n 
+0000356687 00000 n 
+0000356734 00000 n 
+0000373789 00000 n 
+0000374164 00000 n 
+0000374210 00000 n 
+0000374375 00000 n 
+0000389942 00000 n 
+0000390299 00000 n 
+0000390345 00000 n 
+0000391205 00000 n 
+0000409640 00000 n 
+0000410010 00000 n 
+0000410056 00000 n 
+0000410102 00000 n 
+0000426189 00000 n 
+0000426572 00000 n 
+0000426618 00000 n 
+0000426779 00000 n 
+0000426825 00000 n 
+0000426871 00000 n 
+0000427074 00000 n 
+0000437285 00000 n 
+0000437629 00000 n 
+0000450359 00000 n 
+0000450750 00000 n 
+0000450919 00000 n 
+0000451082 00000 n 
+0000451243 00000 n 
+0000451289 00000 n 
+0000467969 00000 n 
+0000468402 00000 n 
+0000468448 00000 n 
+0000468609 00000 n 
+0000468655 00000 n 
+0000468829 00000 n 
+0000468973 00000 n 
+0000469116 00000 n 
+0000469264 00000 n 
+0000469311 00000 n 
+0000484058 00000 n 
+0000484455 00000 n 
+0000484501 00000 n 
+0000485948 00000 n 
+0000485994 00000 n 
+0000486245 00000 n 
+0000486291 00000 n 
+0000486453 00000 n 
+0000486499 00000 n 
+0000486672 00000 n 
+0000499175 00000 n 
+0000499546 00000 n 
+0000499592 00000 n 
+0000513840 00000 n 
+0000514231 00000 n 
+0000514400 00000 n 
+0000514565 00000 n 
+0000514611 00000 n 
+0000514759 00000 n 
+0000514805 00000 n 
+0000525168 00000 n 
+0000525551 00000 n 
+0000525597 00000 n 
+0000525765 00000 n 
+0000525936 00000 n 
+0000537592 00000 n 
+0000538025 00000 n 
+0000538071 00000 n 
+0000538232 00000 n 
+0000538278 00000 n 
+0000538447 00000 n 
+0000538593 00000 n 
+0000538736 00000 n 
+0000538884 00000 n 
+0000553738 00000 n 
+0000554121 00000 n 
+0000554167 00000 n 
+0000554213 00000 n 
+0000554455 00000 n 
+0000554501 00000 n 
+0000554736 00000 n 
+0000572859 00000 n 
+0000573274 00000 n 
+0000573515 00000 n 
+0000573740 00000 n 
+0000573786 00000 n 
+0000574665 00000 n 
+0000574905 00000 n 
+0000575144 00000 n 
+0000575383 00000 n 
+0000575617 00000 n 
+0000587179 00000 n 
+0000587610 00000 n 
+0000587656 00000 n 
+0000587895 00000 n 
+0000587941 00000 n 
+0000588180 00000 n 
+0000588406 00000 n 
+0000588642 00000 n 
+0000588867 00000 n 
+0000589109 00000 n 
+0000589251 00000 n 
+0000589392 00000 n 
+0000589558 00000 n 
+0000589726 00000 n 
+0000589892 00000 n 
+0000590060 00000 n 
+0000590212 00000 n 
+0000590365 00000 n 
+0000590532 00000 n 
+0000590700 00000 n 
+0000590869 00000 n 
+0000591038 00000 n 
+0000591205 00000 n 
+0000591374 00000 n 
+0000591517 00000 n 
+0000591660 00000 n 
+0000591819 00000 n 
+0000591979 00000 n 
+0000592144 00000 n 
+0000592311 00000 n 
+0000592480 00000 n 
+0000592650 00000 n 
+0000592812 00000 n 
+0000592975 00000 n 
+0000593144 00000 n 
+0000593314 00000 n 
+0000593496 00000 n 
+0000593680 00000 n 
+0000593844 00000 n 
+0000594008 00000 n 
+0000594175 00000 n 
+0000594344 00000 n 
+0000594509 00000 n 
+0000594675 00000 n 
+0000594843 00000 n 
+0000595012 00000 n 
+0000595172 00000 n 
+0000595332 00000 n 
+0000595487 00000 n 
+0000595643 00000 n 
+0000595786 00000 n 
+0000595928 00000 n 
+0000596105 00000 n 
+0000596281 00000 n 
+0000596457 00000 n 
+0000596633 00000 n 
+0000596799 00000 n 
+0000596966 00000 n 
+0000597121 00000 n 
+0000597277 00000 n 
+0000597422 00000 n 
+0000597566 00000 n 
+0000597748 00000 n 
+0000597929 00000 n 
+0000598124 00000 n 
+0000598318 00000 n 
+0000598491 00000 n 
+0000598664 00000 n 
+0000598838 00000 n 
+0000599011 00000 n 
+0000599192 00000 n 
+0000599373 00000 n 
+0000599542 00000 n 
+0000599711 00000 n 
+0000599879 00000 n 
+0000600048 00000 n 
+0000600205 00000 n 
+0000600363 00000 n 
+0000600506 00000 n 
+0000600648 00000 n 
+0000600807 00000 n 
+0000600967 00000 n 
+0000601139 00000 n 
+0000601310 00000 n 
+0000601479 00000 n 
+0000601649 00000 n 
+0000601818 00000 n 
+0000601986 00000 n 
+0000602160 00000 n 
+0000602333 00000 n 
+0000602488 00000 n 
+0000602644 00000 n 
+0000602787 00000 n 
+0000602929 00000 n 
+0000603093 00000 n 
+0000603257 00000 n 
+0000603420 00000 n 
+0000603582 00000 n 
+0000603773 00000 n 
+0000603963 00000 n 
+0000604128 00000 n 
+0000604294 00000 n 
+0000604483 00000 n 
+0000604672 00000 n 
+0000604750 00000 n 
+0000604915 00000 n 
+0000605107 00000 n 
+0000605334 00000 n 
+0000605561 00000 n 
+0000605728 00000 n 
+0000605952 00000 n 
+0000606180 00000 n 
+0000606408 00000 n 
+0000606647 00000 n 
+0000606849 00000 n 
+0000607053 00000 n 
+0000607269 00000 n 
+0000607457 00000 n 
+0000607673 00000 n 
+0000607945 00000 n 
+0000608201 00000 n 
+0000608413 00000 n 
+0000608613 00000 n 
+0000608829 00000 n 
+0000609113 00000 n 
+0000609264 00000 n 
+0000609547 00000 n 
+0000609778 00000 n 
+0000610023 00000 n 
+0000610232 00000 n 
+0000610383 00000 n 
+0000610626 00000 n 
+0000610870 00000 n 
+0000611179 00000 n 
+0000611404 00000 n 
+0000611633 00000 n 
+0000611890 00000 n 
+0000612099 00000 n 
+0000612308 00000 n 
+0000612459 00000 n 
+0000612738 00000 n 
+0000612953 00000 n 
+0000613178 00000 n 
+0000613479 00000 n 
+0000613692 00000 n 
+0000613925 00000 n 
+0000614076 00000 n 
+0000614324 00000 n 
+0000614511 00000 n 
+0000614704 00000 n 
+0000615005 00000 n 
+0000615282 00000 n 
+0000615561 00000 n 
+0000616202 00000 n 
+0000616247 00000 n 
+0000616521 00000 n 
+0000616795 00000 n 
+0000627546 00000 n 
+0000627760 00000 n 
+0000629115 00000 n 
+0000630031 00000 n 
+0000640309 00000 n 
+0000640528 00000 n 
+0000641883 00000 n 
+0000642799 00000 n 
+0000649503 00000 n 
+0000649727 00000 n 
+0000651082 00000 n 
+0000651997 00000 n 
+0000655743 00000 n 
+0000655957 00000 n 
+0000656259 00000 n 
+0000657175 00000 n 
+0000663878 00000 n 
+0000664091 00000 n 
+0000665446 00000 n 
+0000666362 00000 n 
+0000667454 00000 n 
+0000667676 00000 n 
+0000667985 00000 n 
+0000669124 00000 n 
+0000672711 00000 n 
+0000672935 00000 n 
+0000673238 00000 n 
+0000674153 00000 n 
+0000676599 00000 n 
+0000676809 00000 n 
+0000678164 00000 n 
 trailer
-<< /Size 415
+<< /Size 416
 /Root 2 0 R
 /Info 1 0 R
 >>
 startxref
-678382
+679079
 %%EOF

@@ -631,10 +631,12 @@ remaining lessons deliberately use <code>$LAB/prometheus/dot.json</code>. Try an
 with an unused output path and cancel: no second candidate should appear.</p>
 </div>
 <div class="paragraph">
-<p>The editor handles interfaces and Skills; it is not a manifest/configuration
-editor. The explicit JSON enrichment above is therefore a reviewed model edit,
-followed by validation, not an implied editor feature. For a genuinely new tool,
-use its own release, image and interfaces rather than relabelling these ones.</p>
+<p>The released editor handles interfaces and Skills. On Next,
+<a href="../dot-cli/authoring.html#add-deployment" class="xref page">Add deployment</a> can append a Docker-image or Helm
+alternative without changing existing manifests. It does not edit existing
+deployment configuration or generate the Docker Compose enrichment above.
+For a genuinely new tool, use its own release, image and interfaces rather than
+relabelling these ones.</p>
 </div>
 <details>
 <summary class="title">Inspect more detail when you need it</summary>

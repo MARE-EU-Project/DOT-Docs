@@ -554,7 +554,8 @@ that its API matches a deployed producer.</p>
 <p>The downloader reuses validation&#8217;s HTTPS, public-address, redirect, timeout,
 size and credential-scoping controls. Mutable GitHub branch URLs are refused;
 use an official release tag or full commit. Transport failures withhold URL and
-credential details. <code>--contract</code> and <code>--contract-url</code> are mutually exclusive.
+credential details. Use either <code>--contract</code> or <code>--contract-url</code> for one
+declaration, not both. On Next, repeating either flag starts a new Contract group.
 For a derived specification hosted on GitHub Gist, use the raw
 <code>gist.githubusercontent.com</code> URL containing the full 40-character revision and
 filename, without query parameters, plus a trusted digest. Secret Gists are
@@ -769,6 +770,60 @@ building the composition. Existing MQTT, NATS, Kafka and AMQP acceptance profile
 remain authoritative; declarations do not provision brokers or prove delivery.</p>
 </div>
 <div class="sect2">
+<h3 id="create-multiple-deployments"><a class="anchor" href="#create-multiple-deployments"></a>Create a DOT with multiple deployments (Next)</h3>
+<div class="paragraph">
+<p>Use the current-source CLI, not an already released binary. Repeat <code>--from</code>
+to declare deployment alternatives for one tool release. Each group&#8217;s
+<code>--deployment-id</code>, <code>--platform-version</code>, <code>--service</code>, <code>--host</code>, <code>--port</code>,
+<code>--bind</code>, <code>--repo</code> and <code>--chart-version</code> apply until the next <code>--from</code>.
+Alternatives with the same platform and version share one runtime. The DOT&#8217;s
+name, tool version, <code>--group</code> labels and <code>--skill</code> references are shared.</p>
+</div>
+<div class="paragraph">
+<p>Repeat <code>--contract</code> or <code>--contract-url</code> to start a new owned Contract group.
+Metadata and <code>--operation name=selector</code> choices belong to the current
+Contract. <code>--bind http</code> is the current deployment&#8217;s default port, and
+<code>--bind build-information=http</code> sets the binding for a specific Connector.
+Use case-sensitive port names from that deployment, not port numbers.
+Each native group scaffolds one service; brokered operations do not bind
+local service ports.</p>
+</div>
+<div class="paragraph">
+<p>This Prometheus exercise writes a temporary, non-catalogue DOT. Each
+deployment declares its own service endpoint; the Contract is declared once.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">lab=$(mktemp -d)
+image='docker.io/prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06'
+chart='oci://ghcr.io/prometheus-community/charts/prometheus@sha256:3e2a824f4876fb6274018a8b4078345e185e83a78b2deeb1cd98221f5605f340'
+spec='https://raw.githubusercontent.com/prometheus/prometheus/v3.16.0/web/api/v1/testdata/openapi_3.1_golden.yaml'
+dotx new --name Prometheus --version 3.16.0 --group external --skill Metrics-Scraping \
+  --from docker-image "$image" --service prometheus --port http:9090 --bind http \
+  --contract-url "$spec" --contract-name HTTP --contract-format YAML \
+  --contract-sha256 f52088b9776010d49ad1ef85000198d39d69fdcc3d1f8f944eb46c5a4781b8b7 \
+  --operation 'build-information=#/paths/~1status~1buildinfo/get' \
+  --from helm-chart "$chart" --chart-version 31.0.2 --service prometheus \
+  --host prometheus-server --port http:80/HTTP --bind http \
+  --output "$lab/dot.json"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Alternatively, open <code>dotx new --interactive</code> and author the first deployment.
+At review, choose <strong>Add deployment</strong>, select the first deployment&#8217;s logical
+services, and enter the second artifact and service endpoints. The review
+menu also lets you add groups, Skills, owned Contracts and Connectors.
+For Helm, enter the chart version separately from the tool version, and
+use the Helm Service port (80 in this example), not its container target port.</p>
+</div>
+<div class="paragraph">
+<p>Choose <strong>Write draft</strong> only after reviewing all deployments. An invalid
+alternative or cancellation writes no output. Validate the complete file
+and preview each deployment explicitly with <code>dotx run --detach &lt;dot.json&gt;
+--deployment &lt;id&gt; --dry-run</code>. Authoring does not start either deployment.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_improve_an_existing_dot_safely"><a class="anchor" href="#_improve_an_existing_dot_safely"></a>Improve an existing DOT safely</h3>
 <div class="paragraph">
 <p>From the matching <strong>DOT-Repository checkout root</strong>:</p>
@@ -799,6 +854,33 @@ runtime state stay untouched. The editor refuses an existing output, a symlinked
 output parent, a changed original or a second catalogue <code>dot.json</code>. Cancellation,
 EOF, verification and publication errors leave no partial candidate.</p>
 </div>
+<div class="sect3">
+<h4 id="add-deployment"><a class="anchor" href="#add-deployment"></a>Add a deployment to the same DOT (Next)</h4>
+<div class="paragraph">
+<p>With the current-source CLI, choose <strong>Add deployment</strong> in <code>dotx edit</code>. Select an
+existing deployment to reuse its logical services and Connector bindings.
+Choose <strong>helm-chart</strong> or <strong>docker-image</strong>, enter the artifact reference and a new
+deployment ID, then review the hosts and port numbers/protocols for the new
+deployment. Enter the exact <strong>chart</strong> version for Helm; the DOT&#8217;s tool version
+does not change.</p>
+</div>
+<div class="paragraph">
+<p>For example, when extending a Docker Prometheus draft, enter the release-matched
+Helm chart reference and chart version, keep the logical service and its named
+<code>http</code> port, and enter the port exposed by the chart&#8217;s Service (for example
+<code>80/HTTP</code>), not the container target port.</p>
+</div>
+<div class="paragraph">
+<p>The editor appends to a runtime with the same platform engine and version, or
+adds a new runtime. It does not copy platform-specific service configuration.
+Choose <strong>Review and save</strong> to validate and write a separate candidate. No chart is
+installed or rendered by the editor; verify the artifact and its actual service
+endpoints separately before promotion. The released CLI&#8217;s interface-only
+editor is unchanged.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_review_the_candidate"><a class="anchor" href="#_review_the_candidate"></a>Review the candidate</h4>
 <div class="paragraph">
 <p>The completion summary prints commands for reviewing the diff, validating with
 the selected local catalogue and offline mode, and inspecting the candidate.
@@ -821,6 +903,7 @@ explicitly decide whether to replace the canonical file, review dependent
 composition locks for the intended interface change and rehearse affected APIs.
 Do not publish a candidate as another product root. Delete only the candidate
 file when abandoning the exercise; no runtime cleanup is necessary.</p>
+</div>
 </div>
 </div>
 </div>
