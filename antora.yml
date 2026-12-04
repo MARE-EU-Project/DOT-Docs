@@ -7,7 +7,7 @@ start_page: dot-design:index.adoc
 asciidoc:
   attributes:
     # Released CLI and the exact catalogue recorded in its release manifest.
-    dot-cli-release-version: '0.6.0'
+    dot-cli-release-version: '0.8.0'
     dot-cli-catalogue-ref: '747a0f040860953fc3e924105012a8d8cdb27c2a'
     page-pagination: '@'
     sectanchors: true
