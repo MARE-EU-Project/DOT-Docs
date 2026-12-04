@@ -7,11 +7,11 @@ existing product. Add deployment alternatives to its canonical bundle instead.
 
 Before starting, choose the CLI and catalogue together:
 
-* For Next, keep the source CLI from xref:dot-design:quick-start.adoc[Quick Start]
-  and check out its matching catalogue using
-  xref:installation.adoc#matching-catalogue-commit[Find the matching DOT-Repository commit].
-  Framework contributors can use the matching submodules and source build
-  from the xref:dot-design:contributor-guide.adoc[contributor guide].
+* The 0.8.0 wizard features below are for a local source build. Check
+  `dotx version --verbose` before using them. The
+  xref:dot-design:quick-start.adoc[Quick Start] installs a published binary,
+  not the local 0.8.0 build. For source builds, see the
+  xref:dot-design:contributor-guide.adoc[contributor guide].
 * For a release, use its versioned guide and the catalogue revision recorded
   in its release manifest. See xref:installation.adoc#matching-catalogue-commit[Find the matching DOT-Repository commit].
 
@@ -26,16 +26,31 @@ xref:dot-design:adopting-dot.adoc[the compatible-artifact installation routes].
 No Java, Jsonnet, Docker daemon or Kubernetes cluster is needed for the commands
 below; the last command renders a deployment without starting it.
 
+== Use the interactive preview (local 0.8.0)
+
+In a wide interactive terminal, `dotx new --interactive` shows the wizard
+and a live, read-only JSON preview side by side. Click an array or object
+row to expand or collapse it. With the keyboard, press Tab to focus the
+preview, use the arrows to select a row, and press Enter to toggle it.
+Edit the draft through the wizard, not the preview. Narrow terminals show
+one pane; set `DOTX_NO_TUI=1` for line prompts.
+
 == Confirm the actual component release
 
-`--version` is required for noninteractive authoring. Interactive mode asks for
-the actual tool release without inventing `0.0.0`. Image packaging tags and Helm
-chart versions are not reliable substitutes: confirm the tool release yourself.
-Explicit source/test versions remain available for unreleased components.
+`--version` is required for noninteractive authoring. In the local 0.8.0 build, the
+interactive wizard can suggest the tool release from an OCI image version label,
+a plain Docker release tag such as `v3.16.0`, or Helm's `appVersion`. Confirm or
+override the suggestion; the Helm chart version identifies the package, not the
+tool. If no version is detected, enter it manually. Explicit source/test versions
+remain available for unreleased components. A runtime's platform version defaults
+to `latest` unless specified.
 
 Declare at least one meaningful `--skill`; repeat it for multiple capabilities.
 Use an existing catalogue capability where appropriate and document a genuinely
 new capability in `Skills/`. Creation does not infer Skills from an image.
+In the local 0.8.0 build, the interactive wizard offers a searchable selector of
+capability IDs from the local DOT-Repository. Use `--dot-repository <path>`
+if the checkout is elsewhere; `--repo` still means a Helm chart repository.
 
 == Rehearse with the existing Prometheus Contract
 
@@ -84,7 +99,7 @@ An invalid entry rejects the complete draft; it is never silently discarded.
 For a menu of operations and port choices, use `--interactive --contract
 "$AUTHORING_DIR/contract.json"` with the same source/name/version/Skill/port
 arguments and a new output path. Without an imported Contract, interactive
-mode offers an optional declaration-file prompt; leave it empty for a
+mode asks for a declaration filename or HTTPS URL; leave it empty for a
 runtime-only scaffold. Do not overwrite this exercise's output unintentionally.
 
 == Validate, inspect and render
@@ -151,7 +166,15 @@ and `--contract-format JSON|YAML`; it does not guess a standard from the URL.
 
 Interactive authoring accepts either a declaration filename or an HTTPS URL,
 asks for missing metadata and offers the same verified operation/port menus.
-The digest selected during that prompt must still match at publication.
+In the local 0.8.0 build, a raw HTTPS URL lets the wizard detect the standard, its
+version, and the format from the fetched document. Confirm the suggestion or
+choose metadata manually. For OpenAPI, the wizard suggests an editable name
+from `info.title`, replacing spaces with hyphens. GraphQL SDL has no
+standard version to infer.
+OpenAPI choices show the HTTP method and path, for example
+`GET /status/runtimeinfo`, alongside the exact selector saved in the Connector.
+Type to filter, or use `/runtimeinfo` in line mode. The digest selected during
+the prompt must still match at publication.
 
 == Recover from errors and clean up
 
