@@ -300,9 +300,9 @@ building the composition. Existing MQTT, NATS, Kafka and AMQP acceptance profile
 remain authoritative; declarations do not provision brokers or prove delivery.
 
 [#create-multiple-deployments]
-=== Create a DOT with multiple deployments (Next)
+=== Create a DOT with multiple deployments
 
-Use the current-source CLI, not an already released binary. Repeat `--from`
+Use the released CLI `v{dot-cli-release-version}` or newer compatible source. Repeat `--from`
 to declare deployment alternatives for one tool release. Each group's
 `--deployment-id`, `--platform-version`, `--service`, `--host`, `--port`,
 `--bind`, `--repo` and `--chart-version` apply until the next `--from`.
@@ -347,6 +347,13 @@ Choose *Write draft* only after reviewing all deployments. An invalid
 alternative or cancellation writes no output. Validate the complete file
 and preview each deployment explicitly with `dotx run --detach <dot.json>
 --deployment <id> --dry-run`. Authoring does not start either deployment.
+
+For a live Helm run with a digest-pinned OCI chart, use dotx 0.8.1 or later.
+dotx verifies the pinned OCI manifest and chart version before passing a
+local copy of the archive to Helm. There is no need to pull the chart by
+hand or disable integrity checks. The
+https://github.com/MARE-EU-Project/DOT-Repository/blob/PoC0/PoCs/PoC_0/PoC_0.0/README.md[PoC 0.0 walkthrough]
+includes a separate, opt-in Minikube smoke test and cleanup.
 
 === Improve an existing DOT safely
 
