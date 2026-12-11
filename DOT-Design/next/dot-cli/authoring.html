@@ -364,22 +364,11 @@ genuinely new component or a local exercise; do not publish another root for an
 existing product. Add deployment alternatives to its canonical bundle instead.</p>
 </div>
 <div class="paragraph">
-<p>Before starting, choose the CLI and catalogue together:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>For Next, keep the source CLI from <a href="../dot-design/quick-start.html" class="xref page">Quick Start</a>
-and check out its matching catalogue using
+<p>Before starting, install <code>dotx 0.8.1</code> from the
+<a href="../dot-design/quick-start.html" class="xref page">Quick Start</a>, then use the catalogue revision
+recorded in that CLI&#8217;s release manifest. See
 <a href="installation.html#matching-catalogue-commit" class="xref page">Find the matching DOT-Repository commit</a>.
-Framework contributors can use the matching submodules and source build
-from the <a href="../dot-design/contributor-guide.html" class="xref page">contributor guide</a>.</p>
-</li>
-<li>
-<p>For a release, use its versioned guide and the catalogue revision recorded
-in its release manifest. See <a href="installation.html#matching-catalogue-commit" class="xref page">Find the matching DOT-Repository commit</a>.</p>
-</li>
-</ul>
+If you are using an older release, follow its versioned guide.</p>
 </div>
 <div class="paragraph">
 <p>You need <code>jq</code> and network access to the pinned raw OpenAPI Contract.
@@ -396,18 +385,36 @@ below; the last command renders a deployment without starting it.</p>
 </div>
 </div>
 <div class="sect1">
+<h2 id="_use_the_interactive_preview"><a class="anchor" href="#_use_the_interactive_preview"></a>Use the interactive preview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In a wide interactive terminal, <code>dotx new --interactive</code> shows the wizard
+and a live, read-only JSON preview side by side. Click an array or object
+row to expand or collapse it. With the keyboard, press Tab to focus the
+preview, use the arrows to select a row, and press Enter to toggle it.
+Edit the draft through the wizard, not the preview. Narrow terminals show
+one pane; set <code>DOTX_NO_TUI=1</code> for line prompts.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_confirm_the_actual_component_release"><a class="anchor" href="#_confirm_the_actual_component_release"></a>Confirm the actual component release</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>--version</code> is required for noninteractive authoring. Interactive mode asks for
-the actual tool release without inventing <code>0.0.0</code>. Image packaging tags and Helm
-chart versions are not reliable substitutes: confirm the tool release yourself.
-Explicit source/test versions remain available for unreleased components.</p>
+<p><code>--version</code> is required for noninteractive authoring. The interactive wizard can suggest the tool release from an OCI image version label,
+a plain Docker release tag such as <code>v3.16.0</code>, or Helm&#8217;s <code>appVersion</code>. Confirm or
+override the suggestion; the Helm chart version identifies the package, not the
+tool. If no version is detected, enter it manually. Explicit source/test versions
+remain available for unreleased components. A runtime&#8217;s platform version defaults
+to <code>latest</code> unless specified.</p>
 </div>
 <div class="paragraph">
 <p>Declare at least one meaningful <code>--skill</code>; repeat it for multiple capabilities.
 Use an existing catalogue capability where appropriate and document a genuinely
-new capability in <code>Skills/</code>. Creation does not infer Skills from an image.</p>
+new capability in <code>Skills/</code>. Creation does not infer Skills from an image.
+The interactive wizard offers a searchable selector of
+capability IDs from the local DOT-Repository. Use <code>--dot-repository &lt;path&gt;</code>
+if the checkout is elsewhere; <code>--repo</code> still means a Helm chart repository.</p>
 </div>
 </div>
 </div>
@@ -474,7 +481,7 @@ An invalid entry rejects the complete draft; it is never silently discarded.</p>
 <p>For a menu of operations and port choices, use <code>--interactive --contract
 "$AUTHORING_DIR/contract.json"</code> with the same source/name/version/Skill/port
 arguments and a new output path. Without an imported Contract, interactive
-mode offers an optional declaration-file prompt; leave it empty for a
+mode asks for a declaration filename or HTTPS URL; leave it empty for a
 runtime-only scaffold. Do not overwrite this exercise&#8217;s output unintentionally.</p>
 </div>
 </div>
@@ -569,7 +576,15 @@ and <code>--contract-format JSON|YAML</code>; it does not guess a standard from 
 <div class="paragraph">
 <p>Interactive authoring accepts either a declaration filename or an HTTPS URL,
 asks for missing metadata and offers the same verified operation/port menus.
-The digest selected during that prompt must still match at publication.</p>
+A raw HTTPS URL lets the wizard detect the standard, its
+version, and the format from the fetched document. Confirm the suggestion or
+choose metadata manually. For OpenAPI, the wizard suggests an editable name
+from <code>info.title</code>, replacing spaces with hyphens. GraphQL SDL has no
+standard version to infer.
+OpenAPI choices show the HTTP method and path, for example
+<code>GET /status/runtimeinfo</code>, alongside the exact selector saved in the Connector.
+Type to filter, or use <code>/runtimeinfo</code> in line mode. The digest selected during
+the prompt must still match at publication.</p>
 </div>
 </div>
 </div>
@@ -639,7 +654,7 @@ ownership-negative control with <code>task testing:authoring</code> from DOT-Des
 <h2 id="_guided_authoring_in_0_4_0"><a class="anchor" href="#_guided_authoring_in_0_4_0"></a>Guided authoring in 0.4.0</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Use the selected CLI <code>v0.6.0</code> and its matching catalogue. Guided authoring reuses the
+<p>Use the selected CLI <code>v0.8.1</code> and its matching catalogue. Guided authoring reuses the
 existing model authority and supported profiles; it adds no new runtime.
 0.4.0 includes the approved
 <a href="../dot-design/compatibility.html#payload-migration-040" class="xref page">file-payload input-format change</a>.
@@ -771,9 +786,9 @@ building the composition. Existing MQTT, NATS, Kafka and AMQP acceptance profile
 remain authoritative; declarations do not provision brokers or prove delivery.</p>
 </div>
 <div class="sect2">
-<h3 id="create-multiple-deployments"><a class="anchor" href="#create-multiple-deployments"></a>Create a DOT with multiple deployments (Next)</h3>
+<h3 id="create-multiple-deployments"><a class="anchor" href="#create-multiple-deployments"></a>Create a DOT with multiple deployments</h3>
 <div class="paragraph">
-<p>Use the current-source CLI, not an already released binary. Repeat <code>--from</code>
+<p>Use the released CLI <code>v0.8.1</code> or newer compatible source. Repeat <code>--from</code>
 to declare deployment alternatives for one tool release. Each group&#8217;s
 <code>--deployment-id</code>, <code>--platform-version</code>, <code>--service</code>, <code>--host</code>, <code>--port</code>,
 <code>--bind</code>, <code>--repo</code> and <code>--chart-version</code> apply until the next <code>--from</code>.
@@ -822,6 +837,14 @@ use the Helm Service port (80 in this example), not its container target port.</
 alternative or cancellation writes no output. Validate the complete file
 and preview each deployment explicitly with <code>dotx run --detach &lt;dot.json&gt;
 --deployment &lt;id&gt; --dry-run</code>. Authoring does not start either deployment.</p>
+</div>
+<div class="paragraph">
+<p>For a live Helm run with a digest-pinned OCI chart, use dotx 0.8.1 or later.
+dotx verifies the pinned OCI manifest and chart version before passing a
+local copy of the archive to Helm. There is no need to pull the chart by
+hand or disable integrity checks. The
+<a href="https://github.com/MARE-EU-Project/DOT-Repository/blob/PoC0/PoCs/PoC_0/PoC_0.0/README.md">PoC 0.0 walkthrough</a>
+includes a separate, opt-in Minikube smoke test and cleanup.</p>
 </div>
 </div>
 <div class="sect2">
