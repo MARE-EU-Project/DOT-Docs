@@ -206,7 +206,11 @@ end
   raise 'stale candidate-selection negative control accepted'
 end
 
-installation = "GOPRIVATE='github.com/MARE-EU-Project/*' go install github.com/MARE-EU-Project/DOT-CLI/cmd/dotx@v#{selected_version}"
+def release_installation(version)
+  "GOPRIVATE='github.com/MARE-EU-Project/*' go install github.com/MARE-EU-Project/DOT-CLI/cmd/dotx@v#{version}"
+end
+
+installation = release_installation(selected_version)
 
 # Entry points may link to the installation authority instead of duplicating
 # versioned commands. Follow only reviewed local documents: never fetch a URL.
@@ -297,8 +301,11 @@ if File.file?(File.join(root, 'DOT-CLI/README.md')) && selected_checkout?(root, 
     '**native release plus namespace**', 'not verified DOT ownership',
     'contains multiple Helm deployments', 'Helm uninstall provides no UID precondition'
   ])
-  verify_release_installation_route(cli_readme, installation, [
-    [/\]\(REFERENCE\.md#install-a-release-with-go\)/, reference, installation]
+  # Standalone CLI instructions travel with the source checkout. The Antora
+  # installation route above instead selects the published CLI and its catalogue.
+  source_installation = release_installation(File.read(File.join(root, 'DOT-CLI/VERSION')).strip)
+  verify_release_installation_route(cli_readme, source_installation, [
+    [/\]\(REFERENCE\.md#install-a-release-with-go\)/, reference, source_installation]
   ])
   verify_guidance_boundaries(cli_readme, ['manifest-pinned catalogue'])
   if selected_checkout?(root, 'DOT-Repository')

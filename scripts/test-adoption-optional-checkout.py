@@ -80,8 +80,13 @@ class OptionalCheckout(unittest.TestCase):
                 descriptor.write_text(re.sub(r'^version:.*$', 'version: ' + version,
                                              source, flags=re.M))
             (child / 'release/acceptance.json').write_text(json.dumps({'dotRepository': accepted}))
+            source_version = version
+            if case.startswith('source-'):
+                source_version = '0.0.1' if version != '0.0.1' else '0.0.2'
+            (child / 'VERSION').write_text(source_version + '\n')
+            shown_version = version if case == 'source-drift' else source_version
             installation = ("GOPRIVATE='github.com/MARE-EU-Project/*' go install "
-                            'github.com/MARE-EU-Project/DOT-CLI/cmd/dotx@v' + version)
+                            'github.com/MARE-EU-Project/DOT-CLI/cmd/dotx@v' + shown_version)
             (child / 'README.md').write_text('Use the manifest-pinned catalogue.\n' + installation + '\n')
             helm_scope = ('**native release plus namespace**; not verified DOT ownership. '
                           'The DOT contains multiple Helm deployments. '
@@ -99,7 +104,7 @@ class OptionalCheckout(unittest.TestCase):
             if case == 'selected-invalid':
                 with (child / 'REFERENCE.md').open('a') as stream:
                     stream.write(BROKEN)
-            git(child, 'add', 'README.md', 'REFERENCE.md', 'release/acceptance.json')
+            git(child, 'add', 'VERSION', 'README.md', 'REFERENCE.md', 'release/acceptance.json')
             git(child, 'commit', '-qm', 'CLI fixture')
             selected = git(child, 'rev-parse', 'HEAD')
             git(root, '-c', 'init.templateDir=', 'init', '-q', '--initial-branch=main')
@@ -132,6 +137,13 @@ class OptionalCheckout(unittest.TestCase):
         result = self.run_case('selected-mismatched-release-pin')
         self.assertNotEqual(0, result.returncode)
         self.assertIn('selected release catalogue differs from immutable CLI acceptance pin', result.stderr)
+
+    def test_selected_cli_documents_its_own_version_when_release_pin_differs(self):
+        matching = self.run_case('source-valid')
+        self.assertEqual(0, matching.returncode, matching.stdout + matching.stderr)
+        drift = self.run_case('source-drift')
+        self.assertNotEqual(0, drift.returncode)
+        self.assertIn('release installation command or linked authority missing', drift.stderr)
 
     def test_selected_cli_requires_group_proof_and_pending_refusal(self):
         for case, boundary in (
