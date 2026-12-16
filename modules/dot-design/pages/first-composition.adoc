@@ -85,6 +85,13 @@ or `has no applied state` after rollback, there is nothing to destroy. If your
 attempt left a state record or reported incomplete rollback, run the cleanup
 command. A managed network may remain even when status lists no running tools.
 
+[WARNING]
+====
+*Save this command now; do not run it yet.* It removes the graph's containers,
+managed network and disposable volumes. To run another live check after
+cleanup, apply the graph again. Deleted metrics do not come back.
+====
+
 [source,bash]
 ----
 dotx compose destroy "$GRAPH"
@@ -140,6 +147,12 @@ needed. Cache contents and runtime state stay private to your user.
 
 Run these commands for the deployment you just created. Use the same terminal,
 Docker context and daemon as apply.
+
+[WARNING]
+====
+The second command removes both services and their disposable data.
+If a later exercise needs this graph running, apply it again first.
+====
 
 [source,bash]
 ----

@@ -272,6 +272,13 @@ The original catalogue and its configuration are unchanged.
 
 == Stop before extending
 
+[WARNING]
+====
+Destroy removes this graph's containers, managed network and disposable volumes.
+To repeat the live query, apply the graph again. Lesson 4 starts a separate
+graph from your saved files; leave this one stopped.
+====
+
 [source,bash]
 ----
 include::attachment$tutorial/commands.sh[tag=stop]

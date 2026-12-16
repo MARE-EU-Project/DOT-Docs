@@ -145,8 +145,9 @@ the service binding identifies the listening port.
 
 [WARNING]
 ====
-This Compose deployment's destroy operation removes its named metrics volume.
-The data is disposable. Do not use another person's instance name.
+Destroy removes this instance's containers, network and named metrics volume.
+To repeat the live API check, deploy Prometheus again. Deleted metrics are lost.
+Lesson 2 uses your files, not a running instance. Do not use another person's instance name.
 ====
 
 [source,bash,options="unbreakable"]

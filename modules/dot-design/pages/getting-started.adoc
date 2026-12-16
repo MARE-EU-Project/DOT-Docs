@@ -354,6 +354,8 @@ restarts until the volume is deleted.
 For Compose, `dotx destroy` runs `down --volumes`: it deletes this instance's
 containers, network, and named volume, including collected metrics. Use the
 same `DOT_NAME` as deployment. Never target another user's instance.
+If a later exercise needs this instance, repeat the deployment step first.
+Recreating the instance does not restore deleted metrics.
 ====
 
 [source,bash]

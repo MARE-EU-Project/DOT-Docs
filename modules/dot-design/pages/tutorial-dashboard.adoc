@@ -203,6 +203,13 @@ the shared product definitions.
 
 == Clean up the complete graph
 
+[WARNING]
+====
+Destroy removes all three services, their managed network and disposable data.
+To use the dashboard again, set a lab password and start the graph again.
+Your draft and lock remain, but the previous metrics and Grafana database do not.
+====
+
 [source,bash,options="unbreakable"]
 ----
 include::attachment$tutorial/commands.sh[tag=dashboard-stop]
