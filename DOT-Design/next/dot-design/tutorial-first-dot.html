@@ -521,7 +521,7 @@ released CLI. Check that the current terminal sees the same binary:</p>
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">command -v dotx &amp;&amp;
 dotx version &amp;&amp;
-test "$(dotx version)" = 'dotx 0.8.1'</code></pre>
+test "$(dotx version)" = 'dotx 0.9.0'</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -540,7 +540,7 @@ Use the same CLI and catalogue throughout the lessons.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">TESTED_COMMIT=747a0f040860953fc3e924105012a8d8cdb27c2a
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">TESTED_COMMIT=0245f74576cd44c3dc75f359ea24366e92ee16d0
 git clone https://github.com/MARE-EU-Project/DOT-Repository.git &amp;&amp;
 cd DOT-Repository &amp;&amp;
 git checkout --detach "${REPOSITORY_VERSION:-$TESTED_COMMIT}" &amp;&amp;

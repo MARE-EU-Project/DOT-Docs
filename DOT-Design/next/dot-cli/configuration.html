@@ -401,7 +401,7 @@ if it shows the <code>docker</code> deployment&#8217;s inputs.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">[[ "$(git rev-parse HEAD)" == "747a0f040860953fc3e924105012a8d8cdb27c2a" ]] &amp;&amp;
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">[[ "$(git rev-parse HEAD)" == "0245f74576cd44c3dc75f359ea24366e92ee16d0" ]] &amp;&amp;
 DOT_FILE="$(dotx repository resolve Prometheus@3.15.1 --repository .)" &amp;&amp;
 dotx inspect "$DOT_FILE" --json |
   jq -e '.deployments[] | select(.id == "docker") | {environment, configFiles}'</code></pre>

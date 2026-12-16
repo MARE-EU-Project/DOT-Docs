@@ -364,7 +364,7 @@ genuinely new component or a local exercise; do not publish another root for an
 existing product. Add deployment alternatives to its canonical bundle instead.</p>
 </div>
 <div class="paragraph">
-<p>Before starting, install <code>dotx 0.8.1</code> from the
+<p>Before starting, install <code>dotx 0.9.0</code> from the
 <a href="../dot-design/quick-start.html" class="xref page">Quick Start</a>, then use the catalogue revision
 recorded in that CLI&#8217;s release manifest. See
 <a href="installation.html#matching-catalogue-commit" class="xref page">Find the matching DOT-Repository commit</a>.
@@ -381,6 +381,81 @@ Follow
 <a href="../dot-design/adopting-dot.html" class="xref page">the compatible-artifact installation routes</a>.
 No Java, Jsonnet, Docker daemon or Kubernetes cluster is needed for the commands
 below; the last command renders a deployment without starting it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_create_and_edit_from_the_section_dashboard"><a class="anchor" href="#_create_and_edit_from_the_section_dashboard"></a>Create and edit from the section dashboard</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The section dashboard is available from dotx 0.9.0.
+Check for <strong>Section dashboard</strong> in <code>dotx edit --help</code>. If it is absent,
+use the guided prompts for your installed release. Scripts can continue
+to pass explicit <code>dotx new</code> arguments without <code>--interactive</code>.</p>
+</div>
+<div class="paragraph">
+<p>In a terminal, choose a new output path. Never point a practice exercise at
+a catalogue definition.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">lab=$(mktemp -d)
+dotx new --interactive --output "$lab/dot.json"</code></pre>
+</div>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose <strong>Quick start</strong> on the blank dashboard to start with a Docker image
+or Helm chart, or open <strong>Product</strong> to enter the software name and release.
+Select a meaningful <strong>Skill</strong>. Groups classify the product, not its endpoints.</p>
+</li>
+<li>
+<p>Open <strong>Runtimes</strong> for platform and version, <strong>Deployments</strong> for manifest and
+artifact, then <strong>Services</strong> for hosts, named ports and optional configuration.
+Edit the existing manifest or explicitly replace it. Docker image, Compose,
+Kubernetes manifest, Helm chart, Vagrantfile and WebAssembly have different
+fields. Replacement discards the old manifest, not the whole deployment.</p>
+</li>
+<li>
+<p>For an interface, import a verified declaration in <strong>Contracts</strong>, select
+an operation in <strong>Connectors</strong>, then check <strong>Bindings</strong> on each deployment.
+Use a verified payload URL and digest, not credentials or document bytes.</p>
+</li>
+<li>
+<p>Choose <strong>Apply</strong> to keep an edit in memory. Open <strong>Changes only</strong> to review
+paths: <code>+</code> added, <code>~</code> changed, <code>−</code> removed and <code>↕</code> reordered. Protected
+values are not part of this list. Choose <strong>Review and save</strong> to validate.
+If validation fails, repair the draft and review again. Confirm explicitly
+to write the file. This does not start a workload or qualify an artifact.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Try a reversible change in a separate candidate:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">dotx edit "$lab/dot.json" --interactive --output "$lab/candidate.json"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Add a temporary group, remove it and inspect <strong>Changes only</strong>. Choose <strong>Undo</strong>
+to bring it back, then <strong>Redo</strong> to remove it again. Try removing a bound
+port: inspect the affected bindings and cancel rather than losing them.
+A confirmed compound change is one undo step. Changing a product ID also
+requires checking release pins, consumers and locks outside this document.
+The editor does not update those files. Compare the candidate with the
+original before promoting it.</p>
+</div>
+<div class="paragraph">
+<p>Type to filter a list and press Enter to select. F1 opens contextual help;
+Esc dismisses help or backs out of the active form. At the dashboard use
+Ctrl+Z and Ctrl+Y for undo and redo. Ctrl+C cancels without publication.
+Use <code>ACCESSIBLE=1</code> or <code>DOTX_NO_TUI=1</code> for numbered prompts. Choose
+<strong>dashboard</strong> at the source prompt or <strong>Section dashboard</strong> in the edit menu.
+Use <code>n</code> and <code>p</code> for pages or <code>/text</code> to filter. Small terminals fall back
+to numbered controls. Use the named actions instead of keyboard shortcuts.</p>
 </div>
 </div>
 </div>
@@ -654,7 +729,7 @@ ownership-negative control with <code>task testing:authoring</code> from DOT-Des
 <h2 id="_guided_authoring_in_0_4_0"><a class="anchor" href="#_guided_authoring_in_0_4_0"></a>Guided authoring in 0.4.0</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Use the selected CLI <code>v0.8.1</code> and its matching catalogue. Guided authoring reuses the
+<p>Use the selected CLI <code>v0.9.0</code> and its matching catalogue. Guided authoring reuses the
 existing model authority and supported profiles; it adds no new runtime.
 0.4.0 includes the approved
 <a href="../dot-design/compatibility.html#payload-migration-040" class="xref page">file-payload input-format change</a>.
@@ -711,7 +786,7 @@ the published v0.3.0 binary is unchanged:</p>
 <p>New, edit and composition authoring use the same native Huh forms for text,
 editable defaults, scrolling choices and confirmations. Enter accepts a prefilled
 value; Ctrl-U clears the field. Candidate publication offers <strong>Write draft / Cancel</strong>,
-defaulting to <strong>Cancel</strong>. For <code>new --interactive</code>, the summary lists the validated
+defaulting to <strong>Cancel</strong>. In the numbered creation wizard, the summary lists the validated
 candidate&#8217;s identity, Skills, interfaces, deployments, ports and bindings, plus
 its byte-level SHA-256. Confirmation publishes that same prepared snapshot;
 Contract retrieval and candidate generation are not repeated after review.
@@ -788,7 +863,7 @@ remain authoritative; declarations do not provision brokers or prove delivery.</
 <div class="sect2">
 <h3 id="create-multiple-deployments"><a class="anchor" href="#create-multiple-deployments"></a>Create a DOT with multiple deployments</h3>
 <div class="paragraph">
-<p>Use the released CLI <code>v0.8.1</code> or newer compatible source. Repeat <code>--from</code>
+<p>Use the released CLI <code>v0.9.0</code> or newer compatible source. Repeat <code>--from</code>
 to declare deployment alternatives for one tool release. Each group&#8217;s
 <code>--deployment-id</code>, <code>--platform-version</code>, <code>--service</code>, <code>--host</code>, <code>--port</code>,
 <code>--bind</code>, <code>--repo</code> and <code>--chart-version</code> apply until the next <code>--from</code>.
@@ -826,9 +901,10 @@ dotx new --name Prometheus --version 3.16.0 --group external --skill Metrics-Scr
 </div>
 <div class="paragraph">
 <p>Alternatively, open <code>dotx new --interactive</code> and author the first deployment.
-At review, choose <strong>Add deployment</strong>, select the first deployment&#8217;s logical
-services, and enter the second artifact and service endpoints. The review
-menu also lets you add groups, Skills, owned Contracts and Connectors.
+In <strong>Deployments</strong>, choose a runtime and <strong>Reuse services from an existing deployment</strong>
+(<strong>Add deployment</strong> in the numbered wizard). Select the first deployment&#8217;s logical
+services and enter the second artifact and service endpoints. Return to the
+dashboard to add groups, Skills, owned Contracts and Connectors.
 For Helm, enter the chart version separately from the tool version, and
 use the Helm Service port (80 in this example), not its container target port.</p>
 </div>
@@ -863,8 +939,9 @@ dotx edit "$PROMETHEUS_JSON" --interactive \
 </div>
 <div class="paragraph">
 <p>Choose Skills, add an owned Contract, update its URL, add/change a Connector
-operation or rebind an owned Connector to a named service/port. IDs are retained
-for existing Connectors; no unaffected ID is regenerated. Selecting an AsyncAPI
+operation or rebind an owned Connector to a named service/port. Changing an
+operation preserves its Connector ID; no unaffected ID is regenerated.
+Rename the ID explicitly only after checking its bindings. Selecting an AsyncAPI
 send/receive operation derives the correct role. Runtime-only definitions can
 gain their first interface; incomplete interoperability cannot be saved as a
 reusable candidate.</p>
@@ -873,15 +950,16 @@ reusable candidate.</p>
 <p>Expected: a semantic change summary followed by explicit confirmation. The
 complete candidate is checked against the generated model and ordinary Contract,
 selector and per-deployment binding rules before writing private, complete bytes.
-The original, deployment manifests, configuration, unrelated fields, locks and
+The original, unrelated fields, locks and
 runtime state stay untouched. The editor refuses an existing output, a symlinked
 output parent, a changed original or a second catalogue <code>dot.json</code>. Cancellation,
 EOF, verification and publication errors leave no partial candidate.</p>
 </div>
 <div class="sect3">
-<h4 id="add-deployment"><a class="anchor" href="#add-deployment"></a>Add a deployment to the same DOT (Next)</h4>
+<h4 id="add-deployment"><a class="anchor" href="#add-deployment"></a>Add a deployment to the same DOT</h4>
 <div class="paragraph">
-<p>With the current-source CLI, choose <strong>Add deployment</strong> in <code>dotx edit</code>. Select an
+<p>Open <strong>Deployments</strong> in <code>dotx edit</code>, choose a runtime
+and select <strong>Reuse services from an existing deployment</strong>. Select an
 existing deployment to reuse its logical services and Connector bindings.
 Choose <strong>helm-chart</strong> or <strong>docker-image</strong>, enter the artifact reference and a new
 deployment ID, then review the hosts and port numbers/protocols for the new
@@ -899,8 +977,7 @@ Helm chart reference and chart version, keep the logical service and its named
 adds a new runtime. It does not copy platform-specific service configuration.
 Choose <strong>Review and save</strong> to validate and write a separate candidate. No chart is
 installed or rendered by the editor; verify the artifact and its actual service
-endpoints separately before promotion. The released CLI&#8217;s interface-only
-editor is unchanged.</p>
+endpoints separately before promotion.</p>
 </div>
 </div>
 <div class="sect3">

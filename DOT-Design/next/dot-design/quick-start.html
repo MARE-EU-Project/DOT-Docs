@@ -407,7 +407,7 @@ catalogue and runtime context through cleanup before running this block.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">(
-  CLI_VERSION=0.8.1
+  CLI_VERSION=0.9.0
   binary="dotx-$CLI_VERSION-linux-amd64"
   downloads="$(mktemp -d)" || exit
   trap 'rm -rf -- "$downloads"' EXIT
@@ -424,7 +424,7 @@ dotx version</code></pre>
 </div>
 <div class="paragraph">
 <p>Continue when the checksum reports <code>OK</code> and the command prints
-<code>dotx 0.8.1</code>. If the download fails, check your GitHub
+<code>dotx 0.9.0</code>. If the download fails, check your GitHub
 access above and retry. A second terminal may need the <code>PATH</code> line again.</p>
 </div>
 </div>
@@ -466,7 +466,7 @@ dotx version</code></pre>
 </div>
 <div class="paragraph">
 <p>Expect the path to end in <code>/.local/bin/dotx</code> and the version to be
-<code>dotx 0.8.1</code>. Then retry <code>dotx run hello-world</code>.</p>
+<code>dotx 0.9.0</code>. Then retry <code>dotx run hello-world</code>.</p>
 </div>
 <div class="paragraph">
 <p>If <code>dotx</code> reports <code>cannot access DOT-Repository through GitHub</code>, repeat the
