@@ -22,9 +22,9 @@ xref:dot-design:adopting-dot.adoc[the compatible-artifact installation routes].
 No Java, Jsonnet, Docker daemon or Kubernetes cluster is needed for the commands
 below; the last command renders a deployment without starting it.
 
-== Create and edit from the section dashboard (Next)
+== Create and edit from the section dashboard
 
-These instructions describe the development CLI, not the PoC0 pin (0.8.1).
+The section dashboard is available from dotx 0.9.0.
 Check for *Section dashboard* in `dotx edit --help`. If it is absent,
 use the guided prompts for your installed release. Scripts can continue
 to pass explicit `dotx new` arguments without `--interactive`.
@@ -441,9 +441,9 @@ output parent, a changed original or a second catalogue `dot.json`. Cancellation
 EOF, verification and publication errors leave no partial candidate.
 
 [#add-deployment]
-==== Add a deployment to the same DOT (Next)
+==== Add a deployment to the same DOT
 
-With the current-source CLI, open *Deployments* in `dotx edit`, choose a runtime
+Open *Deployments* in `dotx edit`, choose a runtime
 and select *Reuse services from an existing deployment*. Select an
 existing deployment to reuse its logical services and Connector bindings.
 Choose *helm-chart* or *docker-image*, enter the artifact reference and a new
@@ -460,8 +460,7 @@ The editor appends to a runtime with the same platform engine and version, or
 adds a new runtime. It does not copy platform-specific service configuration.
 Choose *Review and save* to validate and write a separate candidate. No chart is
 installed or rendered by the editor; verify the artifact and its actual service
-endpoints separately before promotion. The released CLI's interface-only
-editor is unchanged.
+endpoints separately before promotion.
 
 ==== Review the candidate
 
