@@ -16,11 +16,11 @@ and runs the deployment you choose.
 
 Follow one short path, then explore the areas you need:
 
-. xref:quick-start.adoc[Quick Start]: install `dotx` and run Hello World.
+. Quick Start: install `dotx` and run Hello World.
   Success confirms that the CLI can retrieve a DOT and execute it with Docker.
-. xref:first-composition.adoc[Run your first composition]: connect Node Exporter
+. Run your first composition: connect Node Exporter
   and Prometheus, verify a scrape, and clean up.
-. xref:dot-cli:composition-authoring.adoc[Create a composition]: make a separate
+. Create a composition: make a separate
   draft from a reviewed example and adapt it to your use case.
 
 Need a prerequisite? The xref:setup.adoc#requirements[Requirements] table links
