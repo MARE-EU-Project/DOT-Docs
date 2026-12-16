@@ -25,6 +25,14 @@ test('maintainer guides reference available root Task commands', () => {
   }
 });
 
+test('Overview names the three steps without linking their labels', () => {
+  const overview = read('DOT-Docs/modules/dot-design/pages/index.adoc');
+  const steps = overview.split('== Get started')[1].split('Need a prerequisite?')[0];
+  assert.deepEqual([...steps.matchAll(/^\. ([^:]+):/gm)].map(match => match[1]),
+    ['Quick Start', 'Run your first composition', 'Create a composition']);
+  assert.doesNotMatch(steps, /xref:|link:|https?:/);
+});
+
 test('the first composition guide is reachable from all three entry points', () => {
   for (const path of ['nav.adoc', 'pages/index.adoc', 'pages/getting-started.adoc']) {
     assert.ok(read(`DOT-Docs/modules/dot-design/${path}`).includes(

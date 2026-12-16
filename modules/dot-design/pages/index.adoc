@@ -55,6 +55,8 @@ and live status belong to the running deployment, not the portable graph.
 [#_follow_one_api_call]
 == Learn and explore
 
+xref:first-composition.adoc[Run your first composition] to connect two existing DOTs.
+
 [[_the_model_in_one_minute]][[_supported_contract_standards]][[_from_one_dot_to_a_working_composition]]Use xref:dots-for-dummies.adoc[DOTs for Dummies] for a conceptual introduction,
 with no installation required. xref:dots-in-action.adoc[DOTs in Action] is the
 longer learning path: deploy Prometheus, author a DOT, connect it to Node
