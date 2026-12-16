@@ -1,0 +1,13 @@
+.Check your Bash session
+Run this check before continuing, including after opening a new terminal.
+If it fails, stop. Run the exact `source .../session.bash` command printed
+when you created your workspace in Lesson 1, then repeat the check.
+Source only your own file. If it still fails, follow the
+xref:tutorial-first-dot.adoc#resume-tutorial[recovery steps] instead of creating a new lab.
+
+[source,bash]
+----
+include::attachment$tutorial/commands.sh[tag=resume]
+----
+
+Expect `Resumed existing workspace:` and your original lab path.

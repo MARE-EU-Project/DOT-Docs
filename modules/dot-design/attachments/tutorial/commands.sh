@@ -63,7 +63,11 @@ git -C "$DOT_REPOSITORY" rev-parse HEAD
 set -o pipefail
 if [[ -n "${DOTX_TUTORIAL_CLI:-}" &&
       -n "${DOTX_TUTORIAL_CLI_SHA256:-}" &&
-      -n "${LAB:-}" && -n "${DOT_REPOSITORY:-}" &&
+      -d "${LAB:-}" && -d "${DOT_REPOSITORY:-}" &&
+      -n "${PROMETHEUS_JSON:-}" && -n "${DOT_BUNDLE:-}" &&
+      -n "${DOT_NAME:-}" && -n "${XDG_CACHE_HOME:-}" &&
+      -n "${DOTX_HTTP_PORT:-}" && -n "${TUTORIAL_PORT:-}" &&
+      -n "${DASHBOARD_PORT:-}" &&
       -v DOTX_TUTORIAL_DOCKER_ID ]] &&
   test "$(sha256sum "$DOTX_TUTORIAL_CLI" | cut -d ' ' -f 1)" = \
     "$DOTX_TUTORIAL_CLI_SHA256" &&
@@ -79,7 +83,7 @@ else
   printf '%s\n' \
     'Saved session is incomplete, its CLI changed,' \
     'or Docker targets another daemon.' \
-    'Source your own session file and recover the recorded binary' \
+    'Source your own session.bash and recover the recorded binary' \
     'and Docker connection before managing this workspace.' \
     'Do not replace its recorded ID.' >&2
   false

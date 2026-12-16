@@ -19,6 +19,8 @@ scrape, and verified cleanup.
 *You will learn:* extending a graph, provisioning a datasource and supplying a
 password through a reference.
 
+include::partial$tutorial-session.adoc[]
+
 [#lesson4-preview]
 == Prepare the next real tool
 
@@ -171,11 +173,13 @@ Grafana health is the first check. The datasource query is the second: it
 exercises the connection to Prometheus and the Node Exporter scrape from Node Exporter.
 Complete both before calling the chain successful.
 
+In a new shell, repeat the session check above and the password prompt
+using the *original* lab password. The session file never stores it.
 Run the health check and datasource query together:
 
 [source,bash]
 ----
-bash "$LAB/commands.sh" verify
+LAB="$LAB" bash "$LAB/commands.sh" verify
 ----
 
 Expect `Ready: Grafana 13.3.0` followed by

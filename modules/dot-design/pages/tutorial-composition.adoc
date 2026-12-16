@@ -13,6 +13,8 @@ and verified cleanup of its owned resources.
 *You will learn:* exact instance selection, provided-to-required Edges,
 configuration and reviewed inputs.
 
+include::partial$tutorial-session.adoc[]
+
 == Create the use-case configuration
 
 This file belongs to *your monitoring use case*, not to the shared product.

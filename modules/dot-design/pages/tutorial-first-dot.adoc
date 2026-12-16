@@ -77,6 +77,8 @@ from someone else's instance. The saved `session.bash` contains paths and names,
 not credentials. After closing the terminal, source *your own* saved file to
 restore these variables before cleanup; do not create a new workspace instead.
 
+include::partial$tutorial-session.adoc[]
+
 == Inspect before running
 
 [source,bash,options="unbreakable"]

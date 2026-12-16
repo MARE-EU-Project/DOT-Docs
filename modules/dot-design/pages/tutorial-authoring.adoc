@@ -17,6 +17,8 @@ deployment choices. *You will learn:* Contract ownership, provided/required
 Connectors and service-scoped configuration. Keep the generated scaffold so you
 can review exactly what the enrichment changes.
 
+include::partial$tutorial-session.adoc[]
+
 == Author the provided interfaces
 
 Reuse the catalogue's reviewed image digest and official Contract URL/hash.
