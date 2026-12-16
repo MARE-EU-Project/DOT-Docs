@@ -31,8 +31,10 @@ of `commands.sh` in that workspace.
 
 [source,bash,subs="+attributes"]
 ----
+docs="https://mare-eu-project.github.io/DOT-Docs/{page-component-name}/{page-component-version}"
 test -d "$LAB" &&
-  wget -O "$LAB/commands.sh" https://mare-eu-project.github.io/DOT-Docs/{page-component-name}/{page-component-version}/dot-design/_attachments/tutorial/commands.sh
+  wget -O "$LAB/commands.sh" \
+    "$docs/dot-design/_attachments/tutorial/commands.sh"
 ----
 
 If the download fails, stop. Review `$LAB/commands.sh` before running it:

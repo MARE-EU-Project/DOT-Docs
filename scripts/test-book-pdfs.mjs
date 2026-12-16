@@ -85,6 +85,8 @@ if (process.argv.includes('--check-site')) {
       const assembly = read(`build/assembler/books/DOT-Design/${version}/_exports/${name}.adoc`);
       const attributes = Object.fromEntries([...read('antora.yml').matchAll(/^\s+(dot-cli-[\w-]+): '([^']+)'/gm)]
         .map(match => [match[1], match[2]]));
+      attributes['page-component-name'] = read('antora.yml').match(/^name: (.+)$/m)[1];
+      attributes['page-component-version'] = version;
       const rawText = execFileSync('pdftotext', ['-raw', pdf, '-'], {encoding: 'utf8'});
       const blocks = assertBashLinesSurvivePdf(assembly, rawText, attributes);
       console.log(`Verified source line boundaries in ${blocks} PDF Bash blocks`);
