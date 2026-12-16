@@ -23,9 +23,17 @@ password through a reference.
 == Prepare the next real tool
 
 [[_prepare_the_next_real_tool]]
-Download the xref:attachment$tutorial/commands.sh[Lesson 4 helper] as
-`commands.sh` into your lab directory. Open it to review the setup, then run
-this from the Lesson 3 shell:
+Download the xref:attachment$tutorial/commands.sh[Lesson 4 helper] into your
+private workspace from the Lesson 3 shell. This replaces any previous copy
+of `commands.sh` in that workspace.
+
+[source,bash,subs="+attributes"]
+----
+test -d "$LAB" &&
+  wget -O "$LAB/commands.sh" https://mare-eu-project.github.io/DOT-Docs/{page-component-name}/{page-component-version}/dot-design/_attachments/tutorial/commands.sh
+----
+
+If the download fails, stop. Review `$LAB/commands.sh` before running it:
 
 [source,bash]
 ----

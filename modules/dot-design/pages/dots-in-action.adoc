@@ -92,7 +92,8 @@ create and inspect the files as you work.
 == Requirements and versions
 
 Use *Ubuntu 26.04 LTS (amd64)*, Bash, Git, `curl`, `jq`, SHA-256 utilities and
-Docker with Compose. You need read access to the MARE repositories. Use the released CLI from Quick Start.
+Docker with Compose. Lesson 4 also uses `wget` to download its helper.
+You need read access to the MARE repositories. Use the released CLI from Quick Start.
 
 Lesson 1 reuses the released Quick Start CLI and checks out the matching
 catalogue for local authoring. Keep that binary and checkout unchanged through cleanup. The automated Quick Start
