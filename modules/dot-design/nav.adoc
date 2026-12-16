@@ -1,7 +1,7 @@
 * Start here
-** xref:quick-start.adoc[Quick Start]
 ** xref:index.adoc[Overview]
 ** xref:setup.adoc[Requirements]
+** xref:quick-start.adoc[Quick Start]
 * Tutorials
 ** xref:first-composition.adoc[Run your first composition]
 ** xref:getting-started.adoc[Deploy Prometheus with Compose]
