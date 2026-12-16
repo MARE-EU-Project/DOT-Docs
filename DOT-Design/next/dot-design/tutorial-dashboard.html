@@ -66,13 +66,13 @@
     <span class="nav-text">Start here</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="quick-start.html">Quick Start</a>
-  </li>
-  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="index.html">Overview</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="setup.html">Requirements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="quick-start.html">Quick Start</a>
   </li>
 </ul>
   </li>
@@ -375,15 +375,71 @@ scrape, and verified cleanup.
 <strong>You will learn:</strong> extending a graph, provisioning a datasource and supplying a
 password through a reference.</p>
 </div>
+<div class="paragraph">
+<div class="title">Check your Bash session</div>
+<p>Run this check before continuing, including after opening a new terminal.
+If it fails, stop. Run the exact <code>source &#8230;&#8203;/session.bash</code> command printed
+when you created your workspace in Lesson 1, then repeat the check.
+Source only your own file. If it still fails, follow the
+<a href="tutorial-first-dot.html#resume-tutorial" class="xref page">recovery steps</a> instead of creating a new lab.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Source your own saved session.bash first.
+# Use the command printed in Lesson 1.
+set -o pipefail
+if [[ -n "${DOTX_TUTORIAL_CLI:-}" &amp;&amp;
+      -n "${DOTX_TUTORIAL_CLI_SHA256:-}" &amp;&amp;
+      -d "${LAB:-}" &amp;&amp; -d "${DOT_REPOSITORY:-}" &amp;&amp;
+      -n "${PROMETHEUS_JSON:-}" &amp;&amp; -n "${DOT_BUNDLE:-}" &amp;&amp;
+      -n "${DOT_NAME:-}" &amp;&amp; -n "${XDG_CACHE_HOME:-}" &amp;&amp;
+      -n "${DOTX_HTTP_PORT:-}" &amp;&amp; -n "${TUTORIAL_PORT:-}" &amp;&amp;
+      -n "${DASHBOARD_PORT:-}" &amp;&amp;
+      -v DOTX_TUTORIAL_DOCKER_ID ]] &amp;&amp;
+  test "$(sha256sum "$DOTX_TUTORIAL_CLI" | cut -d ' ' -f 1)" = \
+    "$DOTX_TUTORIAL_CLI_SHA256" &amp;&amp;
+  { test -z "$DOTX_TUTORIAL_DOCKER_ID" ||
+    { current_docker_id="$(docker info --format '{{.ID}}')" &amp;&amp;
+      test -n "$current_docker_id" &amp;&amp;
+      test "$current_docker_id" = "$DOTX_TUTORIAL_DOCKER_ID"; }; }; then
+  DOTX_TUTORIAL_BIN_DIR="$(dirname -- "$DOTX_TUTORIAL_CLI")" &amp;&amp;
+  export PATH="$DOTX_TUTORIAL_BIN_DIR:$PATH" &amp;&amp;
+  dotx version --verbose &amp;&amp;
+  printf 'Resumed existing workspace: %s\n' "$LAB"
+else
+  printf '%s\n' \
+    'Saved session is incomplete, its CLI changed,' \
+    'or Docker targets another daemon.' \
+    'Source your own session.bash and recover the recorded binary' \
+    'and Docker connection before managing this workspace.' \
+    'Do not replace its recorded ID.' &gt;&amp;2
+  false
+fi</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expect <code>Resumed existing workspace:</code> and your original lab path.</p>
+</div>
 </div>
 </div>
 <div class="sect1">
 <h2 id="lesson4-preview"><a class="anchor" href="#lesson4-preview"></a>Prepare the next real tool</h2>
 <div class="sectionbody">
 <div id="_prepare_the_next_real_tool" class="paragraph">
-<p>Download the <a href="_attachments/tutorial/commands.sh" class="xref attachment">Lesson 4 helper</a> as
-<code>commands.sh</code> into your lab directory. Open it to review the setup, then run
-this from the Lesson 3 shell:</p>
+<p>Download the <a href="_attachments/tutorial/commands.sh" class="xref attachment">Lesson 4 helper</a> into your
+private workspace from the Lesson 3 shell. This replaces any previous copy
+of <code>commands.sh</code> in that workspace.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">docs="https://mare-eu-project.github.io/DOT-Docs/DOT-Design/next"
+test -d "$LAB" &amp;&amp;
+  wget -O "$LAB/commands.sh" \
+    "$docs/dot-design/_attachments/tutorial/commands.sh"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the download fails, stop. Review <code>$LAB/commands.sh</code> before running it:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -598,11 +654,13 @@ exercises the connection to Prometheus and the Node Exporter scrape from Node Ex
 Complete both before calling the chain successful.</p>
 </div>
 <div class="paragraph">
-<p>Run the health check and datasource query together:</p>
+<p>In a new shell, repeat the session check above and the password prompt
+using the <strong>original</strong> lab password. The session file never stores it.
+Run the health check and datasource query together:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">bash "$LAB/commands.sh" verify</code></pre>
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">LAB="$LAB" bash "$LAB/commands.sh" verify</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -632,6 +690,22 @@ the shared product definitions.</p>
 <div class="sect1">
 <h2 id="_clean_up_the_complete_graph"><a class="anchor" href="#_clean_up_the_complete_graph"></a>Clean up the complete graph</h2>
 <div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Destroy removes all three services, their managed network and disposable data.
+To use the dashboard again, set a lab password and start the graph again.
+Your draft and lock remain, but the previous metrics and Grafana database do not.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">if test -n "${DOTX_TUTORIAL_DOCKER_ID:-}" &amp;&amp;

@@ -66,13 +66,13 @@
     <span class="nav-text">Start here</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="quick-start.html">Quick Start</a>
-  </li>
-  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="index.html">Overview</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="setup.html">Requirements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="quick-start.html">Quick Start</a>
   </li>
 </ul>
   </li>
@@ -459,6 +459,22 @@ or <code>has no applied state</code> after rollback, there is nothing to destroy
 attempt left a state record or reported incomplete rollback, run the cleanup
 command. A managed network may remain even when status lists no running tools.</p>
 </div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Save this command now; do not run it yet.</strong> It removes the graph&#8217;s containers,
+managed network and disposable volumes. To run another live check after
+cleanup, apply the graph again. Deleted metrics do not come back.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">dotx compose destroy "$GRAPH"</code></pre>
@@ -527,6 +543,21 @@ needed. Cache contents and runtime state stay private to your user.</p>
 <div class="paragraph">
 <p>Run these commands for the deployment you just created. Use the same terminal,
 Docker context and daemon as apply.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The second command removes both services and their disposable data.
+If a later exercise needs this graph running, apply it again first.</p>
+</div>
+</td>
+</tr>
+</table>
 </div>
 <div class="listingblock">
 <div class="content">

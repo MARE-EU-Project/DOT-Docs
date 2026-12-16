@@ -68,13 +68,13 @@
     <span class="nav-text">Start here</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="quick-start.html">Quick Start</a>
-  </li>
-  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="index.html">Overview</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="setup.html">Requirements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="quick-start.html">Quick Start</a>
   </li>
 </ul>
   </li>
@@ -807,7 +807,9 @@ restarts until the volume is deleted.</p>
 <div class="paragraph">
 <p>For Compose, <code>dotx destroy</code> runs <code>down --volumes</code>: it deletes this instance&#8217;s
 containers, network, and named volume, including collected metrics. Use the
-same <code>DOT_NAME</code> as deployment. Never target another user&#8217;s instance.</p>
+same <code>DOT_NAME</code> as deployment. Never target another user&#8217;s instance.
+If a later exercise needs this instance, repeat the deployment step first.
+Recreating the instance does not restore deleted metrics.</p>
 </div>
 </td>
 </tr>

@@ -66,13 +66,13 @@
     <span class="nav-text">Start here</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="quick-start.html">Quick Start</a>
-  </li>
-  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="index.html">Overview</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="setup.html">Requirements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="quick-start.html">Quick Start</a>
   </li>
 </ul>
   </li>
@@ -372,6 +372,51 @@ set. No runtime is started in this lesson.</p>
 deployment choices. <strong>You will learn:</strong> Contract ownership, provided/required
 Connectors and service-scoped configuration. Keep the generated scaffold so you
 can review exactly what the enrichment changes.</p>
+</div>
+<div class="paragraph">
+<div class="title">Check your Bash session</div>
+<p>Run this check before continuing, including after opening a new terminal.
+If it fails, stop. Run the exact <code>source &#8230;&#8203;/session.bash</code> command printed
+when you created your workspace in Lesson 1, then repeat the check.
+Source only your own file. If it still fails, follow the
+<a href="tutorial-first-dot.html#resume-tutorial" class="xref page">recovery steps</a> instead of creating a new lab.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash"># Source your own saved session.bash first.
+# Use the command printed in Lesson 1.
+set -o pipefail
+if [[ -n "${DOTX_TUTORIAL_CLI:-}" &amp;&amp;
+      -n "${DOTX_TUTORIAL_CLI_SHA256:-}" &amp;&amp;
+      -d "${LAB:-}" &amp;&amp; -d "${DOT_REPOSITORY:-}" &amp;&amp;
+      -n "${PROMETHEUS_JSON:-}" &amp;&amp; -n "${DOT_BUNDLE:-}" &amp;&amp;
+      -n "${DOT_NAME:-}" &amp;&amp; -n "${XDG_CACHE_HOME:-}" &amp;&amp;
+      -n "${DOTX_HTTP_PORT:-}" &amp;&amp; -n "${TUTORIAL_PORT:-}" &amp;&amp;
+      -n "${DASHBOARD_PORT:-}" &amp;&amp;
+      -v DOTX_TUTORIAL_DOCKER_ID ]] &amp;&amp;
+  test "$(sha256sum "$DOTX_TUTORIAL_CLI" | cut -d ' ' -f 1)" = \
+    "$DOTX_TUTORIAL_CLI_SHA256" &amp;&amp;
+  { test -z "$DOTX_TUTORIAL_DOCKER_ID" ||
+    { current_docker_id="$(docker info --format '{{.ID}}')" &amp;&amp;
+      test -n "$current_docker_id" &amp;&amp;
+      test "$current_docker_id" = "$DOTX_TUTORIAL_DOCKER_ID"; }; }; then
+  DOTX_TUTORIAL_BIN_DIR="$(dirname -- "$DOTX_TUTORIAL_CLI")" &amp;&amp;
+  export PATH="$DOTX_TUTORIAL_BIN_DIR:$PATH" &amp;&amp;
+  dotx version --verbose &amp;&amp;
+  printf 'Resumed existing workspace: %s\n' "$LAB"
+else
+  printf '%s\n' \
+    'Saved session is incomplete, its CLI changed,' \
+    'or Docker targets another daemon.' \
+    'Source your own session.bash and recover the recorded binary' \
+    'and Docker connection before managing this workspace.' \
+    'Do not replace its recorded ID.' &gt;&amp;2
+  false
+fi</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Expect <code>Resumed existing workspace:</code> and your original lab path.</p>
 </div>
 </div>
 </div>
