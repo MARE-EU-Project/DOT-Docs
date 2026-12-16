@@ -22,6 +22,62 @@ xref:dot-design:adopting-dot.adoc[the compatible-artifact installation routes].
 No Java, Jsonnet, Docker daemon or Kubernetes cluster is needed for the commands
 below; the last command renders a deployment without starting it.
 
+== Create and edit from the section dashboard (Next)
+
+These instructions describe the development CLI, not the PoC0 pin (0.8.1).
+Check for *Section dashboard* in `dotx edit --help`. If it is absent,
+use the guided prompts for your installed release. Scripts can continue
+to pass explicit `dotx new` arguments without `--interactive`.
+
+In a terminal, choose a new output path. Never point a practice exercise at
+a catalogue definition.
+
+[source,bash]
+----
+lab=$(mktemp -d)
+dotx new --interactive --output "$lab/dot.json"
+----
+
+. Choose *Quick start* on the blank dashboard to start with a Docker image
+  or Helm chart, or open *Product* to enter the software name and release.
+  Select a meaningful *Skill*. Groups classify the product, not its endpoints.
+. Open *Runtimes* for platform and version, *Deployments* for manifest and
+  artifact, then *Services* for hosts, named ports and optional configuration.
+  Edit the existing manifest or explicitly replace it. Docker image, Compose,
+  Kubernetes manifest, Helm chart, Vagrantfile and WebAssembly have different
+  fields. Replacement discards the old manifest, not the whole deployment.
+. For an interface, import a verified declaration in *Contracts*, select
+  an operation in *Connectors*, then check *Bindings* on each deployment.
+  Use a verified payload URL and digest, not credentials or document bytes.
+. Choose *Apply* to keep an edit in memory. Open *Changes only* to review
+  paths: `+` added, `~` changed, `−` removed and `↕` reordered. Protected
+  values are not part of this list. Choose *Review and save* to validate.
+  If validation fails, repair the draft and review again. Confirm explicitly
+  to write the file. This does not start a workload or qualify an artifact.
+
+Try a reversible change in a separate candidate:
+
+[source,bash]
+----
+dotx edit "$lab/dot.json" --interactive --output "$lab/candidate.json"
+----
+
+Add a temporary group, remove it and inspect *Changes only*. Choose *Undo*
+to bring it back, then *Redo* to remove it again. Try removing a bound
+port: inspect the affected bindings and cancel rather than losing them.
+A confirmed compound change is one undo step. Changing a product ID also
+requires checking release pins, consumers and locks outside this document.
+The editor does not update those files. Compare the candidate with the
+original before promoting it.
+
+Type to filter a list and press Enter to select. F1 opens contextual help;
+Esc dismisses help or backs out of the active form. At the dashboard use
+Ctrl+Z and Ctrl+Y for undo and redo. Ctrl+C cancels without publication.
+Use `ACCESSIBLE=1` or `DOTX_NO_TUI=1` for numbered prompts. Choose
+*dashboard* at the source prompt or *Section dashboard* in the edit menu.
+Use `n` and `p` for pages or `/text` to filter. Small terminals fall back
+to numbered controls. Use the named actions instead of keyboard shortcuts.
+
 == Use the interactive preview
 
 In a wide interactive terminal, `dotx new --interactive` shows the wizard
@@ -232,7 +288,7 @@ the published v0.3.0 binary is unchanged:
 New, edit and composition authoring use the same native Huh forms for text,
 editable defaults, scrolling choices and confirmations. Enter accepts a prefilled
 value; Ctrl-U clears the field. Candidate publication offers *Write draft / Cancel*,
-defaulting to *Cancel*. For `new --interactive`, the summary lists the validated
+defaulting to *Cancel*. In the numbered creation wizard, the summary lists the validated
 candidate's identity, Skills, interfaces, deployments, ports and bindings, plus
 its byte-level SHA-256. Confirmation publishes that same prepared snapshot;
 Contract retrieval and candidate generation are not repeated after review.
@@ -337,9 +393,10 @@ dotx new --name Prometheus --version 3.16.0 --group external --skill Metrics-Scr
 ----
 
 Alternatively, open `dotx new --interactive` and author the first deployment.
-At review, choose *Add deployment*, select the first deployment's logical
-services, and enter the second artifact and service endpoints. The review
-menu also lets you add groups, Skills, owned Contracts and Connectors.
+In *Deployments*, choose a runtime and *Reuse services from an existing deployment*
+(*Add deployment* in the numbered wizard). Select the first deployment's logical
+services and enter the second artifact and service endpoints. Return to the
+dashboard to add groups, Skills, owned Contracts and Connectors.
 For Helm, enter the chart version separately from the tool version, and
 use the Helm Service port (80 in this example), not its container target port.
 
@@ -369,8 +426,8 @@ dotx edit "$PROMETHEUS_JSON" --interactive \
 ----
 
 Choose Skills, add an owned Contract, update its URL, add/change a Connector
-operation or rebind an owned Connector to a named service/port. IDs are retained
-for existing Connectors; no unaffected ID is regenerated. Selecting an AsyncAPI
+operation or rebind an owned Connector to a named service/port. Changing an operation preserves its Connector ID. Rename the ID explicitly
+only after checking its bindings. Selecting an AsyncAPI
 send/receive operation derives the correct role. Runtime-only definitions can
 gain their first interface; incomplete interoperability cannot be saved as a
 reusable candidate.
@@ -378,7 +435,7 @@ reusable candidate.
 Expected: a semantic change summary followed by explicit confirmation. The
 complete candidate is checked against the generated model and ordinary Contract,
 selector and per-deployment binding rules before writing private, complete bytes.
-The original, deployment manifests, configuration, unrelated fields, locks and
+The original, unrelated fields, locks and
 runtime state stay untouched. The editor refuses an existing output, a symlinked
 output parent, a changed original or a second catalogue `dot.json`. Cancellation,
 EOF, verification and publication errors leave no partial candidate.
@@ -386,7 +443,8 @@ EOF, verification and publication errors leave no partial candidate.
 [#add-deployment]
 ==== Add a deployment to the same DOT (Next)
 
-With the current-source CLI, choose *Add deployment* in `dotx edit`. Select an
+With the current-source CLI, open *Deployments* in `dotx edit`, choose a runtime
+and select *Reuse services from an existing deployment*. Select an
 existing deployment to reuse its logical services and Connector bindings.
 Choose *helm-chart* or *docker-image*, enter the artifact reference and a new
 deployment ID, then review the hosts and port numbers/protocols for the new
