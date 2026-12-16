@@ -191,7 +191,7 @@ test('the handoff names the standards actually covered by its focused acceptance
 });
 
 
-test('navigation gives each resource one sidebar entry and starts with Quick Start', () => {
+test('navigation gives each resource one sidebar entry and puts Requirements before Quick Start', () => {
   const modules = ['dot-design', 'dot-cli', 'dot-domain', 'dot-repository'];
   const resources = new Set();
   for (const module of modules) {
@@ -203,7 +203,8 @@ test('navigation gives each resource one sidebar entry and starts with Quick Sta
     }
   }
   const navigation = read('DOT-Docs/modules/dot-design/nav.adoc');
-  assert.equal([...navigation.matchAll(/xref:([^[]+)\[/g)][0][1], 'quick-start.adoc');
+  const start = [...navigation.matchAll(/xref:([^[]+)\[/g)].slice(0, 3);
+  assert.deepEqual(start.map(match => match[1]), ['index.adoc', 'setup.adoc', 'quick-start.adoc']);
   assert.ok(!navigation.includes('dots-for-dummies.adoc#'), 'page sections belong in the in-page contents');
 });
 
