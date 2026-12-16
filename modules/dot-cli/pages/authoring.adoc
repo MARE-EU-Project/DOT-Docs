@@ -426,8 +426,9 @@ dotx edit "$PROMETHEUS_JSON" --interactive \
 ----
 
 Choose Skills, add an owned Contract, update its URL, add/change a Connector
-operation or rebind an owned Connector to a named service/port. Changing an operation preserves its Connector ID. Rename the ID explicitly
-only after checking its bindings. Selecting an AsyncAPI
+operation or rebind an owned Connector to a named service/port. Changing an
+operation preserves its Connector ID; no unaffected ID is regenerated.
+Rename the ID explicitly only after checking its bindings. Selecting an AsyncAPI
 send/receive operation derives the correct role. Runtime-only definitions can
 gain their first interface; incomplete interoperability cannot be saved as a
 reusable candidate.
