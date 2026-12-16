@@ -274,3 +274,33 @@ gh() {
     }
   }
 });
+
+test('hands-on lessons verify saved variables before using the workspace', () => {
+  const root = 'DOT-Docs/modules/dot-design';
+  for (const lesson of ['first-dot', 'authoring', 'composition', 'dashboard']) {
+    const page = read(`${root}/pages/tutorial-${lesson}.adoc`);
+    const check = page.indexOf('include::partial$tutorial-session.adoc[]');
+    const use = lesson === 'first-dot' ? 'tag=first-check' : '[source,bash';
+    assert.ok(check >= 0 && check < page.indexOf(use), lesson);
+  }
+  const commands = read(`${root}/attachments/tutorial/commands.sh`);
+  const resume = commands.split('# tag::resume[]')[1].split('# end::resume[]')[0];
+  const setup = `
+    LAB="$PWD" DOT_REPOSITORY="$PWD" DOT_BUNDLE="$PWD" PROMETHEUS_JSON="$PWD/dot.json"
+    DOT_NAME=lab XDG_CACHE_HOME="$PWD" DOTX_HTTP_PORT=18909 TUTORIAL_PORT=19041 DASHBOARD_PORT=13000
+    DOTX_TUTORIAL_DOCKER_ID="" DOTX_TUTORIAL_CLI=/bin/true
+    DOTX_TUTORIAL_CLI_SHA256="$(sha256sum /bin/true | cut -d ' ' -f 1)"
+    dotx() { echo checked; }
+    if [[ -n "$1" ]]; then unset "$1"; fi
+  `;
+  for (const missing of ['', 'LAB', 'DOT_REPOSITORY', 'DOT_BUNDLE', 'PROMETHEUS_JSON',
+    'DOT_NAME', 'XDG_CACHE_HOME', 'DOTX_HTTP_PORT', 'TUTORIAL_PORT', 'DASHBOARD_PORT',
+    'DOTX_TUTORIAL_DOCKER_ID', 'DOTX_TUTORIAL_CLI', 'DOTX_TUTORIAL_CLI_SHA256']) {
+    const result = spawnSync('bash', ['-uc', setup + resume, 'resume', missing], {encoding: 'utf8'});
+    assert.equal(result.status, missing ? 1 : 0, missing || result.stderr);
+    if (missing) {
+      assert.match(result.stderr, /session\.bash/);
+      assert.doesNotMatch(result.stdout, /checked/);
+    } else assert.match(result.stdout, /Resumed existing workspace/);
+  }
+});
